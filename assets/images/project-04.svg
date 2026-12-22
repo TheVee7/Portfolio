@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="dots-p4" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.8" fill="#171521" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#00D1B2"/>
+  <rect width="600" height="600" fill="url(#dots-p4)"/>
+  <!-- Design token swatches grid -->
+  <g transform="translate(80 92)">
+    <rect x="10" y="10" width="134" height="134" rx="24" fill="#171521"/>
+    <rect x="0" y="0" width="134" height="134" rx="24" fill="#FFD60A" stroke="#171521" stroke-width="7"/>
+    <circle cx="67" cy="67" r="34" fill="#FF4D8D" stroke="#171521" stroke-width="6"/>
+
+    <rect x="164" y="10" width="134" height="134" rx="24" fill="#171521"/>
+    <rect x="154" y="0" width="134" height="134" rx="24" fill="#FFF8EC" stroke="#171521" stroke-width="7"/>
+    <polygon points="186,98 221,34 256,98" fill="#2E5CFF" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+
+    <rect x="318" y="10" width="134" height="134" rx="24" fill="#171521"/>
+    <rect x="308" y="0" width="134" height="134" rx="24" fill="#A259FF" stroke="#171521" stroke-width="7"/>
+    <rect x="342" y="34" width="66" height="66" rx="14" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+
+    <rect x="10" y="168" width="288" height="134" rx="24" fill="#171521"/>
+    <rect x="0" y="158" width="288" height="134" rx="24" fill="#FF4D8D" stroke="#171521" stroke-width="7"/>
+    <rect x="32" y="192" width="110" height="24" rx="12" fill="#FFF8EC" stroke="#171521" stroke-width="5"/>
+    <rect x="32" y="232" width="224" height="24" rx="12" fill="#FFD60A" stroke="#171521" stroke-width="5"/>
+
+    <rect x="318" y="168" width="134" height="134" rx="24" fill="#171521"/>
+    <rect x="308" y="158" width="134" height="134" rx="24" fill="#2E5CFF" stroke="#171521" stroke-width="7"/>
+    <path d="M338 225 Q356 190 375 225 T412 225" fill="none" stroke="#FFF8EC" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <!-- Bottom color dot ramp -->
+  <circle cx="114" cy="494" r="24" fill="#FF4D8D" stroke="#171521" stroke-width="6"/>
+  <circle cx="174" cy="494" r="24" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <circle cx="234" cy="494" r="24" fill="#2E5CFF" stroke="#171521" stroke-width="6"/>
+  <!-- Sticker -->
+  <rect x="312" y="468" width="236" height="58" rx="29" fill="#171521"/>
+  <rect x="306" y="462" width="236" height="58" rx="29" fill="#FFF8EC" stroke="#171521" stroke-width="6"/>
+  <text x="424" y="500" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="21" font-weight="900" fill="#171521">2ND CHANCE</text>
+</svg>

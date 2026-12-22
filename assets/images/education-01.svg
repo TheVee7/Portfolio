@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#A259FF"/>
+  <!-- Cream arch frame -->
+  <path d="M110 600 L110 270 A190 190 0 0 1 490 270 L490 600 Z" fill="#FFF8EC" stroke="#171521" stroke-width="8"/>
+  <!-- Geometric stack of books -->
+  <rect x="164" y="422" width="272" height="58" rx="14" fill="#2E5CFF" stroke="#171521" stroke-width="7"/>
+  <rect x="190" y="362" width="220" height="58" rx="14" fill="#00D1B2" stroke="#171521" stroke-width="7"/>
+  <rect x="174" y="302" width="252" height="58" rx="14" fill="#FF7A2F" stroke="#171521" stroke-width="7"/>
+  <!-- Stylized mortarboard / diamond cap -->
+  <polygon points="300,136 446,204 300,272 154,204" fill="#171521" stroke="#171521" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M226 238 L226 286 C226 300 374 300 374 286 L374 238" fill="#FFD60A" stroke="#171521" stroke-width="7"/>
+  <line x1="422" y1="214" x2="442" y2="292" stroke="#FFD60A" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="442" cy="298" r="14" fill="#FF4D8D" stroke="#171521" stroke-width="5"/>
+  <!-- Sparkles -->
+  <path d="M108 118 L120 144 L146 156 L120 168 L108 194 L96 168 L70 156 L96 144 Z" fill="#FFD60A" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="496" cy="146" r="24" fill="#00D1B2" stroke="#171521" stroke-width="6"/>
+  <rect x="150" y="502" width="300" height="52" rx="26" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <text x="300" y="536" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" font-weight="900" fill="#171521">EDUCATION</text>
+</svg>

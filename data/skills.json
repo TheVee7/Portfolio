@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "schema": "portfolio.skills.v1",
+    "placeholder": false
+  },
+  "categories": [
+    {
+      "id": "cat-pm",
+      "name": "Product & Strategy",
+      "accentColor": "lilac",
+      "items": [
+        { "name": "Product Management", "level": "Product" },
+        { "name": "Product Incubation", "level": "0→1" },
+        { "name": "User Research", "level": "UX" },
+        { "name": "Qualitative Research", "level": "Research" },
+        { "name": "Market Research", "level": "Strategy" },
+        { "name": "Strategic Planning", "level": "Strategy" },
+        { "name": "Operations Management", "level": "Ops" },
+        { "name": "Process Optimisation", "level": "Ops" },
+        { "name": "Sustainability", "level": "Domain" }
+      ]
+    },
+    {
+      "id": "cat-tools",
+      "name": "Programming, AI & Tools",
+      "accentColor": "cobalt",
+      "items": [
+        { "name": "Python (Pandas, NumPy, Matplotlib)", "level": "Code" },
+        { "name": "Artificial Intelligence (AI)", "level": "AI" },
+        { "name": "Vibe Coding", "level": "Builder" },
+        { "name": "Android Development", "level": "Mobile" },
+        { "name": "MySQL / SQL", "level": "Data" },
+        { "name": "Power BI", "level": "BI" },
+        { "name": "Advanced Excel & Google Sheets", "level": "Modelling" },
+        { "name": "Jupyter & Flask", "level": "Dev" },
+        { "name": "Git / GitHub", "level": "Workflow" },
+        { "name": "MS Office Suite & Canva", "level": "Design" }
+      ]
+    },
+    {
+      "id": "cat-analytics",
+      "name": "Analytics & Growth",
+      "accentColor": "coral",
+      "items": [
+        { "name": "Data Analysis & Business Analysis", "level": "Analysis" },
+        { "name": "EDA & Statistical Analysis", "level": "Stats" },
+        { "name": "Data Visualisation & Dashboarding", "level": "BI" },
+        { "name": "RFM Segmentation", "level": "Growth" },
+        { "name": "A/B Testing", "level": "Experiment" },
+        { "name": "Marketing & Meta Ads", "level": "Growth" },
+        { "name": "Social Media", "level": "Outreach" }
+      ]
+    },
+    {
+      "id": "cat-core",
+      "name": "Core Competencies",
+      "accentColor": "mint",
+      "items": [
+        { "name": "Analytical Thinking", "level": "Core" },
+        { "name": "Structured Problem-Solving", "level": "Core" },
+        { "name": "Stakeholder Communication", "level": "Core" },
+        { "name": "Team Leadership & Mentoring", "level": "Core" }
+      ]
+    }
+  ],
+  "tools": [
+    "Python",
+    "SQL / MySQL",
+    "Power BI",
+    "Advanced Excel",
+    "Google Sheets",
+    "Jupyter",
+    "Flask",
+    "ESP32",
+    "Git / GitHub",
+    "Android Dev",
+    "Gemini AI",
+    "Canva",
+    "Meta Ads"
+  ],
+  "languages": [],
+  "currentlyExploring": []
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="dots-ex" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.8" fill="#171521" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#FFF8EC"/>
+  <rect width="600" height="600" fill="url(#dots-ex)"/>
+  <circle cx="480" cy="140" r="145" fill="#2E5CFF" stroke="#171521" stroke-width="8"/>
+  <!-- Stepped milestone blocks -->
+  <rect x="86" y="346" width="126" height="176" rx="18" fill="#171521"/>
+  <rect x="74" y="334" width="126" height="176" rx="18" fill="#00D1B2" stroke="#171521" stroke-width="8"/>
+
+  <rect x="242" y="256" width="126" height="266" rx="18" fill="#171521"/>
+  <rect x="230" y="244" width="126" height="266" rx="18" fill="#FFD60A" stroke="#171521" stroke-width="8"/>
+
+  <rect x="398" y="166" width="126" height="356" rx="18" fill="#171521"/>
+  <rect x="386" y="154" width="126" height="356" rx="18" fill="#FF4D8D" stroke="#171521" stroke-width="8"/>
+
+  <!-- Geometric briefcase badge -->
+  <rect x="108" y="140" width="144" height="106" rx="20" fill="#171521"/>
+  <rect x="96" y="128" width="144" height="106" rx="20" fill="#A259FF" stroke="#171521" stroke-width="8"/>
+  <path d="M138 128 L138 100 C138 90 146 84 156 84 L180 84 C190 84 198 90 198 100 L198 128" fill="none" stroke="#171521" stroke-width="8"/>
+  <rect x="150" y="168" width="36" height="26" rx="8" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <!-- Upward arrow accent -->
+  <path d="M140 318 L286 196 L354 228 L442 104" fill="none" stroke="#171521" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="442" cy="104" r="18" fill="#FFD60A" stroke="#171521" stroke-width="7"/>
+</svg>

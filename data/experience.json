@@ -1,0 +1,142 @@
+{
+  "_meta": {
+    "schema": "portfolio.experience.v1",
+    "placeholder": false
+  },
+  "items": [
+    {
+      "id": "exp-00",
+      "role": "Product Intern",
+      "organization": "GradRight Inc.",
+      "location": "Gurugram",
+      "type": "Internship · Higher Education",
+      "startDate": "Jun 2026",
+      "endDate": "Present",
+      "current": true,
+      "summary": "Contributing as a Product Management Intern at GradRight Inc. — collaborating on initiatives to enhance product development and deliver impactful solutions. Building for future.",
+      "highlights": [
+        "Collaborating on product development initiatives to deliver impactful higher-education solutions.",
+        "Working across product management and analytics inside a 51–200 person team."
+      ],
+      "skills": ["Product Management", "Product Development", "Analytics"],
+      "accentColor": "cobalt",
+      "image": "./assets/images/gradright-01.svg",
+      "conversationId": "conv-exp-00"
+    },
+    {
+      "id": "exp-00b",
+      "role": "Project Initiator | Team Lead",
+      "organization": "CuriousPi",
+      "location": "D.E.I. Agra",
+      "type": "Self-employed · EdTech Project",
+      "startDate": "Sep 2025",
+      "endDate": "Present",
+      "current": true,
+      "summary": "MBA academic EdTech project exploring how curiosity can be used as a starting point for learning instead of memorization.",
+      "highlights": [
+        "Leading a team of 8 to turn an academic idea into a functional EdTech platform.",
+        "Built a tutor discovery system prioritizing student–tutor alignment over random selection.",
+        "Shaped 'Curiosity Sessions' to make students question, not just consume content.",
+        "Applying MBA concepts in real-time across decisions, execution, and team coordination."
+      ],
+      "skills": ["Product Incubation", "Team Leadership", "EdTech", "Market Research"],
+      "accentColor": "lilac",
+      "image": "./assets/images/project-01.svg",
+      "conversationId": "conv-proj-01"
+    },
+    {
+      "id": "exp-01",
+      "role": "Research & Development Intern",
+      "organization": "Plantables®",
+      "location": "Agra, Uttar Pradesh, India",
+      "type": "Internship · Sustainability Startup",
+      "startDate": "Aug 2024",
+      "endDate": "Aug 2025",
+      "current": false,
+      "summary": "Worked across R&D, operations, and analytics at a sustainability-focused startup, handling multiple projects end-to-end in an unstructured environment.",
+      "highlights": [
+        "Led 10+ end-to-end R&D initiatives involving material innovation, process optimization, and sustainability analysis.",
+        "Conducted carbon emission accounting quantifying 8,188 kg CO2e for a large-scale event; authored SOPs, workflow systems, and digital tracking.",
+        "Built MVP eco-product prototypes (recycled paper, eco-incense, 3D-printed moulds) evaluating scalability and ROI under resource constraints."
+      ],
+      "skills": ["R&D", "Carbon Accounting", "SOPs", "Operations", "Analytics", "Prototyping"],
+      "accentColor": "mint",
+      "image": "./assets/images/experience-01.svg",
+      "conversationId": "conv-exp-01"
+    },
+    {
+      "id": "exp-02",
+      "role": "Project Intern",
+      "organization": "Samvedna Development Society",
+      "location": "Agra",
+      "type": "Internship · Swachh Survekshan 2024",
+      "startDate": "Jun 2024",
+      "endDate": "Aug 2024",
+      "current": false,
+      "summary": "Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024, supporting social media, digital communication, and field operations.",
+      "highlights": [
+        "Handled Bulk Waste Generator (BWG) monitoring and compliance, including field data collection, stakeholder coordination, and tracking implementation.",
+        "Contributed to awareness campaigns, digital communication, and social media outreach for large-scale civic execution."
+      ],
+      "skills": ["IEC Campaigns", "Field Operations", "Stakeholder Management", "Social Media"],
+      "accentColor": "tangerine",
+      "image": "./assets/images/project-05.svg",
+      "conversationId": "conv-exp-02"
+    },
+    {
+      "id": "exp-03",
+      "role": "Initiator – The Helping App",
+      "organization": "Self-Initiated | Remote",
+      "location": "Dayal Bagh",
+      "type": "Peer-to-Peer Academic Support Platform",
+      "startDate": "Aug 2023",
+      "endDate": "May 2024",
+      "current": false,
+      "summary": "Built and launched a student-focused platform (app + website) connecting students seeking academic support with peers willing to help.",
+      "highlights": [
+        "Onboarded 20+ student providers and supported 150+ students seeking academic and college-related assistance.",
+        "Identified student pain points, defined core use cases, and led execution from concept to launch."
+      ],
+      "skills": ["Product Ideation", "User Research", "Platform Development", "Execution"],
+      "accentColor": "coral",
+      "image": "./assets/images/helping-app-01.svg",
+      "conversationId": "conv-proj-helping"
+    },
+    {
+      "id": "exp-04",
+      "role": "Campus Ambassador",
+      "organization": "Internshala",
+      "location": "Agra, Uttar Pradesh, India",
+      "type": "Internship",
+      "startDate": "Oct 2023",
+      "endDate": "Dec 2023",
+      "current": false,
+      "summary": "Promoted Internshala on campus through targeted student promotional activities.",
+      "highlights": [
+        "Drove campus awareness and student outreach for Internshala programs."
+      ],
+      "skills": ["Marketing", "Campus Outreach", "Social Media"],
+      "accentColor": "sunshine",
+      "image": "./assets/images/project-04.svg",
+      "conversationId": "conv-intro"
+    },
+    {
+      "id": "exp-05",
+      "role": "Student Volunteer",
+      "organization": "National Service Scheme (NSS) · Muskurahat · Rekart",
+      "location": "Agra, India",
+      "type": "Volunteering · Social Services",
+      "startDate": "Dec 2022",
+      "endDate": "Present",
+      "current": true,
+      "summary": "Active contributor across social services, education, and sustainability volunteering initiatives.",
+      "highlights": [
+        "Student Volunteer with National Service Scheme (NSS) since Dec 2022 alongside Muskurahat Foundation and Rekart Waste Campaigns."
+      ],
+      "skills": ["Community Engagement", "Environmental Awareness", "Outreach"],
+      "accentColor": "mint",
+      "image": "./assets/images/achievement-01.svg",
+      "conversationId": "conv-ach-01"
+    }
+  ]
+}

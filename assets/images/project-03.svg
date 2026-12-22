@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#FF7A2F"/>
+  <!-- Big lilac circle -->
+  <circle cx="150" cy="150" r="165" fill="#A259FF" stroke="#171521" stroke-width="8"/>
+  <!-- Grid backdrop card -->
+  <rect x="86" y="128" width="444" height="330" rx="28" fill="#171521"/>
+  <rect x="72" y="114" width="444" height="330" rx="28" fill="#FFF8EC" stroke="#171521" stroke-width="8"/>
+  <!-- Chart bars -->
+  <rect x="122" y="294" width="64" height="110" rx="14" fill="#00D1B2" stroke="#171521" stroke-width="6"/>
+  <rect x="206" y="220" width="64" height="184" rx="14" fill="#2E5CFF" stroke="#171521" stroke-width="6"/>
+  <rect x="290" y="264" width="64" height="140" rx="14" fill="#FF4D8D" stroke="#171521" stroke-width="6"/>
+  <rect x="374" y="168" width="64" height="236" rx="14" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <!-- Connecting node polyline -->
+  <polyline points="154,258 238,186 322,226 406,144" fill="none" stroke="#171521" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="154" cy="258" r="12" fill="#FFF8EC" stroke="#171521" stroke-width="6"/>
+  <circle cx="238" cy="186" r="12" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <circle cx="322" cy="226" r="12" fill="#00D1B2" stroke="#171521" stroke-width="6"/>
+  <circle cx="406" cy="144" r="12" fill="#FF4D8D" stroke="#171521" stroke-width="6"/>
+  <!-- Decorative zigzag bottom right -->
+  <polyline points="384,522 416,490 448,522 480,490 512,522 544,490" fill="none" stroke="#171521" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sticker -->
+  <rect x="52" y="486" width="242" height="58" rx="29" fill="#171521"/>
+  <rect x="46" y="480" width="242" height="58" rx="29" fill="#FFF8EC" stroke="#171521" stroke-width="6"/>
+  <text x="167" y="518" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" font-weight="900" fill="#171521">COMPOST360</text>
+</svg>

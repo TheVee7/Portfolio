@@ -1,0 +1,73 @@
+# Varun Dev Sharma — Portfolio (Full Context)
+
+> Builder · PM · Analytics | Product Intern @ GradRight Inc. · MBA @ D.E.I. Agra
+
+## Contact & Profile
+
+- Name: Varun Dev Sharma
+- Handle: `@varundevsharma`
+- Location: Greater Agra Area, India
+- Email: varundevsharma.work@gmail.com
+- Phone: +91-6398793971
+- LinkedIn: https://www.linkedin.com/in/varun-dev-sharma-b88260259 (650 followers · 637 connections)
+- Summary: Pursuing an MBA at Dayalbagh Educational Institute, focusing on applying business and analytical concepts to real-world challenges. Contributing as a Product Management Intern at GradRight Inc., leading CuriousPi (8-member EdTech team), and experienced in sustainability research and student-led initiatives.
+
+## Experience
+
+1. **GradRight Inc. — Product Intern** (`Jun 2026 – Present`, Gurugram · Internship · Higher Education)
+   - Product Management Intern collaborating on initiatives to enhance product development and deliver impactful solutions.
+   - LinkedIn: https://www.linkedin.com/company/gradright/
+2. **CuriousPi — Project Initiator | Team Lead** (`Sep 2025 – Present`, Self-employed · MBA Academic EdTech Project)
+   - Leading a team of 8 to turn an academic idea into a functional EdTech platform.
+   - Built a tutor discovery system prioritizing student–tutor alignment; shaped 'Curiosity Sessions'.
+   - LinkedIn: https://www.linkedin.com/company/curiouspi/
+3. **Plantables® — Research & Development Intern** (`Aug 2024 – Aug 2025`, Agra, Uttar Pradesh, India)
+   - Led 10+ end-to-end R&D initiatives in material innovation, process optimization, and sustainability analysis.
+   - Carbon emission accounting quantifying 8,188 kg CO2e; authored SOPs, workflow systems, and digital tracking.
+   - Built MVP eco-product prototypes (recycled paper, eco-incense, 3D-printed moulds) under resource constraints.
+4. **Samvedna Development Society — Project Intern** (`Jun 2024 – Aug 2024`, Agra · Agra Nagar Nigam | Swachh Survekshan 2024)
+   - IEC Department social media, digital communication, field operations, and Bulk Waste Generator (BWG) monitoring & compliance.
+5. **The Helping App — Initiator** (`Aug 2023 – May 2024`, Dayal Bagh · Self-Initiated | Remote)
+   - Peer-to-peer academic support platform (app + website); onboarded 20+ student providers and supported 150+ students.
+6. **Internshala — Campus Ambassador** (`Oct 2023 – Dec 2023`, Agra, UP)
+   - Promoted Internshala on campus through promotional activities.
+7. **Student Volunteer — National Service Scheme (NSS) · Muskurahat Foundation · Rekart Waste Campaigns** (`Dec 2022 – Present`)
+   - Social services, community engagement, environmental awareness, and outreach.
+
+## Projects
+
+1. **CuriousPi — EdTech Startup** (`Sep 2025 – Present`) — 8-member team, aligned tutor discovery, 'Curiosity Sessions'. https://www.linkedin.com/company/curiouspi/
+2. **Chess Lens** (`Oct 2026`) — Free, open-source chess game analyser using Gemini to explain missed moves and improvements in plain human language for new to intermediate players.
+3. **Data Analytics Portfolio** (`Jan 2026 – Present`) — 500K+ e-commerce transactions (SQL & Python), ~Rs. 3.39B revenue leakage via RFM segmentation/discount elasticity, Power BI dashboards, 10-year financial models for LG Electronics India & Ola Cabs.
+4. **Compost360 — Compost Monitoring System** (`2024–2025`) — Real-time compost monitoring using ESP32 & Python; 3rd Prize (₹10,000) at Anveshna Regional Event (30 Jan 2025).
+5. **Second Chance — Awareness Programme** (`2023–2024`) — Two-phase drive reaching 500+ students, digital outreach, QR-code reward bins. Live site: https://secondchancedei.wixsite.com/secondchance
+6. **BamBeats** (`Aug 2024 – Dec 2024`) — Sustainable speakers crafted from e-waste without virgin materials; handled testing, procurement & vendor communication.
+7. **The Helping App** (`Aug 2023 – May 2024`) — Peer-to-peer academic support platform (app + website); 20+ providers, 150+ students helped.
+8. **MotionAI** (`2024`, Hobby Project) — Personalized Python-based AI assistant automating daily tasks (search, notes, music).
+
+## Education & Certifications
+
+1. **Dayalbagh Educational Institute (D.E.I.), Agra** — MBA – General Management (`Aug 2025 – May 2027`) | 8.9 GPA (up to Module-1) · Top 5 in Batch | Activities: Dissertation, Research, Debate.
+2. **Dayalbagh Educational Institute (D.E.I.), Agra** — B.Voc – Waste Management & Water Sanitation / Sustainability (`Jul 2022 – May 2025`) | CGPA 8.6/10 · Director's Medalist | Activities: Entrepreneurship, Cricket, Chess.
+3. **Advance Excel Modular Course** — Dayalbagh Educational Institute (`Apr 2026`).
+
+## Honors, Awards & Competitions
+
+- **Director's Medal** — Dayalbagh Educational Institute (`Apr 2026`, highest grade points in Bachelor's)
+- **Winner · Rank 1** — SimXStrat Case Study Competition, IIT Delhi (`Mar 2026`)
+- **National Finalist** — Shri Ram Crisis Maina, History & Political Science Society, SRCC (`Mar 2026`, LPG crisis & policy formation)
+- **2nd Rank** — Poster Presentation, AWE & Dayalbagh Educational Institute (`Nov 2025`; listed as 3rd Place in earlier resume PDF)
+- **3rd Prize / 3rd Rank (₹10,000)** — Anveshna Regional Event, Agastya International Foundation & Synopsys (`30 Jan 2025`, Compost 360; mentored two school students)
+- **Qualified** — Cause 2025, CMR University (`Apr 2025`, 8,000+ students across 13 countries)
+- **2nd Position** — English Debate (Intra-faculty), D.E.I. (`Mar 2025`)
+
+## Skills
+
+- **Product & Strategy**: Product Management, Product Incubation, User Research, Qualitative Research, Market Research, Strategic Planning, Operations Management, Process Optimisation, Sustainability
+- **Programming, AI & Tools**: Python (Pandas, NumPy, Matplotlib), Artificial Intelligence (AI), Vibe Coding, Android Development, MySQL / SQL, Power BI, Advanced Excel & Google Sheets, Jupyter & Flask, Git / GitHub, MS Office Suite & Canva
+- **Analytics & Growth**: Data Analysis & Business Analysis, EDA & Statistical Analysis, Data Visualisation & Dashboarding, RFM Segmentation, A/B Testing, Marketing & Meta Ads, Social Media
+- **Core Competencies**: Analytical Thinking, Structured Problem-Solving, Stakeholder Communication, Team Leadership & Mentoring
+
+## Structured Data Files
+
+- `data/profile.json`, `data/experience.json`, `data/projects.json`, `data/education.json`, `data/achievements.json`, `data/competitions.json`, `data/skills.json`, `data/conversations.json`

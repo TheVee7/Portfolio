@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varun Dev Sharma (@varundevsharma) • Portfolio</title>
+  <meta name="description" content="Varun Dev Sharma — Builder · PM · Analytics | Product Intern @ GradRight Inc. · MBA @ D.E.I. Agra. Explore projects, experience, stories, and structured JSON data.">
+  <meta name="author" content="Varun Dev Sharma">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Varun Dev Sharma (@varundevsharma) • Portfolio">
+  <meta property="og:description" content="Builder · PM · Analytics | Product Intern @ GradRight Inc. · MBA @ D.E.I. Agra · CuriousPi Lead · IIT Delhi TRYST '26 Winner.">
+  <meta property="og:image" content="./assets/images/profile-photo.jpg">
+  <meta property="profile:username" content="varundevsharma">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Varun Dev Sharma (@varundevsharma) • Portfolio">
+  <meta name="twitter:description" content="Builder · PM · Analytics | Product Intern @ GradRight Inc. · MBA @ D.E.I. Agra.">
+  <meta name="twitter:image" content="./assets/images/profile-photo.jpg">
+
+  <!-- AI Agent & Machine-Readable Discovery Links (relative for GitHub Pages subdirectories) -->
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM Discovery Guide">
+  <link rel="alternate" type="text/plain" href="./llms-full.txt" title="Full Portfolio Context (Plain Text)">
+  <link rel="alternate" type="application/json" href="./data/profile.json" title="Profile JSON">
+  <link rel="alternate" type="application/json" href="./data/experience.json" title="Experience JSON">
+  <link rel="alternate" type="application/json" href="./data/projects.json" title="Projects JSON">
+  <link rel="alternate" type="application/json" href="./data/education.json" title="Education JSON">
+  <link rel="alternate" type="application/json" href="./data/achievements.json" title="Achievements JSON">
+  <link rel="alternate" type="application/json" href="./data/competitions.json" title="Competitions JSON">
+  <link rel="alternate" type="application/json" href="./data/skills.json" title="Skills JSON">
+  <link rel="alternate" type="application/json" href="./data/conversations.json" title="Conversations JSON">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml" title="Sitemap">
+
+  <!-- Structured Data (Schema.org JSON-LD) for Search & AI Agents -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "dateModified": "2026-12-22",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Varun Dev Sharma",
+      "alternateName": "varundevsharma",
+      "jobTitle": "Product Intern",
+      "description": "Builder · PM · Analytics | Product Intern @ GradRight Inc. · MBA @ Dayalbagh Educational Institute (D.E.I.), Agra. Leading CuriousPi (8-member EdTech team), building Chess Lens, IIT Delhi TRYST '26 Winner, and Director's Medal recipient.",
+      "email": "mailto:varundevsharma.work@gmail.com",
+      "telephone": "+91-6398793971",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Greater Agra Area",
+        "addressRegion": "Uttar Pradesh",
+        "addressCountry": "IN"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "GradRight Inc.",
+        "url": "https://www.linkedin.com/company/gradright/"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Dayalbagh Educational Institute (D.E.I.), Agra"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/varun-dev-sharma-b88260259",
+        "https://secondchancedei.wixsite.com/secondchance"
+      ],
+      "knowsAbout": [
+        "Product Management",
+        "Business Analytics",
+        "Python",
+        "SQL",
+        "Power BI",
+        "Advanced Excel",
+        "User Research",
+        "Sustainability",
+        "EdTech",
+        "Artificial Intelligence"
+      ],
+      "award": [
+        "Director's Medal — Dayalbagh Educational Institute",
+        "Winner (Rank 1) — SimXStrat Case Study Competition, IIT Delhi (TRYST '26)",
+        "National Finalist — Shri Ram Crisis Maina, SRCC",
+        "3rd Prize (₹10,000) — Anveshna Regional Event, Agastya International Foundation & Synopsys",
+        "2nd Rank — Poster Presentation, AWE & D.E.I.",
+        "2nd Position — English Debate (Intra-faculty), D.E.I.",
+        "Qualified — Cause 2025, CMR University (8,000+ students across 13 countries)"
+      ]
+    }
+  }
+  </script>
+
+  <!-- Fonts: Inter (clean IG UI) + Grand Hotel-like script/display accent for IG wordmark feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Modern Instagram Desktop Left Navigation Sidebar -->
+  <aside class="ig-sidebar" id="ig-sidebar" aria-label="Primary navigation">
+    <a href="#tab/posts" class="sidebar-brand" id="brand-link" aria-label="Varun Dev Sharma home">
+      <span class="sidebar-brand-icon" aria-hidden="true">
+        <img src="./assets/icons/favicon.svg" alt="" width="28" height="28">
+      </span>
+      <span class="sidebar-brand-text" id="sidebar-brand-text">Portfolio</span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <button type="button" class="snav-btn is-active" data-nav="profile" aria-label="Home">
+        <span class="snav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="snav-label">Home</span>
+      </button>
+
+      <button type="button" class="snav-btn" id="sidebar-search-btn" data-nav="search" aria-expanded="false" aria-controls="search-drawer" aria-label="Search">
+        <span class="snav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="snav-label">Search</span>
+      </button>
+
+      <button type="button" class="snav-btn" data-nav="projects" aria-label="Projects">
+        <span class="snav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10.2,8.4 16.5,7.5 13.8,13.8 7.5,16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="snav-label">Explore</span>
+      </button>
+
+      <button type="button" class="snav-btn" data-nav="stories" aria-label="Stories">
+        <span class="snav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 8.5h18M9 3l2.2 5.5M14.5 3l2.2 5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><polygon points="10.2,11.6 15.8,14.8 10.2,18" fill="currentColor"/></svg>
+        </span>
+        <span class="snav-label">Stories</span>
+      </button>
+
+      <button type="button" class="snav-btn" data-nav="messages" aria-label="Messages">
+        <span class="snav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.7 13.8l11.8-10.3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="unread-badge" id="nav-unread-badge" hidden>0</span>
+        </span>
+        <span class="snav-label">Messages</span>
+      </button>
+
+      <button type="button" class="snav-btn" data-nav="info" aria-label="About and Data">
+        <span class="snav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="snav-label">About</span>
+      </button>
+
+      <button type="button" class="snav-btn snav-profile-btn" data-nav="profile" aria-label="Profile">
+        <span class="snav-icon">
+          <img id="nav-mini-avatar" src="./assets/images/profile-photo.jpg" alt="" width="24" height="24">
+        </span>
+        <span class="snav-label">Profile</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="snav-btn" id="sidebar-more-btn" aria-label="More options">
+        <span class="snav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="snav-label">More</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-out Instagram Search Drawer -->
+  <aside class="search-drawer" id="search-drawer" aria-label="Search portfolio" hidden>
+    <div class="search-drawer-head">
+      <h2>Search</h2>
+      <button type="button" class="drawer-close-btn" id="search-drawer-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="search-drawer-input-wrap" id="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="ig-search-input" placeholder="Search projects, skills, awards…" aria-label="Search projects, skills, roles, or honors" autocomplete="off">
+    </div>
+    <div class="search-results" id="ig-search-results" role="listbox">
+      <div class="search-quick-hint">Try searching: <strong>GradRight</strong>, <strong>Chess</strong>, <strong>Python</strong>, <strong>Anveshna</strong>, or <strong>IIT Delhi</strong>.</div>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header (exact IG app bar) -->
+  <header class="mobile-topbar" id="topbar">
+    <div class="mobile-topbar-inner">
+      <a href="#tab/posts" class="brand-link" id="mobile-brand-link" aria-label="Go to profile home">
+        <span class="brand-handle" id="topbar-handle">varundevsharma</span>
+        <span class="brand-verified" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.6 2.8 3.8-.5.8 3.7L22 10.7 19.7 14l.6 3.8-3.7.8L14 22l-3.3-2.3-3.8.6-.8-3.7L2 13.3 4.3 10l-.6-3.8 3.7-.8L10 2l2 2Z" fill="#0095F6"/><path d="M8.5 12.2l2.4 2.4 4.8-5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <svg class="brand-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <div class="mobile-top-actions">
+        <button type="button" class="mtop-btn" data-nav="messages" aria-label="Messages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span class="unread-badge" id="mtop-unread-badge" hidden>0</span>
+        </button>
+        <button type="button" class="mtop-btn" id="mobile-menu-btn" aria-label="Options menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Stage -->
+  <div class="app-stage">
+    <main class="page-shell" id="main-content">
+      <div class="status-banner" id="error-banner" role="alert" hidden></div>
+
+      <div class="notice-strip" id="placeholder-notice" hidden>
+        <span class="notice-dot" aria-hidden="true"></span>
+        <span>Template preview · Placeholder content from <code>data/*.json</code></span>
+        <button type="button" class="notice-link" id="jump-data-btn">View JSON</button>
+      </div>
+
+      <!-- Instagram Profile Header -->
+      <section class="profile-card" aria-label="Profile header" id="profile-section">
+        <div class="profile-layout">
+          <div class="avatar-column">
+            <button type="button" class="ig-note-bubble" id="profile-note-btn" aria-label="Open intro note">
+              <span class="ig-note-text" id="profile-status">PM @ GradRight</span>
+            </button>
+            <button type="button" class="avatar-ring-btn" id="avatar-story-btn" aria-label="View intro story">
+              <span class="avatar-ring">
+                <span class="avatar-inner">
+                  <img id="profile-avatar" src="./assets/images/profile-photo.jpg" alt="Varun Dev Sharma" width="150" height="150">
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="profile-top-row">
+            <div class="handle-wrap">
+              <span class="profile-handle" id="profile-username">varundevsharma</span>
+              <span class="verified-badge" title="Verified" aria-label="Verified badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 2.8 3.8-.5.8 3.7L22 10.7 19.7 14l.6 3.8-3.7.8L14 22l-3.3-2.3-3.8.6-.8-3.7L2 13.3 4.3 10l-.6-3.8 3.7-.8L10 2l2 2Z" fill="#0095F6"/><path d="M8.5 12.2l2.4 2.4 4.8-5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="profile-actions desktop-actions">
+              <button type="button" class="btn btn-ig-follow" id="btn-follow" aria-pressed="false">
+                <span id="btn-follow-label">Follow</span>
+              </button>
+              <button type="button" class="btn btn-ig-secondary" id="btn-open-dm">Message</button>
+              <a class="btn btn-ig-secondary" id="btn-email-direct" href="mailto:varundevsharma.work@gmail.com">Email</a>
+              <button type="button" class="btn btn-ig-icon" id="btn-open-options" aria-label="More options" title="More options">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <ul class="stats-row" id="profile-stats" aria-label="Profile statistics"></ul>
+
+          <div class="bio-block">
+            <div class="name-line">
+              <h1 class="display-name" id="profile-display-name">Varun Dev Sharma</h1>
+              <span class="pronouns-tag" id="profile-pronouns" hidden></span>
+            </div>
+            <p class="headline-pill" id="profile-headline">Builder · PM · Analytics | GradRight Inc. · DEI</p>
+            <div class="bio-lines" id="profile-bio"></div>
+            <div class="meta-links" id="profile-meta"></div>
+          </div>
+
+          <div class="mobile-actions-row">
+            <button type="button" class="btn btn-ig-follow" id="btn-follow-mobile" aria-pressed="false">Follow</button>
+            <button type="button" class="btn btn-ig-secondary" id="btn-open-dm-mobile">Message</button>
+            <a class="btn btn-ig-secondary" id="btn-email-mobile" href="mailto:varundevsharma.work@gmail.com">Email</a>
+            <button type="button" class="btn btn-ig-secondary btn-ig-compact" id="btn-play-intro" aria-label="Play stories" title="Play stories">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="social-row" id="social-links" aria-label="Social links" hidden></div>
+        </div>
+      </section>
+
+      <!-- Story Highlights Row -->
+      <section class="highlights-section" aria-label="Story highlights" id="highlights-section">
+        <button type="button" class="circle-arrow-btn hl-arrow hl-arrow-prev" id="highlights-prev" aria-label="Scroll highlights left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="highlights-track" id="highlights-track" role="list"></div>
+        <button type="button" class="circle-arrow-btn hl-arrow hl-arrow-next" id="highlights-next" aria-label="Scroll highlights right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </section>
+
+      <!-- Profile Tabs -->
+      <section class="tabs-section" aria-label="Portfolio sections">
+        <div class="tabs-bar" role="tablist" aria-label="Profile tabs">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-posts" id="tab-posts" data-tab="posts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Posts</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-projects" id="tab-projects" data-tab="projects">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><polygon points="10,8.5 16,12 10,15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Projects</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-experience" id="tab-experience" data-tab="experience">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Work</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-skills" id="tab-skills" data-tab="skills">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.2L21 11l-6.4 2.8L12 20l-2.6-6.2L3 11l6.4-2.8L12 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Skills</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-info" id="tab-info" data-tab="info">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>About</span>
+          </button>
+        </div>
+
+        <div class="tab-panel is-active" id="panel-posts" role="tabpanel" aria-labelledby="tab-posts">
+          <div class="posts-grid" id="posts-grid" aria-live="polite"></div>
+        </div>
+        <div class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+          <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+          <div class="posts-grid projects-grid" id="projects-grid"></div>
+        </div>
+        <div class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+          <div class="timeline-list" id="experience-list"></div>
+        </div>
+        <div class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+          <div class="skills-layout" id="skills-layout"></div>
+        </div>
+        <div class="tab-panel" id="panel-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+          <div class="info-layout" id="info-layout"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./llms-full.txt">llms-full.txt</a>
+        <a href="./data/profile.json">JSON Data</a>
+        <a href="./sitemap.xml">Sitemap</a>
+        <a href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <p class="footer-copy" id="footer-copy">© 2026 Varun Dev Sharma</p>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="mnav-btn is-active" data-nav="profile" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="mnav-btn" id="mobile-search-btn" data-nav="search" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="mnav-btn" data-nav="stories" aria-label="Stories">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10,8.5 16,12 10,15.5" fill="currentColor"/></svg>
+    </button>
+    <button type="button" class="mnav-btn" data-nav="messages" aria-label="Direct messages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="unread-badge" id="mobile-unread-badge" hidden>0</span>
+    </button>
+    <button type="button" class="mnav-btn mnav-avatar-btn" data-nav="info" aria-label="About and data">
+      <img id="mobile-nav-avatar" src="./assets/images/profile-photo.jpg" alt="" width="24" height="24">
+    </button>
+  </nav>
+
+  <!-- Options Menu Sheet (••• / More) -->
+  <div class="modal-overlay options-overlay" id="options-modal" role="dialog" aria-modal="true" aria-label="Profile options" hidden>
+    <div class="ig-options-sheet">
+      <a class="ig-option-row" id="opt-linkedin" href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+      <a class="ig-option-row" id="opt-email" href="mailto:varundevsharma.work@gmail.com">Email Varun</a>
+      <a class="ig-option-row" id="opt-call" href="tel:+916398793971">Call +91-6398793971</a>
+      <button type="button" class="ig-option-row" id="opt-stories">Play story highlights</button>
+      <button type="button" class="ig-option-row" id="opt-copy-link">Copy profile link</button>
+      <button type="button" class="ig-option-row" id="opt-json">View JSON data &amp; llms.txt</button>
+      <button type="button" class="ig-option-row ig-option-cancel" id="opt-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Post Detail Modal (with double-tap heart burst!) -->
+  <div class="modal-overlay post-modal-overlay" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title" hidden>
+    <button type="button" class="modal-nav-arrow modal-prev" id="post-prev-btn" aria-label="Previous post">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="post-modal-card">
+      <button type="button" class="modal-close-btn" id="post-close-btn" aria-label="Close post">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="post-modal-media" id="post-modal-media" title="Double-click to like">
+        <span class="media-badge" id="post-modal-badge" hidden>PROJECT</span>
+        <img id="post-modal-img" src="./assets/images/project-01.svg" alt="">
+        <span class="media-heart-burst" id="media-heart-burst" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 20.4l-1.3-1.2C5.2 14.3 2 11.4 2 7.8 2 4.9 4.2 2.8 7 2.8c1.6 0 3.2.8 4.1 2l.9 1.2.9-1.2c.9-1.2 2.5-2 4.1-2 2.8 0 5 2.1 5 5 0 3.6-3.2 6.5-8.7 11.4L12 20.4Z" fill="#FFFFFF"/></svg>
+        </span>
+      </div>
+
+      <div class="post-modal-side">
+        <div class="post-modal-header">
+          <img class="mini-avatar" id="post-modal-avatar" src="./assets/images/profile-photo.jpg" alt="" width="34" height="34">
+          <div class="post-modal-author">
+            <strong id="post-modal-handle">varundevsharma</strong>
+            <span id="post-modal-subtitle">Category · Year</span>
+          </div>
+        </div>
+
+        <div class="post-modal-body" id="post-modal-body">
+          <h2 id="post-modal-title">Post Title</h2>
+          <p class="post-caption" id="post-modal-caption"></p>
+          <div id="post-modal-details"></div>
+        </div>
+
+        <div class="post-modal-footer">
+          <div class="post-action-icons">
+            <button type="button" class="icon-action-btn" id="post-like-btn" aria-label="Like post" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4l-1.3-1.2C5.2 14.3 2 11.4 2 7.8 2 4.9 4.2 2.8 7 2.8c1.6 0 3.2.8 4.1 2l.9 1.2.9-1.2c.9-1.2 2.5-2 4.1-2 2.8 0 5 2.1 5 5 0 3.6-3.2 6.5-8.7 11.4L12 20.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-action-btn" id="post-comment-dm-btn" aria-label="Open details in DM">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-action-btn" id="post-share-btn" aria-label="Copy link to post">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-action-btn save-right" id="post-save-btn" aria-label="Save post" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="post-meta-foot">
+            <span class="post-counter" id="post-modal-counter">1 / 12</span>
+            <button type="button" class="post-dm-link-btn" id="post-more-details-btn">More details in DM →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="modal-nav-arrow modal-next" id="post-next-btn" aria-label="Next post">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- Instagram-Grade Full-Screen Story Viewer (with Peeking Decks & 3D Cube Flip!) -->
+  <div class="story-overlay" id="story-viewer" role="dialog" aria-modal="true" aria-labelledby="story-deck-title" hidden>
+    <div class="story-desktop-top">
+      <span class="story-top-wordmark">varundevsharma</span>
+      <button type="button" class="story-top-close" id="story-outer-close-btn" aria-label="Close stories">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="story-carousel-row">
+      <!-- Peeking previous deck preview (desktop Instagram style) -->
+      <button type="button" class="story-peek story-peek-prev" id="story-peek-prev" aria-label="Previous highlight deck" hidden>
+        <img class="peek-bg" id="peek-prev-bg" alt="">
+        <span class="peek-center">
+          <span class="peek-ring"><img id="peek-prev-avatar" alt=""></span>
+          <strong id="peek-prev-label"></strong>
+        </span>
+      </button>
+
+      <button type="button" class="story-arrow story-arrow-prev" id="story-prev-btn" aria-label="Previous story slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- 3D Cube Transition Stage -->
+      <div class="story-cube-viewport" id="story-cube-viewport">
+        <div class="story-cube-track" id="story-cube-track">
+          <div class="story-stage theme-coral" id="story-stage">
+            <div class="story-bg-pattern" aria-hidden="true"></div>
+            <div class="story-deco-circle" aria-hidden="true"></div>
+            <div class="story-deco-arc" aria-hidden="true"></div>
+            <svg class="story-deco-squiggle" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+              <path d="M6 26 Q22 4 38 26 T70 26 T102 26" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+
+            <div class="story-chrome-top">
+              <div class="story-progress-bar" id="story-progress" aria-hidden="true"></div>
+              <div class="story-header">
+                <div class="story-deck-info">
+                  <img class="story-deck-avatar" id="story-deck-avatar" src="./assets/images/profile-photo.jpg" alt="" width="32" height="32">
+                  <div class="story-deck-text">
+                    <strong id="story-deck-title">About</strong>
+                    <span id="story-slide-meta">1 / 2</span>
+                  </div>
+                </div>
+                <div class="story-header-controls">
+                  <button type="button" class="story-ctrl-btn" id="story-pause-btn" aria-label="Pause story" aria-pressed="false">
+                    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" hidden><polygon points="7,5 19,12 7,19" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" class="story-ctrl-btn" id="story-close-btn" aria-label="Close story viewer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="story-tap-zone tap-prev" id="story-tap-prev" aria-label="Previous slide"></button>
+            <button type="button" class="story-tap-zone tap-next" id="story-tap-next" aria-label="Next slide"></button>
+
+            <div class="story-content" id="story-content">
+              <div class="story-top-meta">
+                <span class="story-eyebrow" id="story-eyebrow">HIGHLIGHT</span>
+                <span class="story-date-pill" id="story-date">2026</span>
+              </div>
+
+              <div class="story-media-frame" id="story-media-frame">
+                <img id="story-image" src="./assets/images/profile-photo.jpg" alt="">
+                <span class="story-media-badge" id="story-badge">NEW</span>
+              </div>
+
+              <div class="story-copy-card">
+                <h2 class="story-title" id="story-title">Slide Title</h2>
+                <p class="story-body" id="story-body">Slide body text</p>
+                <div class="story-tags" id="story-tags"></div>
+              </div>
+            </div>
+
+            <div class="story-heart-burst" id="story-heart-burst" aria-hidden="true"></div>
+
+            <div class="story-footer">
+              <button type="button" class="story-cta-btn" id="story-more-btn">
+                <span>More details in DM…</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="story-heart-btn" id="story-heart-btn" aria-label="Like story" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4l-1.3-1.2C5.2 14.3 2 11.4 2 7.8 2 4.9 4.2 2.8 7 2.8c1.6 0 3.2.8 4.1 2l.9 1.2.9-1.2c.9-1.2 2.5-2 4.1-2 2.8 0 5 2.1 5 5 0 3.6-3.2 6.5-8.7 11.4L12 20.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="story-arrow story-arrow-next" id="story-next-btn" aria-label="Next story slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Peeking next deck preview (desktop Instagram style) -->
+      <button type="button" class="story-peek story-peek-next" id="story-peek-next" aria-label="Next highlight deck" hidden>
+        <img class="peek-bg" id="peek-next-bg" alt="">
+        <span class="peek-center">
+          <span class="peek-ring"><img id="peek-next-avatar" alt=""></span>
+          <strong id="peek-next-label"></strong>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Instagram Direct Messages Interface -->
+  <div class="modal-overlay dm-overlay" id="dm-overlay" role="dialog" aria-modal="true" aria-labelledby="dm-thread-title" hidden>
+    <div class="dm-shell view-inbox" id="dm-shell">
+      <aside class="dm-inbox" aria-label="Conversations list">
+        <div class="dm-inbox-header">
+          <div>
+            <span class="dm-inbox-handle" id="dm-inbox-handle">varundevsharma</span>
+            <h2 class="dm-inbox-title">Messages</h2>
+          </div>
+          <button type="button" class="story-ctrl-btn dm-close-btn" id="dm-close-inbox-btn" aria-label="Close messages">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="dm-inbox-note">
+          <span class="dm-tab-label">Primary</span>
+          <span class="dm-note-sub">Guided · Not AI</span>
+        </div>
+        <div class="dm-thread-list" id="dm-thread-list" role="list"></div>
+      </aside>
+
+      <section class="dm-thread" aria-label="Active conversation">
+        <header class="dm-thread-header">
+          <button type="button" class="dm-back-btn" id="dm-back-btn" aria-label="Back to conversations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="dm-back-label" id="dm-back-label">Back</span>
+          </button>
+
+          <img class="dm-thread-avatar" id="dm-thread-avatar" src="./assets/images/profile-photo.jpg" alt="" width="40" height="40">
+          <div class="dm-thread-meta">
+            <h2 id="dm-thread-title">Quick Intro</h2>
+            <p id="dm-thread-subtitle">varundevsharma</p>
+          </div>
+
+          <div class="dm-header-actions">
+            <button type="button" class="dm-mini-btn" id="dm-skip-btn" title="Show all messages immediately">Skip</button>
+            <button type="button" class="story-ctrl-btn dm-close-btn" id="dm-close-thread-btn" aria-label="Close messages">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="dm-messages" id="dm-messages" role="log" aria-live="polite"></div>
+
+        <footer class="dm-footer">
+          <div class="dm-quick-actions">
+            <button type="button" class="dm-chip-btn" id="dm-replay-btn">Replay</button>
+            <button type="button" class="dm-chip-btn" id="dm-next-thread-btn">Next project</button>
+            <button type="button" class="dm-chip-btn" id="dm-copy-email-btn">Copy email</button>
+            <button type="button" class="dm-chip-btn" id="dm-open-inbox-btn">All threads</button>
+          </div>
+          <div class="dm-footer-label">Static pre-authored walkthrough</div>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="noscript-box">
+      <h1>Varun Dev Sharma (@varundevsharma)</h1>
+      <p><strong>Builder · PM · Analytics | Product Intern @ GradRight Inc. · MBA @ D.E.I., Agra</strong></p>
+      <p>Location: Greater Agra Area, India · Email: varundevsharma.work@gmail.com · Phone: +91-6398793971 · LinkedIn: <a href="https://www.linkedin.com/in/varun-dev-sharma-b88260259">linkedin.com/in/varun-dev-sharma-b88260259</a></p>
+      <h2>Agent-Friendly Discovery &amp; Source of Truth</h2>
+      <ul>
+        <li><a href="./llms.txt">llms.txt</a> — concise AI agent routing guide</li>
+        <li><a href="./llms-full.txt">llms-full.txt</a> — full plain-text portfolio summary</li>
+        <li><a href="./sitemap.xml">sitemap.xml</a> — XML sitemap of all endpoints</li>
+        <li><a href="./robots.txt">robots.txt</a> — crawler directives</li>
+        <li><a href="./data/profile.json">data/profile.json</a> — profile, bio &amp; intro slides</li>
+        <li><a href="./data/experience.json">data/experience.json</a> — GradRight, CuriousPi, Plantables®, Samvedna, Helping App, Internshala, NSS</li>
+        <li><a href="./data/projects.json">data/projects.json</a> — 8 projects (CuriousPi, Chess Lens, Data Analytics, Compost360, Second Chance, BamBeats, Helping App, MotionAI)</li>
+        <li><a href="./data/education.json">data/education.json</a> — MBA, B.Voc &amp; Advance Excel cert</li>
+        <li><a href="./data/achievements.json">data/achievements.json</a> — Director's Medal, MBA Top 5, Volunteering</li>
+        <li><a href="./data/competitions.json">data/competitions.json</a> — IIT Delhi, SRCC, Poster, Anveshna, Cause 2025, Debate</li>
+        <li><a href="./data/skills.json">data/skills.json</a> — 30 skills across 4 categories</li>
+        <li><a href="./data/conversations.json">data/conversations.json</a> — guided DM walkthrough threads</li>
+      </ul>
+    </div>
+  </noscript>
+
+  <script src="./js/data.js" defer></script>
+  <script src="./js/stories.js" defer></script>
+  <script src="./js/messages.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

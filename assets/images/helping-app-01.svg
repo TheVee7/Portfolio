@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="dots-ha" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.8" fill="#171521" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#FF7A2F"/>
+  <rect width="600" height="600" fill="url(#dots-ha)"/>
+  <circle cx="110" cy="490" r="140" fill="#A259FF" stroke="#171521" stroke-width="8"/>
+  <!-- Peer chat bubble 1 -->
+  <rect x="92" y="128" width="290" height="128" rx="34" fill="#171521"/>
+  <rect x="78" y="114" width="290" height="128" rx="34" fill="#FFF8EC" stroke="#171521" stroke-width="8"/>
+  <circle cx="140" cy="178" r="26" fill="#00D1B2" stroke="#171521" stroke-width="6"/>
+  <rect x="184" y="156" width="146" height="18" rx="9" fill="#171521"/>
+  <rect x="184" y="186" width="104" height="16" rx="8" fill="#FF4D8D"/>
+  <!-- Peer chat bubble 2 -->
+  <rect x="234" y="294" width="290" height="128" rx="34" fill="#171521"/>
+  <rect x="220" y="280" width="290" height="128" rx="34" fill="#2E5CFF" stroke="#171521" stroke-width="8"/>
+  <circle cx="282" cy="344" r="26" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <rect x="326" y="322" width="146" height="18" rx="9" fill="#FFF8EC"/>
+  <rect x="326" y="352" width="96" height="16" rx="8" fill="#00D1B2"/>
+  <!-- Connecting sparkle -->
+  <path d="M468 112 L480 140 L508 152 L480 164 L468 192 L456 164 L428 152 L456 140 Z" fill="#FFD60A" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Sticker -->
+  <rect x="284" y="486" width="268" height="58" rx="29" fill="#171521"/>
+  <rect x="278" y="480" width="268" height="58" rx="29" fill="#FFF8EC" stroke="#171521" stroke-width="6"/>
+  <text x="412" y="518" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="21" font-weight="900" fill="#171521">HELPING APP</text>
+</svg>

@@ -1,0 +1,92 @@
+{
+  "_meta": {
+    "schema": "portfolio.competitions.v1",
+    "placeholder": false
+  },
+  "items": [
+    {
+      "id": "comp-01",
+      "name": "SimXStrat Case Study Competition",
+      "organizer": "IIT Delhi (TRYST '26)",
+      "date": "Mar 2026",
+      "placement": "Winner · Rank 1",
+      "category": "Case Study",
+      "teamSize": "",
+      "summary": "Secured Rank 1 in SimXStrat, a case study competition hosted at IIT Delhi challenging participants to develop and present strategic solutions to real-world business scenarios.",
+      "deliverables": ["Business Case Analysis", "Strategy Presentation"],
+      "accentColor": "cobalt",
+      "image": "./assets/images/competition-01.svg",
+      "conversationId": "conv-comp-01"
+    },
+    {
+      "id": "comp-02",
+      "name": "Shri Ram Crisis Maina",
+      "organizer": "History & Political Science Society, SRCC",
+      "date": "Mar 2026",
+      "placement": "National Finalist",
+      "category": "Crisis Management",
+      "teamSize": "",
+      "summary": "Analysed the LPG crisis in a national crisis management competition at SRCC, exploring government decision-making and policy formation during critical situations.",
+      "deliverables": ["LPG Crisis Analysis", "Policy Pitch"],
+      "accentColor": "lilac",
+      "image": "./assets/images/project-06.svg",
+      "conversationId": "conv-comp-01"
+    },
+    {
+      "id": "comp-03",
+      "name": "Poster Presentation — Dialogue on Entrepreneurship",
+      "organizer": "AWE & Dayalbagh Educational Institute",
+      "date": "Nov 2025",
+      "placement": "2nd Rank",
+      "category": "Poster",
+      "teamSize": "",
+      "summary": "Presented a business concept in poster format, earning second place and receiving the Director Sir's distinguished attention.",
+      "deliverables": ["Business Concept Poster", "Pitch"],
+      "accentColor": "coral",
+      "image": "./assets/images/project-01.svg",
+      "conversationId": "conv-comp-01"
+    },
+    {
+      "id": "comp-04",
+      "name": "Anveshna Regional Event",
+      "organizer": "Agastya International Foundation & Synopsys",
+      "date": "30 Jan 2025",
+      "placement": "3rd Prize · ₹10,000",
+      "category": "Engineering & Science Fair",
+      "teamSize": "",
+      "summary": "Ranked 3rd (₹10,000 prize) for \"Compost 360: Revolutionizing Waste Management\" — mentored two school students to present the engineering project alongside us.",
+      "deliverables": ["Compost 360 Showcase", "Student Mentoring"],
+      "accentColor": "tangerine",
+      "image": "./assets/images/anveshna-2025.jpg",
+      "conversationId": "conv-comp-01"
+    },
+    {
+      "id": "comp-05",
+      "name": "Cause 2025",
+      "organizer": "CMR University",
+      "date": "Apr 2025",
+      "placement": "Qualified",
+      "category": "Global",
+      "teamSize": "",
+      "summary": "Qualified for Cause 2025 among 8,000+ students from 13 countries.",
+      "deliverables": ["Global Qualifier Entry"],
+      "accentColor": "mint",
+      "image": "./assets/images/skills-01.svg",
+      "conversationId": "conv-comp-01"
+    },
+    {
+      "id": "comp-06",
+      "name": "English Debate (Intra-faculty)",
+      "organizer": "Dayalbagh Educational Institute (D.E.I.)",
+      "date": "Mar 2025",
+      "placement": "2nd Position",
+      "category": "Debate",
+      "teamSize": "",
+      "summary": "Secured 2nd position in the intra-faculty English Debate at Dayalbagh Educational Institute.",
+      "deliverables": ["Debate Finals"],
+      "accentColor": "sunshine",
+      "image": "./assets/images/education-01.svg",
+      "conversationId": "conv-comp-01"
+    }
+  ]
+}

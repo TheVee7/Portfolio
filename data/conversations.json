@@ -1,0 +1,555 @@
+{
+  "_meta": {
+    "schema": "portfolio.conversations.v1",
+    "placeholder": false
+  },
+  "threads": [
+    {
+      "id": "conv-intro",
+      "title": "Quick Intro",
+      "subtitle": "Builder · PM · Analytics",
+      "category": "Profile",
+      "accentColor": "coral",
+      "avatar": "./assets/images/profile-photo.jpg",
+      "relatedType": "profile",
+      "relatedId": "profile",
+      "unread": true,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Hey Varun! Give me the quick intro — what are you building right now?"
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Hey! I'm Varun Dev Sharma — currently a Product Intern at GradRight Inc. (Gurugram) and pursuing my MBA at Dayalbagh Educational Institute (D.E.I.), Agra (8.9 GPA, Top 5 in Batch)."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "I also lead CuriousPi (an 8-member EdTech project), build tools like Chess Lens, and bring sustainability R&D & analytics experience from Plantables® and my Director's Medal B.Voc degree."
+        },
+        {
+          "sender": "owner",
+          "type": "chips",
+          "time": "Now",
+          "label": "Focus areas",
+          "items": ["Product Management", "Analytics", "EdTech", "AI & Sustainability"]
+        },
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Best way to reach you?"
+        },
+        {
+          "sender": "owner",
+          "type": "links",
+          "time": "Now",
+          "items": [
+            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259" },
+            { "label": "Email Varun", "url": "mailto:varundevsharma.work@gmail.com" },
+            { "label": "Call +91-6398793971", "url": "tel:+916398793971" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conv-exp-00",
+      "title": "GradRight Inc.",
+      "subtitle": "Product Intern · Jun 2026 – Present",
+      "category": "Experience",
+      "accentColor": "cobalt",
+      "avatar": "./assets/images/gradright-01.svg",
+      "relatedType": "experience",
+      "relatedId": "exp-00",
+      "unread": true,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "What are you up to at GradRight?"
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/gradright-01.svg",
+          "kicker": "JUN 2026 – PRESENT · GURUGRAM",
+          "title": "Product Intern @ GradRight Inc.",
+          "text": "Building for future — collaborating on product development initiatives in Higher Education."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "As a Product Management Intern at GradRight Inc., I collaborate on initiatives to enhance product development and deliver impactful solutions."
+        },
+        {
+          "sender": "owner",
+          "type": "links",
+          "time": "Now",
+          "items": [
+            { "label": "GradRight on LinkedIn", "url": "https://www.linkedin.com/company/gradright/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conv-proj-01",
+      "title": "CuriousPi",
+      "subtitle": "Team Lead · 8-member EdTech team",
+      "category": "Startup",
+      "accentColor": "lilac",
+      "avatar": "./assets/images/project-01.svg",
+      "relatedType": "project",
+      "relatedId": "proj-01",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Tell me more about CuriousPi!"
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/project-01.svg",
+          "kicker": "SEP 2025 – PRESENT · EDTECH PROJECT",
+          "title": "CuriousPi — Project Initiator & Team Lead",
+          "text": "Exploring how curiosity — not memorization — can be the starting point for learning."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "I lead an 8-member team turning CuriousPi into a functional EdTech platform: building a tutor discovery system prioritizing student–tutor alignment and shaping 'Curiosity Sessions' so students question rather than just consume content."
+        },
+        {
+          "sender": "owner",
+          "type": "metrics",
+          "time": "Now",
+          "items": [
+            { "value": "8", "label": "Team Members" },
+            { "value": "Sep '25+", "label": "Timeline" }
+          ]
+        },
+        {
+          "sender": "owner",
+          "type": "links",
+          "time": "Now",
+          "items": [
+            { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conv-proj-chess",
+      "title": "Chess Lens",
+      "subtitle": "Open-source Gemini chess analyser",
+      "category": "AI / Product",
+      "accentColor": "lilac",
+      "avatar": "./assets/images/chess-lens-01.svg",
+      "relatedType": "project",
+      "relatedId": "proj-02",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Wait — tell me about Chess Lens!"
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/chess-lens-01.svg",
+          "kicker": "OCT 2026 · FREE & OPEN SOURCE",
+          "title": "Chess Lens — AI Chess Game Analyser",
+          "text": "Explains chess games in a plain human tone using Gemini."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "New and intermediate players often can't make sense of raw engine numbers. Chess Lens uses Gemini to explain where you missed a move and what could be improved — free, open-source, and actively being refined."
+        },
+        {
+          "sender": "owner",
+          "type": "chips",
+          "time": "Now",
+          "label": "Focus",
+          "items": ["Gemini AI", "Open Source", "Chess Coaching", "Feedback Welcome"]
+        }
+      ]
+    },
+    {
+      "id": "conv-proj-02",
+      "title": "Data Analytics",
+      "subtitle": "500K+ txns · Power BI · Excel",
+      "category": "Analytics",
+      "accentColor": "coral",
+      "avatar": "./assets/images/project-02.svg",
+      "relatedType": "project",
+      "relatedId": "proj-03",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Walk me through the Data Analytics Portfolio!"
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/project-02.svg",
+          "kicker": "JAN 2026 – PRESENT",
+          "title": "Data Analytics Portfolio",
+          "text": "SQL, Python, Power BI, and Excel work covering e-commerce revenue leakage and 10-year financial models."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Analysed 500K+ e-commerce transactions using SQL and Python, identifying ~Rs. 3.39B in revenue leakage via RFM segmentation, discount elasticity, and order-completion analysis — plus Power BI dashboards and 10-year financial models for LG Electronics India and Ola Cabs."
+        },
+        {
+          "sender": "owner",
+          "type": "metrics",
+          "time": "Now",
+          "items": [
+            { "value": "500K+", "label": "Transactions" },
+            { "value": "~Rs. 3.39B", "label": "Leakage Found" },
+            { "value": "10-Yr", "label": "Fin. Models" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conv-proj-03",
+      "title": "Compost360",
+      "subtitle": "ESP32 & Python · Anveshna 3rd Prize",
+      "category": "Hardware / IoT",
+      "accentColor": "tangerine",
+      "avatar": "./assets/images/project-03.svg",
+      "relatedType": "project",
+      "relatedId": "proj-04",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "How does Compost360 work?"
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/anveshna-2025.jpg",
+          "kicker": "ESP32 & PYTHON · ANVESHNA 3RD PRIZE (₹10,000)",
+          "title": "Compost360 — Compost Monitoring System",
+          "text": "Real-time monitoring system using ESP32 & Python — mentored two school students to present it at Anveshna Regional Event."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Built with ESP32 sensors and Python models to assess compost conditions over time and optimise institutional composting efficiency."
+        }
+      ]
+    },
+    {
+      "id": "conv-proj-04",
+      "title": "Second Chance",
+      "subtitle": "Sustainability Campaign · 500+ students",
+      "category": "Campaign",
+      "accentColor": "mint",
+      "avatar": "./assets/images/project-04.svg",
+      "relatedType": "project",
+      "relatedId": "proj-05",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Tell me about Second Chance!"
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/project-04.svg",
+          "kicker": "2023 – 2024 · TEAM LEAD & INITIATOR",
+          "title": "Second Chance — Awareness Programme",
+          "text": "Two-phase sustainability awareness drive with content creation, digital outreach & QR-code reward bins."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Reached 500+ students through awareness campaigns focused on sustainable behavior, digital outreach, and QR-code reward bins for plastic collection."
+        },
+        {
+          "sender": "owner",
+          "type": "links",
+          "time": "Now",
+          "items": [
+            { "label": "Visit Second Chance site", "url": "https://secondchancedei.wixsite.com/secondchance" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conv-proj-bambeats",
+      "title": "BamBeats",
+      "subtitle": "E-waste sustainable speakers",
+      "category": "Sustainability",
+      "accentColor": "sunshine",
+      "avatar": "./assets/images/bambeats-01.svg",
+      "relatedType": "project",
+      "relatedId": "proj-06",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Speakers from e-waste? Tell me about BamBeats!"
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/bambeats-01.svg",
+          "kicker": "AUG – DEC 2024 · CIRCULAR DESIGN",
+          "title": "BamBeats",
+          "text": "Sustainable speakers designed from e-waste without using virgin materials."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "I handled testing, procurement, and vendor communication, building functional speaker systems completely without virgin materials."
+        }
+      ]
+    },
+    {
+      "id": "conv-proj-helping",
+      "title": "The Helping App",
+      "subtitle": "Peer academic support · 150+ students",
+      "category": "Product",
+      "accentColor": "tangerine",
+      "avatar": "./assets/images/helping-app-01.svg",
+      "relatedType": "project",
+      "relatedId": "proj-07",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "How did The Helping App start?"
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Between Aug 2023 and May 2024, I built and launched a peer-to-peer academic support platform (app + website) from scratch — identifying student pain points, defining core use cases, and shipping it."
+        },
+        {
+          "sender": "owner",
+          "type": "metrics",
+          "time": "Now",
+          "items": [
+            { "value": "20+", "label": "Providers" },
+            { "value": "150+", "label": "Students Helped" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conv-proj-motionai",
+      "title": "MotionAI",
+      "subtitle": "Python AI task assistant",
+      "category": "AI / Product",
+      "accentColor": "cobalt",
+      "avatar": "./assets/images/motion-ai-01.svg",
+      "relatedType": "project",
+      "relatedId": "proj-08",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "What does MotionAI do?"
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "A personalized Python-based AI assistant hobby project (2024) built to automate daily tasks — search, notes, and music — with custom features for a smoother workflow."
+        }
+      ]
+    },
+    {
+      "id": "conv-exp-01",
+      "title": "Plantables®",
+      "subtitle": "R&D Intern · Aug 2024 – Aug 2025",
+      "category": "Experience",
+      "accentColor": "mint",
+      "avatar": "./assets/images/experience-01.svg",
+      "relatedType": "experience",
+      "relatedId": "exp-01",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "What did you work on at Plantables®?"
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "I worked across R&D, operations, and analytics at Plantables® (Aug 2024 – Aug 2025, Agra) — leading 10+ initiatives in material innovation, process optimization, and sustainability analysis."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Highlights included carbon emission accounting for a large-scale event (8,188 kg CO2e quantified), SOPs & digital tracking workflows, and MVP eco-product prototypes (recycled paper, eco-incense, 3D-printed moulds)."
+        },
+        {
+          "sender": "owner",
+          "type": "metrics",
+          "time": "Now",
+          "items": [
+            { "value": "10+", "label": "Initiatives" },
+            { "value": "8,188 kg", "label": "CO2e Accounted" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conv-exp-02",
+      "title": "Samvedna / Swachh '24",
+      "subtitle": "Project Intern · Jun – Aug 2024",
+      "category": "Experience",
+      "accentColor": "tangerine",
+      "avatar": "./assets/images/project-05.svg",
+      "relatedType": "experience",
+      "relatedId": "exp-02",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Tell me about your Swachh Survekshan 2024 internship!"
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024 (Jun–Aug 2024) — handling Bulk Waste Generator (BWG) monitoring and compliance, field data collection, stakeholder coordination, social media, and digital communication."
+        }
+      ]
+    },
+    {
+      "id": "conv-ach-01",
+      "title": "Honors & Volunteering",
+      "subtitle": "Director's Medal · Top 5 MBA · NSS",
+      "category": "Awards",
+      "accentColor": "sunshine",
+      "avatar": "./assets/images/achievement-01.svg",
+      "relatedType": "achievement",
+      "relatedId": "ach-01",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Share a recap of your academic honors and volunteering!"
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/achievement-01.svg",
+          "kicker": "ACADEMICS · D.E.I. AGRA",
+          "title": "Director's Medal & Top 5 in Batch",
+          "text": "Highest grade points in Bachelor's (Director's Medal) and Top 5 in MBA General Management (8.9 GPA)."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Also Student Volunteer with National Service Scheme (NSS) since Dec 2022, plus Muskurahat Foundation and Rekart Waste Campaigns."
+        }
+      ]
+    },
+    {
+      "id": "conv-comp-01",
+      "title": "Competitions",
+      "subtitle": "IIT Delhi #1 · SRCC · Anveshna",
+      "category": "Compete",
+      "accentColor": "cobalt",
+      "avatar": "./assets/images/competition-01.svg",
+      "relatedType": "competition",
+      "relatedId": "comp-01",
+      "unread": false,
+      "messages": [
+        {
+          "sender": "visitor",
+          "type": "text",
+          "time": "Now",
+          "text": "Which competitions have you placed in?"
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "Winner (Rank 1) — SimXStrat Case Study Competition, IIT Delhi (Mar 2026)."
+        },
+        {
+          "sender": "owner",
+          "type": "text",
+          "time": "Now",
+          "text": "National Finalist — Shri Ram Crisis Maina, SRCC (Mar 2026), analysing the LPG crisis and government policy formation."
+        },
+        {
+          "sender": "owner",
+          "type": "card",
+          "time": "Now",
+          "image": "./assets/images/anveshna-2025.jpg",
+          "kicker": "30 JAN 2025 · AGASTYA × SYNOPSYS",
+          "title": "Anveshna Regional Event — 3rd Prize (₹10,000)",
+          "text": "Mentored two school students to present \"Compost 360: Revolutionizing Waste Management\"."
+        },
+        {
+          "sender": "owner",
+          "type": "chips",
+          "time": "Now",
+          "label": "Other honors",
+          "items": ["2nd Rank · Poster Presentation (AWE & DEI, Nov '25)", "2nd Position · English Debate (DEI, Mar '25)", "Qualified · Cause 2025 (CMR Univ., 8,000+ / 13 countries)"]
+        }
+      ]
+    }
+  ]
+}

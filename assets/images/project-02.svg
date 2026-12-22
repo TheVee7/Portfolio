@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="stripe-p2" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="24" stroke="#FFF8EC" stroke-width="8" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#FF4D8D"/>
+  <rect width="600" height="600" fill="url(#stripe-p2)"/>
+  <!-- Mint geometric wedge -->
+  <polygon points="0,340 240,600 0,600" fill="#00D1B2" stroke="#171521" stroke-width="8"/>
+  <!-- Floating yellow sun -->
+  <circle cx="486" cy="122" r="78" fill="#FFD60A" stroke="#171521" stroke-width="8"/>
+  <!-- Phone shadow & frame -->
+  <g transform="translate(300 308) rotate(-8)">
+    <rect x="-112" y="-212" width="244" height="428" rx="38" fill="#171521"/>
+    <rect x="-126" y="-226" width="244" height="428" rx="38" fill="#FFF8EC" stroke="#171521" stroke-width="9"/>
+    <rect x="-42" y="-202" width="76" height="16" rx="8" fill="#171521"/>
+    <!-- Phone content pills -->
+    <rect x="-98" y="-160" width="188" height="122" rx="22" fill="#2E5CFF" stroke="#171521" stroke-width="6"/>
+    <circle cx="-4" cy="-99" r="34" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+    <path d="M-20 -99 L-4 -83 L18 -113" fill="none" stroke="#171521" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-98" y="-16" width="136" height="50" rx="18" fill="#00D1B2" stroke="#171521" stroke-width="6"/>
+    <rect x="-48" y="54" width="138" height="50" rx="18" fill="#FF7A2F" stroke="#171521" stroke-width="6"/>
+    <rect x="-98" y="124" width="188" height="46" rx="23" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+    <circle cx="-62" cy="147" r="10" fill="#FF4D8D" stroke="#171521" stroke-width="4"/>
+    <circle cx="-26" cy="147" r="10" fill="#2E5CFF" stroke="#171521" stroke-width="4"/>
+  </g>
+  <!-- Sparkle stars -->
+  <path d="M116 112 L130 144 L162 158 L130 172 L116 204 L102 172 L70 158 L102 144 Z" fill="#FFF8EC" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Sticker badge -->
+  <rect x="348" y="480" width="214" height="58" rx="29" fill="#171521"/>
+  <rect x="342" y="474" width="214" height="58" rx="29" fill="#00D1B2" stroke="#171521" stroke-width="6"/>
+  <text x="449" y="512" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" font-weight="900" fill="#171521">ANALYTICS</text>
+</svg>

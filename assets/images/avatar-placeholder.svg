@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="dots-av" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.2" fill="#171521" opacity="0.18"/>
+    </pattern>
+    <linearGradient id="bg-av" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD60A"/>
+      <stop offset="55%" stop-color="#FF7A2F"/>
+      <stop offset="100%" stop-color="#FF4D8D"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-av)"/>
+  <rect width="600" height="600" fill="url(#dots-av)"/>
+  <!-- Concentric sunburst arches -->
+  <circle cx="300" cy="300" r="245" fill="#FFF8EC" stroke="#171521" stroke-width="8"/>
+  <circle cx="300" cy="300" r="195" fill="#00D1B2" stroke="#171521" stroke-width="7"/>
+  <!-- Diagonal checkerboard ribbon -->
+  <g transform="translate(82 110) rotate(-18)">
+    <rect x="0" y="0" width="120" height="30" fill="#171521"/>
+    <rect x="0" y="0" width="20" height="15" fill="#FFD60A"/>
+    <rect x="40" y="0" width="20" height="15" fill="#FFD60A"/>
+    <rect x="80" y="0" width="20" height="15" fill="#FFD60A"/>
+    <rect x="20" y="15" width="20" height="15" fill="#FFD60A"/>
+    <rect x="60" y="15" width="20" height="15" fill="#FFD60A"/>
+    <rect x="100" y="15" width="20" height="15" fill="#FFD60A"/>
+  </g>
+  <!-- Abstract geometric bust silhouette -->
+  <path d="M168 510 C168 418 228 378 300 378 C372 378 432 418 432 510 Z" fill="#2E5CFF" stroke="#171521" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M250 385 L300 442 L350 385" fill="#FFD60A" stroke="#171521" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Head circle -->
+  <circle cx="300" cy="282" r="96" fill="#FFE6C7" stroke="#171521" stroke-width="9"/>
+  <!-- Playful geometric hair/cap -->
+  <path d="M204 270 C206 202 252 172 308 176 C362 180 398 214 396 270 C362 246 250 242 204 270 Z" fill="#171521"/>
+  <circle cx="378" cy="202" r="24" fill="#FF4D8D" stroke="#171521" stroke-width="7"/>
+  <!-- Expressive Memphis glasses -->
+  <rect x="228" y="264" width="60" height="44" rx="14" fill="#FFF8EC" stroke="#171521" stroke-width="7"/>
+  <rect x="312" y="264" width="60" height="44" rx="14" fill="#FFF8EC" stroke="#171521" stroke-width="7"/>
+  <line x1="288" y1="284" x2="312" y2="284" stroke="#171521" stroke-width="7"/>
+  <circle cx="258" cy="286" r="8" fill="#171521"/>
+  <circle cx="342" cy="286" r="8" fill="#171521"/>
+  <!-- Smile -->
+  <path d="M270 330 Q300 358 330 330" fill="none" stroke="#171521" stroke-width="8" stroke-linecap="round"/>
+  <!-- Rosy geometric dots -->
+  <circle cx="236" cy="322" r="10" fill="#FF4D8D" opacity="0.65"/>
+  <circle cx="364" cy="322" r="10" fill="#FF4D8D" opacity="0.65"/>
+  <!-- Floating accents -->
+  <path d="M454 150 L468 182 L500 196 L468 210 L454 242 L440 210 L408 196 L440 182 Z" fill="#FFD60A" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M74 374 Q94 344 114 374 T154 374" fill="none" stroke="#171521" stroke-width="9" stroke-linecap="round"/>
+  <polygon points="486,392 534,436 472,458" fill="#A259FF" stroke="#171521" stroke-width="7" stroke-linejoin="round"/>
+</svg>

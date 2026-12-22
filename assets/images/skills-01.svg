@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="dots-sk" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.6" fill="#171521" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#FFF8EC"/>
+  <rect width="600" height="600" fill="url(#dots-sk)"/>
+  <!-- Modular Bauhaus/Memphis stack -->
+  <rect x="86" y="96" width="196" height="196" rx="34" fill="#171521"/>
+  <rect x="74" y="84" width="196" height="196" rx="34" fill="#FF4D8D" stroke="#171521" stroke-width="8"/>
+  <circle cx="172" cy="182" r="56" fill="#FFD60A" stroke="#171521" stroke-width="7"/>
+
+  <rect x="314" y="96" width="212" height="122" rx="61" fill="#171521"/>
+  <rect x="302" y="84" width="212" height="122" rx="61" fill="#2E5CFF" stroke="#171521" stroke-width="8"/>
+  <circle cx="364" cy="145" r="26" fill="#00D1B2" stroke="#171521" stroke-width="6"/>
+  <circle cx="452" cy="145" r="26" fill="#FFF8EC" stroke="#171521" stroke-width="6"/>
+
+  <rect x="314" y="250" width="212" height="268" rx="34" fill="#171521"/>
+  <rect x="302" y="238" width="212" height="268" rx="34" fill="#00D1B2" stroke="#171521" stroke-width="8"/>
+  <polygon points="408,292 466,392 350,392" fill="#FFF8EC" stroke="#171521" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="352" y="422" width="112" height="42" rx="21" fill="#FF7A2F" stroke="#171521" stroke-width="6"/>
+
+  <rect x="86" y="324" width="196" height="194" rx="34" fill="#171521"/>
+  <rect x="74" y="312" width="196" height="194" rx="34" fill="#A259FF" stroke="#171521" stroke-width="8"/>
+  <path d="M114 408 Q144 356 172 408 T230 408" fill="none" stroke="#FFD60A" stroke-width="12" stroke-linecap="round"/>
+  <!-- Sticker -->
+  <circle cx="290" cy="300" r="34" fill="#FFD60A" stroke="#171521" stroke-width="7"/>
+  <path d="M290 278 L296 294 L312 300 L296 306 L290 322 L284 306 L268 300 L284 294 Z" fill="#171521"/>
+</svg>

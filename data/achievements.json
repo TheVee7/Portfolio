@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "schema": "portfolio.achievements.v1",
+    "placeholder": false
+  },
+  "items": [
+    {
+      "id": "ach-01",
+      "title": "Director's Medal",
+      "issuer": "Dayalbagh Educational Institute (D.E.I.), Agra",
+      "date": "Apr 2026 (B.Voc '25)",
+      "category": "Academic Honor",
+      "summary": "Awarded the Director's Medal for securing the highest grade points in Bachelor's (B.Voc – Waste Management & Water Sanitation, CGPA 8.6/10).",
+      "metric": "Director's Medal",
+      "accentColor": "sunshine",
+      "image": "./assets/images/achievement-01.svg",
+      "conversationId": "conv-ach-01"
+    },
+    {
+      "id": "ach-02",
+      "title": "Top 5 in Batch — MBA General Management",
+      "issuer": "Dayalbagh Educational Institute (D.E.I.), Agra",
+      "date": "2025–2027",
+      "category": "Academic Honor",
+      "summary": "Ranked among the Top 5 students in the MBA – General Management batch with an 8.9/10 GPA (up to Module-1).",
+      "metric": "GPA 8.9/10",
+      "accentColor": "lilac",
+      "image": "./assets/images/education-01.svg",
+      "conversationId": "conv-ach-01"
+    },
+    {
+      "id": "ach-03",
+      "title": "Student Volunteer — NSS, Muskurahat & Rekart",
+      "issuer": "National Service Scheme & Community Drives",
+      "date": "Dec 2022 – Present",
+      "category": "Volunteering",
+      "summary": "Social services, community engagement, and environmental awareness outreach through NSS (since Dec 2022), Muskurahat Foundation, and Rekart Waste Campaigns.",
+      "metric": "Social Services",
+      "accentColor": "mint",
+      "image": "./assets/images/project-04.svg",
+      "conversationId": "conv-ach-01"
+    }
+  ]
+}

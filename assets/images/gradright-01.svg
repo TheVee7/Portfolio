@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <pattern id="dots-gr" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.6" fill="#FFF8EC" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#1D4ED8"/>
+  <rect width="600" height="600" fill="url(#dots-gr)"/>
+  <circle cx="510" cy="110" r="140" fill="#00D1B2" stroke="#171521" stroke-width="8"/>
+  <path d="M-20 440 A200 200 0 0 1 260 620 L-20 620 Z" fill="#FFD60A" stroke="#171521" stroke-width="8"/>
+  <!-- Product roadmap card -->
+  <rect x="94" y="138" width="424" height="304" rx="28" fill="#171521"/>
+  <rect x="80" y="124" width="424" height="304" rx="28" fill="#FFF8EC" stroke="#171521" stroke-width="8"/>
+  <rect x="116" y="162" width="176" height="44" rx="14" fill="#FF4D8D" stroke="#171521" stroke-width="6"/>
+  <rect x="314" y="162" width="154" height="44" rx="14" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <rect x="150" y="232" width="280" height="44" rx="14" fill="#00D1B2" stroke="#171521" stroke-width="6"/>
+  <rect x="116" y="302" width="214" height="44" rx="14" fill="#A259FF" stroke="#171521" stroke-width="6"/>
+  <circle cx="408" cy="324" r="46" fill="#FFD60A" stroke="#171521" stroke-width="7"/>
+  <path d="M388 324 L402 338 L430 310" fill="none" stroke="#171521" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sticker -->
+  <rect x="52" y="486" width="268" height="58" rx="29" fill="#171521"/>
+  <rect x="46" y="480" width="268" height="58" rx="29" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <text x="180" y="518" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" font-weight="900" fill="#171521">GRADRIGHT · PM</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#FFD60A"/>
+  <!-- Starburst rays -->
+  <g transform="translate(300 280)" fill="#FF7A2F" opacity="0.55">
+    <polygon points="0,-290 28,-120 -28,-120"/>
+    <polygon points="0,290 28,120 -28,120"/>
+    <polygon points="-290,0 -120,28 -120,-28"/>
+    <polygon points="290,0 120,28 120,-28"/>
+    <polygon points="-206,-206 -68,-98 -98,-68"/>
+    <polygon points="206,-206 98,-68 68,-98"/>
+    <polygon points="-206,206 -98,68 -68,98"/>
+    <polygon points="206,206 68,98 98,68"/>
+  </g>
+  <!-- Cup shadow -->
+  <path d="M204 152 L416 152 L396 312 C390 364 352 396 310 396 C268 396 230 364 224 312 Z" fill="#171521"/>
+  <!-- Cup handles -->
+  <path d="M192 178 C126 178 124 274 208 278" fill="none" stroke="#171521" stroke-width="24" stroke-linecap="round"/>
+  <path d="M192 178 C126 178 124 274 208 278" fill="none" stroke="#00D1B2" stroke-width="11" stroke-linecap="round"/>
+  <path d="M408 178 C474 178 476 274 392 278" fill="none" stroke="#171521" stroke-width="24" stroke-linecap="round"/>
+  <path d="M408 178 C474 178 476 274 392 278" fill="none" stroke="#00D1B2" stroke-width="11" stroke-linecap="round"/>
+  <!-- Main cup -->
+  <path d="M190 138 L410 138 L390 302 C384 354 344 384 300 384 C256 384 216 354 210 302 Z" fill="#FF4D8D" stroke="#171521" stroke-width="9" stroke-linejoin="round"/>
+  <!-- Star emblem inside cup -->
+  <polygon points="300,192 318,238 368,242 330,274 342,322 300,296 258,322 270,274 232,242 282,238" fill="#FFF8EC" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Pedestal -->
+  <rect x="274" y="384" width="52" height="58" fill="#2E5CFF" stroke="#171521" stroke-width="8"/>
+  <rect x="206" y="440" width="188" height="44" rx="14" fill="#FFF8EC" stroke="#171521" stroke-width="8"/>
+  <rect x="172" y="484" width="256" height="52" rx="16" fill="#00D1B2" stroke="#171521" stroke-width="8"/>
+  <!-- Confetti -->
+  <circle cx="118" cy="112" r="20" fill="#A259FF" stroke="#171521" stroke-width="6"/>
+  <polygon points="482,92 522,124 470,148" fill="#2E5CFF" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+</svg>

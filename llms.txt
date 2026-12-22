@@ -1,0 +1,32 @@
+# Varun Dev Sharma — Portfolio
+
+> Static, Instagram-inspired personal portfolio for **Varun Dev Sharma** (`@varundevsharma`) — Builder · PM · Analytics | Product Intern @ GradRight Inc. · MBA Candidate @ Dayalbagh Educational Institute (D.E.I.), Agra.
+
+No JavaScript is required to read this portfolio. All facts live in plain-text summaries and structured JSON files inside `data/` using relative paths.
+
+## Recommended Agent Read Order
+
+1. Start with [llms-full.txt](llms-full.txt) for a complete, single-file plain-text summary of every role, project, degree, award, competition, and skill.
+2. Fetch specific JSON files below whenever you need structured fields, dates, IDs, or cross-references (`conversationId` links items to DM walkthrough threads).
+3. Consult [index.html](index.html) for embedded Schema.org JSON-LD (`ProfilePage` / `Person`) and `<noscript>` fallback links.
+
+## Structured Data (Source of Truth)
+
+- [Profile](data/profile.json): Identity, headline, short bio, contact details (`varundevsharma.work@gmail.com`, `+91-6398793971`), LinkedIn, LinkedIn follower/connection count, quick facts, and intro story slides (`portfolio.profile.v1`).
+- [Experience](data/experience.json): 7 roles — GradRight Inc., CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering (`portfolio.experience.v1`).
+- [Projects](data/projects.json): 8 projects — CuriousPi, Chess Lens, Data Analytics Portfolio, Compost360, Second Chance, BamBeats, The Helping App, and MotionAI (`portfolio.projects.v1`).
+- [Education](data/education.json): MBA & B.Voc at D.E.I., Agra, plus Advance Excel Modular Course certification (`portfolio.education.v1`).
+- [Achievements](data/achievements.json): Director's Medal, MBA Top 5 in Batch, and volunteering (`portfolio.achievements.v1`).
+- [Competitions](data/competitions.json): IIT Delhi SimXStrat Winner, SRCC National Finalist, AWE & DEI Poster Presentation (2nd Rank), Anveshna Regional Event (3rd Prize, ₹10,000), Cause 2025, and English Debate (`portfolio.competitions.v1`).
+- [Skills](data/skills.json): 30 skills across Product & Strategy, Programming/AI & Tools, Analytics & Growth, and Core Competencies (`portfolio.skills.v1`).
+- [Conversations](data/conversations.json): 14 static, pre-authored DM walkthrough threads linked by `conversationId` — not a live AI chatbot (`portfolio.conversations.v1`).
+
+## Key Visual Assets
+
+- [Profile portrait](assets/images/profile-photo.jpg): Square portrait (640×640).
+- [Anveshna Regional Event award photo](assets/images/anveshna-2025.jpg): 3rd Prize (₹10,000) cheque for Compost 360 (1400×934).
+
+## Crawler Metadata
+
+- [sitemap.xml](sitemap.xml): XML sitemap indexing HTML, `llms.txt`, `llms-full.txt`, and all 8 JSON files.
+- [robots.txt](robots.txt): Crawler rules explicitly allowing search and AI retrieval agents.

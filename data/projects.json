@@ -1,0 +1,241 @@
+{
+  "_meta": {
+    "schema": "portfolio.projects.v1",
+    "placeholder": false
+  },
+  "items": [
+    {
+      "id": "proj-01",
+      "title": "CuriousPi — EdTech Startup",
+      "shortTitle": "CuriousPi",
+      "category": "Startup",
+      "year": "2025–Present",
+      "status": "MBA Project",
+      "featured": true,
+      "postType": "carousel",
+      "coverImage": "./assets/images/project-01.svg",
+      "accentTheme": "cobalt",
+      "caption": "Leading an 8-member team building a curiosity-driven EdTech platform with aligned tutor discovery and 'Curiosity Sessions'.",
+      "summary": "MBA academic EdTech project exploring how curiosity — not memorization — can be the starting point for learning.",
+      "problem": "Helping students discover aligned tutors and question deeply rather than passively memorizing or picking tutors at random.",
+      "solution": "Built a tutor-discovery system prioritizing student–tutor alignment and shaped 'Curiosity Sessions' alongside market research, competitive positioning, and website development.",
+      "impact": [
+        "Leading an 8-member team from academic idea to functional EdTech platform",
+        "Shaped 'Curiosity Sessions' to drive active questioning and engagement",
+        "Continuously testing visibility, usability, and early user engagement"
+      ],
+      "techStack": ["Product Management", "Market Research", "EdTech", "Website Dev"],
+      "links": {
+        "demo": "https://www.linkedin.com/company/curiouspi/",
+        "repo": "",
+        "caseStudy": ""
+      },
+      "conversationId": "conv-proj-01",
+      "likesLabel": "Startup",
+      "tags": ["EdTech", "Team Lead", "MBA Project"]
+    },
+    {
+      "id": "proj-02",
+      "title": "Chess Lens — AI Chess Game Analyser",
+      "shortTitle": "Chess Lens",
+      "category": "AI / Product",
+      "year": "Oct 2026",
+      "status": "Open Source",
+      "featured": true,
+      "postType": "carousel",
+      "coverImage": "./assets/images/chess-lens-01.svg",
+      "accentTheme": "lilac",
+      "caption": "Free, open-source chess analyser using Gemini to explain missed moves and improvements in plain human language for new to intermediate players.",
+      "summary": "Built for learners who find raw engine numbers intimidating — turning chess analysis into friendly, actionable coaching.",
+      "problem": "New and intermediate players often struggle to translate raw engine evaluation numbers into clear improvements.",
+      "solution": "Uses Gemini to explain where you missed a move and what could be improved in a natural human tone — free and open source.",
+      "impact": [
+        "Free, open-source alternative designed for beginner-to-intermediate players",
+        "Human-tone coaching explanations powered by Gemini"
+      ],
+      "techStack": ["Gemini AI", "Open Source", "Product Design", "Vibe Coding"],
+      "links": {
+        "demo": "",
+        "repo": "",
+        "caseStudy": ""
+      },
+      "conversationId": "conv-proj-chess",
+      "likesLabel": "AI Tool",
+      "tags": ["Chess", "Gemini", "Open Source"]
+    },
+    {
+      "id": "proj-03",
+      "title": "Data Analytics Portfolio",
+      "shortTitle": "Data Analytics",
+      "category": "Analytics",
+      "year": "2026–Present",
+      "status": "Active",
+      "featured": true,
+      "postType": "carousel",
+      "coverImage": "./assets/images/project-02.svg",
+      "accentTheme": "coral",
+      "caption": "Analysed 500K+ e-commerce transactions using SQL & Python — uncovering ~Rs. 3.39B in revenue leakage alongside Power BI dashboards and 10-year financial models.",
+      "summary": "End-to-end analytics work spanning RFM segmentation, discount elasticity, order-completion analysis, Power BI dashboards, and scenario modelling.",
+      "problem": "Pinpointing hidden revenue leakage in large-scale e-commerce transactions and projecting long-term business scenarios for major brands.",
+      "solution": "Applied SQL, Python, RFM segmentation, discount elasticity, and order-completion analysis, paired with Power BI dashboards and 10-year financial models for LG Electronics India and Ola Cabs.",
+      "impact": [
+        "Analysed 500K+ e-commerce transactions",
+        "Identified ~Rs. 3.39B revenue leakage",
+        "Built 10-year financial models for LG Electronics India & Ola Cabs"
+      ],
+      "techStack": ["Python", "SQL", "Power BI", "Excel", "RFM Segmentation"],
+      "links": {
+        "demo": "",
+        "repo": "",
+        "caseStudy": ""
+      },
+      "conversationId": "conv-proj-02",
+      "likesLabel": "Analytics",
+      "tags": ["SQL", "Python", "Power BI", "Excel"]
+    },
+    {
+      "id": "proj-04",
+      "title": "Compost360 — Smart Compost Monitoring System",
+      "shortTitle": "Compost360",
+      "category": "Hardware / IoT",
+      "year": "2024–2025",
+      "status": "3rd Prize · ₹10K",
+      "featured": true,
+      "postType": "carousel",
+      "coverImage": "./assets/images/project-03.svg",
+      "accentTheme": "tangerine",
+      "caption": "Real-time compost monitoring system built with ESP32 & Python to assess compost conditions and optimise institutional composting — Anveshna 3rd Prize (₹10,000).",
+      "summary": "Hardware + software sustainability project combining ESP32 sensors and Python modelling to track decomposition conditions over time.",
+      "problem": "Institutional composting relies on manual checks, making it hard to assess and optimise compost conditions consistently.",
+      "solution": "Developed a real-time monitoring system using ESP32 sensors and Python models to assess compost conditions over time.",
+      "impact": [
+        "Built real-time monitoring with ESP32 & Python",
+        "3rd Prize (₹10,000) at Anveshna Regional Event — Agastya × Synopsys (30 Jan 2025)"
+      ],
+      "techStack": ["ESP32", "Python", "Sensor Data", "Sustainability"],
+      "links": {
+        "demo": "",
+        "repo": "",
+        "caseStudy": ""
+      },
+      "conversationId": "conv-proj-03",
+      "likesLabel": "IoT",
+      "tags": ["ESP32", "Python", "Anveshna"]
+    },
+    {
+      "id": "proj-05",
+      "title": "Second Chance — Awareness Programme",
+      "shortTitle": "Second Chance",
+      "category": "Campaign",
+      "year": "2023–2024",
+      "status": "Team Lead",
+      "featured": true,
+      "postType": "carousel",
+      "coverImage": "./assets/images/project-04.svg",
+      "accentTheme": "mint",
+      "caption": "Led a two-phase sustainability awareness drive reaching 500+ students with content creation, digital outreach, and QR-code reward bins for plastic collection.",
+      "summary": "Social initiative focused on sustainable behavior, content creation, digital outreach, and campus plastic collection.",
+      "problem": "Encouraging sustained student participation in responsible plastic disposal and everyday sustainability habits.",
+      "solution": "Combined awareness campaigns, website & social media outreach, and QR-code reward bins for plastic collection.",
+      "impact": [
+        "Reached 500+ students across two campaign phases",
+        "Built live campaign website, social outreach & QR-code reward bins"
+      ],
+      "techStack": ["Campaign Strategy", "Content Creation", "Social Media", "QR-Code Bins"],
+      "links": {
+        "demo": "https://secondchancedei.wixsite.com/secondchance",
+        "repo": "",
+        "caseStudy": ""
+      },
+      "conversationId": "conv-proj-04",
+      "likesLabel": "Campaign",
+      "tags": ["Sustainability", "Outreach", "Team Lead"]
+    },
+    {
+      "id": "proj-06",
+      "title": "BamBeats — Sustainable E-Waste Speakers",
+      "shortTitle": "BamBeats",
+      "category": "Sustainability",
+      "year": "Aug–Dec 2024",
+      "status": "Completed",
+      "featured": true,
+      "postType": "single",
+      "coverImage": "./assets/images/bambeats-01.svg",
+      "accentTheme": "sunshine",
+      "caption": "Designed sustainable speakers crafted from e-waste — handling testing, procurement, and vendor communication without using virgin materials.",
+      "summary": "Circular hardware product turning salvaged electronic waste into working audio systems with zero virgin materials.",
+      "problem": "Consumer electronics rely heavily on virgin materials while usable e-waste components are discarded.",
+      "solution": "Managed testing, procurement, and vendor coordination to assemble functional speakers without virgin materials.",
+      "impact": [
+        "Built functional speaker systems with zero virgin materials",
+        "Owned end-to-end testing, procurement & vendor communication"
+      ],
+      "techStack": ["Circular Design", "Testing", "Procurement", "Vendor Ops"],
+      "links": {
+        "demo": "",
+        "repo": "",
+        "caseStudy": ""
+      },
+      "conversationId": "conv-proj-bambeats",
+      "likesLabel": "Circular Design",
+      "tags": ["E-Waste", "Hardware", "Sustainability"]
+    },
+    {
+      "id": "proj-07",
+      "title": "The Helping App — Peer Support Platform",
+      "shortTitle": "Helping App",
+      "category": "Product",
+      "year": "2023–2024",
+      "status": "Launched",
+      "featured": true,
+      "postType": "single",
+      "coverImage": "./assets/images/helping-app-01.svg",
+      "accentTheme": "tangerine",
+      "caption": "Built and launched an app + website connecting students needing academic help with peers — onboarding 20+ providers and supporting 150+ students.",
+      "summary": "Self-initiated peer-to-peer academic support ecosystem taken from pain-point discovery and use-case definition through launch.",
+      "problem": "Students needed a trusted, easy way to get timely academic and college-related help from experienced peers.",
+      "solution": "Identified core student pain points and launched a dual app + website platform matching learners with peer helpers.",
+      "impact": [
+        "Onboarded 20+ student providers",
+        "Supported 150+ students seeking academic & college assistance"
+      ],
+      "techStack": ["Product Ideation", "User Research", "App + Web Launch"],
+      "links": {
+        "demo": "",
+        "repo": "",
+        "caseStudy": ""
+      },
+      "conversationId": "conv-proj-helping",
+      "likesLabel": "Product",
+      "tags": ["Peer Learning", "App", "Product"]
+    },
+    {
+      "id": "proj-08",
+      "title": "MotionAI — Python Task Assistant",
+      "shortTitle": "MotionAI",
+      "category": "AI / Product",
+      "year": "2024",
+      "status": "Hobby Project",
+      "featured": false,
+      "postType": "single",
+      "coverImage": "./assets/images/motion-ai-01.svg",
+      "accentTheme": "cobalt",
+      "caption": "Personalized Python-based AI assistant built to automate daily tasks including search, notes, and music with custom workflows.",
+      "summary": "Hobby automation project built in Python to streamline everyday productivity tasks.",
+      "problem": "Switching between everyday tools for quick searches, notes, and music adds small daily friction.",
+      "solution": "Built a personalized Python AI assistant with custom features to automate search, notes, and music tasks.",
+      "impact": [
+        "Automated daily search, note-taking, and music workflows in Python"
+      ],
+      "techStack": ["Python", "AI Automation", "Custom Workflows"],
+      "links": {
+        "demo": "",
+        "repo": "",
+        "caseStudy": ""
+      },
+      "conversationId": "conv-proj-motionai",
+      "likesLabel": "Hobby",
+      "tags": ["Python", "AI", "Automation"]
+    }
+  ]
+}

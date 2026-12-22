@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#FFD60A"/>
+  <!-- Mint diagonal accent -->
+  <polygon points="0,0 320,0 140,600 0,600" fill="#00D1B2" stroke="#171521" stroke-width="8"/>
+  <!-- Bamboo / eco speaker body -->
+  <rect x="174" y="112" width="276" height="366" rx="44" fill="#171521"/>
+  <rect x="160" y="98" width="276" height="366" rx="44" fill="#D99B52" stroke="#171521" stroke-width="9"/>
+  <!-- Top tweeter circle -->
+  <circle cx="298" cy="186" r="44" fill="#FFF8EC" stroke="#171521" stroke-width="8"/>
+  <circle cx="298" cy="186" r="18" fill="#FF4D8D" stroke="#171521" stroke-width="6"/>
+  <!-- Bottom woofer concentric rings -->
+  <circle cx="298" cy="346" r="88" fill="#171521"/>
+  <circle cx="298" cy="346" r="64" fill="#2E5CFF" stroke="#FFF8EC" stroke-width="6"/>
+  <circle cx="298" cy="346" r="28" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <!-- Sound waves -->
+  <path d="M472 288 Q510 346 472 404" fill="none" stroke="#171521" stroke-width="10" stroke-linecap="round"/>
+  <path d="M510 256 Q564 346 510 436" fill="none" stroke="#FF4D8D" stroke-width="10" stroke-linecap="round"/>
+  <path d="M126 288 Q88 346 126 404" fill="none" stroke="#171521" stroke-width="10" stroke-linecap="round"/>
+  <!-- Sticker -->
+  <rect x="52" y="492" width="232" height="58" rx="29" fill="#171521"/>
+  <rect x="46" y="486" width="232" height="58" rx="29" fill="#FFF8EC" stroke="#171521" stroke-width="6"/>
+  <text x="162" y="524" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="23" font-weight="900" fill="#171521">BAMBEATS</text>
+</svg>

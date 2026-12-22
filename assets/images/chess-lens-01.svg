@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#A259FF"/>
+  <!-- Stylized chessboard card -->
+  <g transform="translate(86 86)">
+    <rect x="14" y="14" width="388" height="388" rx="26" fill="#171521"/>
+    <rect x="0" y="0" width="388" height="388" rx="26" fill="#FFF8EC" stroke="#171521" stroke-width="8"/>
+    <g transform="translate(24 24)">
+      <rect x="0" y="0" width="85" height="85" fill="#171521"/>
+      <rect x="170" y="0" width="85" height="85" fill="#171521"/>
+      <rect x="85" y="85" width="85" height="85" fill="#171521"/>
+      <rect x="255" y="85" width="85" height="85" fill="#171521"/>
+      <rect x="0" y="170" width="85" height="85" fill="#171521"/>
+      <rect x="170" y="170" width="85" height="85" fill="#171521"/>
+      <rect x="85" y="255" width="85" height="85" fill="#171521"/>
+      <rect x="255" y="255" width="85" height="85" fill="#171521"/>
+    </g>
+    <!-- Magnifying lens + sparkle -->
+    <line x1="286" y1="286" x2="364" y2="364" stroke="#171521" stroke-width="26" stroke-linecap="round"/>
+    <line x1="286" y1="286" x2="364" y2="364" stroke="#FFD60A" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="212" cy="212" r="108" fill="#00D1B2" fill-opacity="0.88" stroke="#171521" stroke-width="10"/>
+    <!-- Minimalist king/crown glyph inside lens -->
+    <path d="M168 244 L168 186 L194 210 L212 170 L230 210 L256 186 L256 244 Z" fill="#FFD60A" stroke="#171521" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="164" y="252" width="96" height="18" rx="9" fill="#FF4D8D" stroke="#171521" stroke-width="6"/>
+  </g>
+  <!-- Sparkle -->
+  <path d="M510 74 L524 106 L556 120 L524 134 L510 166 L496 134 L464 120 L496 106 Z" fill="#FFD60A" stroke="#171521" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Sticker -->
+  <rect x="304" y="492" width="246" height="58" rx="29" fill="#171521"/>
+  <rect x="298" y="486" width="246" height="58" rx="29" fill="#FFD60A" stroke="#171521" stroke-width="6"/>
+  <text x="421" y="524" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" font-weight="900" fill="#171521">CHESS LENS</text>
+</svg>
