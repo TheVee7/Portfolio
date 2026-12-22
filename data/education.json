@@ -12,7 +12,7 @@
       "location": "Agra, Uttar Pradesh",
       "startDate": "Aug 2025",
       "endDate": "May 2027",
-      "gradePlaceholder": "CGPA: 8.9/10 (Module-1) · Top 5 in Batch",
+      "grade": "CGPA: 8.9/10 (Module-1) · Top 5 in Batch",
       "highlights": [
         "Top 5 in Batch",
         "Activities: Dissertation, Research, Debate"
@@ -30,7 +30,7 @@
       "location": "Agra, Uttar Pradesh",
       "startDate": "Jul 2022",
       "endDate": "May 2025",
-      "gradePlaceholder": "CGPA: 8.6/10 · Director's Medalist",
+      "grade": "CGPA: 8.6/10 · Director's Medalist",
       "highlights": [
         "Highest grade points in Bachelor's — awarded Director's Medal",
         "Activities: Entrepreneurship, Cricket, Chess"
@@ -48,7 +48,7 @@
       "location": "Agra, Uttar Pradesh",
       "startDate": "Apr 2026",
       "endDate": "Completed",
-      "gradePlaceholder": "Certificate",
+      "grade": "Certificate",
       "highlights": [
         "Completed modular certification in Advanced Excel."
       ],

@@ -1,41 +1,141 @@
 {
   "_meta": {
     "schema": "portfolio.projects.v1",
-    "placeholder": false
+    "placeholder": false,
+    "ordering": "Ordered by PM and analytics value, with Compost360 featured and Second Chance near the end."
   },
   "items": [
     {
       "id": "proj-01",
+      "slug": "curiouspi",
       "title": "CuriousPi — EdTech Startup",
       "shortTitle": "CuriousPi",
-      "category": "Startup",
+      "category": "PM / Startup",
       "year": "2025–Present",
       "status": "MBA Project",
       "featured": true,
       "postType": "carousel",
       "coverImage": "./assets/images/project-01.svg",
       "accentTheme": "cobalt",
-      "caption": "Leading an 8-member team building a curiosity-driven EdTech platform with aligned tutor discovery and 'Curiosity Sessions'.",
+      "caption": "Leading an 8-member team building 5-week 1-on-1 curiosity sessions with a tutor-first go-to-market strategy.",
       "summary": "MBA academic EdTech project exploring how curiosity — not memorization — can be the starting point for learning.",
-      "problem": "Helping students discover aligned tutors and question deeply rather than passively memorizing or picking tutors at random.",
-      "solution": "Built a tutor-discovery system prioritizing student–tutor alignment and shaped 'Curiosity Sessions' alongside market research, competitive positioning, and website development.",
-      "impact": [
-        "Leading an 8-member team from academic idea to functional EdTech platform",
-        "Shaped 'Curiosity Sessions' to drive active questioning and engagement",
-        "Continuously testing visibility, usability, and early user engagement"
+      "problem": "Content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity (our thesis).",
+      "role": "Project Initiator & Team Lead (leading an 8-member team).",
+      "whatIDid": [
+        "Designed an offering centered on 5-week one-on-one sessions to spark creativity and curiosity.",
+        "Chose a tutor-first go-to-market: launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
+        "Shaped the tutor discovery experience to prioritize student–tutor alignment over random selection.",
+        "Applied MBA frameworks across product decisions, competitive positioning, market research, website development, and team execution."
       ],
-      "techStack": ["Product Management", "Market Research", "EdTech", "Website Dev"],
+      "result": [
+        "Leading an 8-member team turning the thesis into a functional EdTech platform.",
+        "Continuously testing visibility, usability, and early user engagement."
+      ],
+      "planned": [
+        "Planned (not yet built): AI tracking of how a student's curiosity changes over time."
+      ],
+      "solution": "5-week one-on-one sessions to spark creativity and curiosity; launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
+      "impact": [
+        "Leading an 8-member team from academic thesis to functional EdTech platform",
+        "Tutor-first GTM reaching households via tutors who can also sell the 5-week program",
+        "Planned: AI tracking of how curiosity changes"
+      ],
+      "skills": ["Product Management", "Go-to-Market Strategy", "Market Research", "Team Leadership", "EdTech", "Website Dev"],
+      "techStack": ["Product Management", "Go-to-Market", "Market Research", "EdTech"],
+      "proofLinks": [
+        { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
+      ],
       "links": {
         "demo": "https://www.linkedin.com/company/curiouspi/",
         "repo": "",
-        "caseStudy": ""
+        "caseStudy": "./projects/curiouspi/"
       },
+      "media": [
+        {
+          "src": "./assets/images/project-01.svg",
+          "kind": "illustration",
+          "alt": "Illustrative geometric poster graphic labeled CURIOUSPI",
+          "description": "Illustrative SVG graphic labeled CURIOUSPI used as the portfolio cover image (not a product screenshot)."
+        }
+      ],
       "conversationId": "conv-proj-01",
       "likesLabel": "Startup",
-      "tags": ["EdTech", "Team Lead", "MBA Project"]
+      "tags": ["EdTech", "Go-to-Market", "Team Lead", "MBA Project"]
+    },
+    {
+      "id": "proj-04",
+      "slug": "compost360",
+      "title": "Compost360 — Smart Compost Monitoring System",
+      "shortTitle": "Compost360",
+      "category": "Hardware + Software",
+      "year": "2024–2025",
+      "status": "3rd Prize · ₹10K",
+      "featured": true,
+      "postType": "carousel",
+      "coverImage": "./assets/images/project-03.svg",
+      "accentTheme": "tangerine",
+      "caption": "Hardware + software system helping urban local bodies verify Bulk Waste Generator composting compliance — Anveshna 3rd Prize (₹10,000).",
+      "summary": "Featured hardware + software civic-tech project built with ESP32 and Python to track on-site composting compliance and flag issues to urban local bodies.",
+      "problem": "Bulk Waste Generators (BWGs) must legally treat their organic waste, but often don't, and urban local bodies lack an effective way to check.",
+      "role": "Hardware + software builder and mentor (mentored two school students to present the engineering project at Anveshna Regional Event).",
+      "whatIDid": [
+        "Built a small on-site monitoring device using ESP32 and Python to track composting conditions over time.",
+        "Designed the system so it can alert the urban local body when composting isn't being done properly.",
+        "Mentored two school students on the engineering project to co-present it at the Anveshna Regional Event (Agastya International Foundation & Synopsys)."
+      ],
+      "result": [
+        "Built a working hardware + software prototype tracking composting conditions in real time with ESP32 & Python.",
+        "Won 3rd Prize (₹10,000) at Anveshna Regional Event — Agastya International Foundation & Synopsys (30 Jan 2025)."
+      ],
+      "solution": "A small on-site device (ESP32 & Python) that tracks composting and can alert the urban local body when it isn't done properly.",
+      "impact": [
+        "Tracks on-site composting and can alert urban local bodies on improper treatment",
+        "3rd Prize (₹10,000) at Anveshna Regional Event — Agastya × Synopsys (30 Jan 2025)",
+        "Mentored two school students to co-present the engineering project"
+      ],
+      "skills": ["ESP32", "Python", "Hardware + Software Prototyping", "Civic Compliance", "Mentoring", "Sustainability"],
+      "techStack": ["ESP32", "Python", "IoT", "Sustainability"],
+      "proofLinks": [
+        { "label": "Compost360 on GitHub", "url": "https://github.com/TheVee7/Compost360" }
+      ],
+      "links": {
+        "demo": "",
+        "repo": "https://github.com/TheVee7/Compost360",
+        "caseStudy": "./projects/compost360/"
+      },
+      "media": [
+        {
+          "src": "./assets/images/projects/compost360/compost360-device.jpg",
+          "kind": "photo",
+          "alt": "Handheld photograph of the Compost360 hardware device enclosure labeled Compost360: Revolutionizing waste management, Cloud storage, Powered by Python, and Wifi Connectivity",
+          "description": "Prototype photograph of the Compost360 on-site hardware device held in hand. The white enclosure is labeled \"Compost360 — Revolutionizing waste management\" with icons for Cloud storage, Powered by Python, and Wifi Connectivity, plus USB power and sensor jumper leads."
+        },
+        {
+          "src": "./assets/images/anveshna-2025.jpg",
+          "kind": "photo",
+          "alt": "Stage photograph at Anveshna Regional Event showing the team and two mentored school students holding the 3rd Prize cheque of ₹10,000 for Compost 360: Revolutionizing Waste Management, dated 30/01/2025",
+          "description": "Award ceremony photograph from Anveshna Regional Event (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows Varun, teammates, and two mentored school students holding a cheque made out to \"Compost 360: Revolutionizing Waste Management\" for 3rd Prize, ₹10,000/-."
+        },
+        {
+          "src": "./assets/images/projects/compost360/anveshna-2025-interview.jpg",
+          "kind": "photo",
+          "alt": "Photograph of Varun Dev Sharma being interviewed by four regional news microphones (GNS News, Vidhan Kesari, UP Super Fast News 24, AIN) in front of the Anveshna 2025 backdrop",
+          "description": "Media interview photograph from Anveshna 2025 showing Varun speaking into microphones from GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN in front of the Anveshna \"Bridges to Innovation\" backdrop."
+        },
+        {
+          "src": "./assets/images/project-03.svg",
+          "kind": "illustration",
+          "alt": "Illustrative geometric poster graphic labeled COMPOST360",
+          "description": "Illustrative SVG graphic labeled COMPOST360 used as the square grid thumbnail (not a hardware photograph)."
+        }
+      ],
+      "conversationId": "conv-proj-03",
+      "likesLabel": "IoT",
+      "tags": ["Featured", "Hardware + Software", "ESP32", "Anveshna"]
     },
     {
       "id": "proj-02",
+      "slug": "chess-lens",
       "title": "Chess Lens — AI Chess Game Analyser",
       "shortTitle": "Chess Lens",
       "category": "AI / Product",
@@ -43,145 +143,113 @@
       "status": "Open Source",
       "featured": true,
       "postType": "carousel",
-      "coverImage": "./assets/images/chess-lens-01.svg",
+      "coverImage": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
       "accentTheme": "lilac",
-      "caption": "Free, open-source chess analyser using Gemini to explain missed moves and improvements in plain human language for new to intermediate players.",
-      "summary": "Built for learners who find raw engine numbers intimidating — turning chess analysis into friendly, actionable coaching.",
-      "problem": "New and intermediate players often struggle to translate raw engine evaluation numbers into clear improvements.",
-      "solution": "Uses Gemini to explain where you missed a move and what could be improved in a natural human tone — free and open source.",
-      "impact": [
-        "Free, open-source alternative designed for beginner-to-intermediate players",
-        "Human-tone coaching explanations powered by Gemini"
+      "caption": "Free, open-source chess analyser built on Stockfish and the Gemini API for unlimited game reviews — removing Chess.com's 1-review/day free limit.",
+      "summary": "Free, open-source Android app combining an offline Stockfish engine with the Gemini API to turn raw engine numbers into plain-English coaching.",
+      "problem": "Free Chess.com users get only one game review a day, and raw engine numbers are hard for new to intermediate players to understand.",
+      "role": "Creator & solo builder (open source under GPL-3.0).",
+      "whatIDid": [
+        "Built an open-source Flutter/Android app integrating the offline Stockfish 16 engine for unlimited local game analysis.",
+        "Added a Google Gemini API coaching layer to explain missed moves and improvements in a plain human tone.",
+        "Supported PGN import/sharing, move-by-move replay, accuracy summaries, and momentum charts."
       ],
-      "techStack": ["Gemini AI", "Open Source", "Product Design", "Vibe Coding"],
+      "result": [
+        "Unlimited free game reviews with on-device Stockfish analysis and no account required.",
+        "Open-sourced on GitHub under GPL-3.0 with Android APK release workflow."
+      ],
+      "solution": "Unlimited game analysis built on Stockfish (offline calculation) and the Gemini API (plain-English coaching explanations).",
+      "impact": [
+        "Unlimited game analysis vs. 1 free daily review on Chess.com",
+        "Offline on-device Stockfish engine paired with Gemini API coaching",
+        "Free and open source (GPL-3.0)"
+      ],
+      "skills": ["Product Design", "Stockfish", "Gemini API", "Flutter / Dart", "Android Development", "Open Source"],
+      "techStack": ["Stockfish", "Gemini API", "Flutter", "Open Source"],
+      "proofLinks": [
+        { "label": "Chess-lens on GitHub", "url": "https://github.com/TheVee7/Chess-lens" },
+        { "label": "Releases (APK)", "url": "https://github.com/TheVee7/Chess-lens/releases" }
+      ],
       "links": {
         "demo": "",
-        "repo": "",
-        "caseStudy": ""
+        "repo": "https://github.com/TheVee7/Chess-lens",
+        "caseStudy": "./projects/chess-lens/"
       },
+      "media": [
+        {
+          "src": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
+          "kind": "illustration",
+          "alt": "Chess Lens mascot artwork showing a glossy white chess pawn wearing black glasses against a dark green glow background",
+          "description": "Chess Lens project mascot/icon artwork: a 3D white chess pawn wearing black glasses on a dark green background (brand icon, not an in-app screenshot)."
+        }
+      ],
       "conversationId": "conv-proj-chess",
       "likesLabel": "AI Tool",
-      "tags": ["Chess", "Gemini", "Open Source"]
+      "tags": ["Chess", "Stockfish", "Gemini API", "Open Source"]
     },
     {
       "id": "proj-03",
-      "title": "Data Analytics Portfolio",
-      "shortTitle": "Data Analytics",
+      "slug": "data-analytics",
+      "title": "Pakistan E-Commerce Analytics (Practice Project)",
+      "shortTitle": "E-Commerce Analytics",
       "category": "Analytics",
-      "year": "2026–Present",
-      "status": "Active",
+      "year": "2026",
+      "status": "Practice Project",
       "featured": true,
       "postType": "carousel",
       "coverImage": "./assets/images/project-02.svg",
       "accentTheme": "coral",
-      "caption": "Analysed 500K+ e-commerce transactions using SQL & Python — uncovering ~Rs. 3.39B in revenue leakage alongside Power BI dashboards and 10-year financial models.",
-      "summary": "End-to-end analytics work spanning RFM segmentation, discount elasticity, order-completion analysis, Power BI dashboards, and scenario modelling.",
-      "problem": "Pinpointing hidden revenue leakage in large-scale e-commerce transactions and projecting long-term business scenarios for major brands.",
-      "solution": "Applied SQL, Python, RFM segmentation, discount elasticity, and order-completion analysis, paired with Power BI dashboards and 10-year financial models for LG Electronics India and Ola Cabs.",
-      "impact": [
-        "Analysed 500K+ e-commerce transactions",
-        "Identified ~Rs. 3.39B revenue leakage",
-        "Built 10-year financial models for LG Electronics India & Ola Cabs"
+      "caption": "Practice analytics project on 585K Kaggle e-commerce orders (MySQL, Python, Excel, Power BI) examining completion rate (53.28%), ~₨3.39B uncompleted orders, discounts, and payment methods.",
+      "summary": "A practice analytics project analysing Kaggle's Pakistan Largest E-Commerce dataset (~585K orders, 115,327 customers, 21 features) across SQL, Excel, Python, and Power BI.",
+      "problem": "Despite 585K orders, overall completion rate is only 53.28% — leaving ~47% of orders uncompleted (~₨3.39B in Pakistani Rupees).",
+      "role": "Solo analyst (practice project).",
+      "whatIDid": [
+        "Cleaned the Kaggle dataset in Excel (missing values and price/discount/total inconsistencies).",
+        "Queried completion rates, order status revenue, category conversion, repeat vs. one-time buyers, discount buckets, and payment methods in MySQL (SQL CODE.sql).",
+        "Built supporting analysis in Python (Pandas, Matplotlib) and interactive visuals in Power BI.",
+        "Summarized findings and business recommendations in a 12-slide presentation deck on GitHub."
       ],
-      "techStack": ["Python", "SQL", "Power BI", "Excel", "RFM Segmentation"],
+      "result": [
+        "Verified from deck & charts: 585K orders, 115,327 customers, 15 categories, 18 payment methods, ₨1.64B completed revenue (Complete ₨1.19B + Received ₨446.2M + Closed ₨3.8M), and 53.28% overall completion rate.",
+        "Order status breakdown (deck pie chart): Complete 233.7K (39.98%), Canceled 201.25K (34.43%), Received 77.29K (13.22%), Refunded 67.58K (11.56%), other small statuses 2.86K (0.49%).",
+        "Revenue leakage (non-completed orders): ~₨3.39B total (Canceled ₨2.91B, Refunded ₨453.1M, plus smaller pending/hold/fraud statuses).",
+        "Discount buckets vs. completion rate: 0% → 54.12% | 1–10% → 45.79% | 10–20% → 54.25% | 20%+ → 56.53%.",
+        "Mobiles & Tablets: highest completed revenue (₨624.5M) with 43% completion rate (~8 pts below ~51% category average; deck estimates ~₨115M–₨120M unlock if lifted to average).",
+        "Payment methods: methods below 50% completion rate (incl. Jazz Wallet 48%, Internet Banking 34%, Easypay 33%, Payaxis 32%, Bank Alfalah 25%, UBL Credit Card 22%, APG 19%, My Gateway 2%) account for ₨3.34B in uncompleted orders; COD is 71%."
+      ],
+      "solution": "Analysed order completion, revenue leakage, discount ranges, categories, and payment methods using Excel, MySQL, Python, and Power BI.",
+      "impact": [
+        "585K orders · 115,327 customers · 53.28% completion rate",
+        "₨1.64B completed revenue vs. ~₨3.39B uncompleted (PKR)",
+        "Mobiles & Tablets: ₨624.5M revenue at 43% completion",
+        "Discount buckets: 1–10% at 45.79% vs. 20%+ at 56.53%"
+      ],
+      "skills": ["SQL (MySQL)", "Python (Pandas, Matplotlib)", "Power BI", "Excel", "Business Analysis", "Data Visualisation"],
+      "techStack": ["MySQL", "Python", "Power BI", "Excel"],
+      "proofLinks": [
+        { "label": "GitHub Repo (PPTX + SQL + README)", "url": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project" },
+        { "label": "Power BI Dashboard (from repo README)", "url": "https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK" }
+      ],
       "links": {
-        "demo": "",
-        "repo": "",
-        "caseStudy": ""
+        "demo": "https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK",
+        "repo": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project",
+        "caseStudy": "./projects/data-analytics/"
       },
+      "media": [
+        {
+          "src": "./assets/images/project-02.svg",
+          "kind": "illustration",
+          "alt": "Illustrative geometric poster graphic labeled ANALYTICS",
+          "description": "Illustrative SVG graphic labeled ANALYTICS used as the portfolio cover image (not a Power BI screenshot)."
+        }
+      ],
       "conversationId": "conv-proj-02",
       "likesLabel": "Analytics",
-      "tags": ["SQL", "Python", "Power BI", "Excel"]
-    },
-    {
-      "id": "proj-04",
-      "title": "Compost360 — Smart Compost Monitoring System",
-      "shortTitle": "Compost360",
-      "category": "Hardware / IoT",
-      "year": "2024–2025",
-      "status": "3rd Prize · ₹10K",
-      "featured": true,
-      "postType": "carousel",
-      "coverImage": "./assets/images/project-03.svg",
-      "accentTheme": "tangerine",
-      "caption": "Real-time compost monitoring system built with ESP32 & Python to assess compost conditions and optimise institutional composting — Anveshna 3rd Prize (₹10,000).",
-      "summary": "Hardware + software sustainability project combining ESP32 sensors and Python modelling to track decomposition conditions over time.",
-      "problem": "Institutional composting relies on manual checks, making it hard to assess and optimise compost conditions consistently.",
-      "solution": "Developed a real-time monitoring system using ESP32 sensors and Python models to assess compost conditions over time.",
-      "impact": [
-        "Built real-time monitoring with ESP32 & Python",
-        "3rd Prize (₹10,000) at Anveshna Regional Event — Agastya × Synopsys (30 Jan 2025)"
-      ],
-      "techStack": ["ESP32", "Python", "Sensor Data", "Sustainability"],
-      "links": {
-        "demo": "",
-        "repo": "",
-        "caseStudy": ""
-      },
-      "conversationId": "conv-proj-03",
-      "likesLabel": "IoT",
-      "tags": ["ESP32", "Python", "Anveshna"]
-    },
-    {
-      "id": "proj-05",
-      "title": "Second Chance — Awareness Programme",
-      "shortTitle": "Second Chance",
-      "category": "Campaign",
-      "year": "2023–2024",
-      "status": "Team Lead",
-      "featured": true,
-      "postType": "carousel",
-      "coverImage": "./assets/images/project-04.svg",
-      "accentTheme": "mint",
-      "caption": "Led a two-phase sustainability awareness drive reaching 500+ students with content creation, digital outreach, and QR-code reward bins for plastic collection.",
-      "summary": "Social initiative focused on sustainable behavior, content creation, digital outreach, and campus plastic collection.",
-      "problem": "Encouraging sustained student participation in responsible plastic disposal and everyday sustainability habits.",
-      "solution": "Combined awareness campaigns, website & social media outreach, and QR-code reward bins for plastic collection.",
-      "impact": [
-        "Reached 500+ students across two campaign phases",
-        "Built live campaign website, social outreach & QR-code reward bins"
-      ],
-      "techStack": ["Campaign Strategy", "Content Creation", "Social Media", "QR-Code Bins"],
-      "links": {
-        "demo": "https://secondchancedei.wixsite.com/secondchance",
-        "repo": "",
-        "caseStudy": ""
-      },
-      "conversationId": "conv-proj-04",
-      "likesLabel": "Campaign",
-      "tags": ["Sustainability", "Outreach", "Team Lead"]
-    },
-    {
-      "id": "proj-06",
-      "title": "BamBeats — Sustainable E-Waste Speakers",
-      "shortTitle": "BamBeats",
-      "category": "Sustainability",
-      "year": "Aug–Dec 2024",
-      "status": "Completed",
-      "featured": true,
-      "postType": "single",
-      "coverImage": "./assets/images/bambeats-01.svg",
-      "accentTheme": "sunshine",
-      "caption": "Designed sustainable speakers crafted from e-waste — handling testing, procurement, and vendor communication without using virgin materials.",
-      "summary": "Circular hardware product turning salvaged electronic waste into working audio systems with zero virgin materials.",
-      "problem": "Consumer electronics rely heavily on virgin materials while usable e-waste components are discarded.",
-      "solution": "Managed testing, procurement, and vendor coordination to assemble functional speakers without virgin materials.",
-      "impact": [
-        "Built functional speaker systems with zero virgin materials",
-        "Owned end-to-end testing, procurement & vendor communication"
-      ],
-      "techStack": ["Circular Design", "Testing", "Procurement", "Vendor Ops"],
-      "links": {
-        "demo": "",
-        "repo": "",
-        "caseStudy": ""
-      },
-      "conversationId": "conv-proj-bambeats",
-      "likesLabel": "Circular Design",
-      "tags": ["E-Waste", "Hardware", "Sustainability"]
+      "tags": ["Practice Project", "SQL", "Power BI", "Python"]
     },
     {
       "id": "proj-07",
+      "slug": "the-helping-app",
       "title": "The Helping App — Peer Support Platform",
       "shortTitle": "Helping App",
       "category": "Product",
@@ -191,26 +259,159 @@
       "postType": "single",
       "coverImage": "./assets/images/helping-app-01.svg",
       "accentTheme": "tangerine",
-      "caption": "Built and launched an app + website connecting students needing academic help with peers — onboarding 20+ providers and supporting 150+ students.",
-      "summary": "Self-initiated peer-to-peer academic support ecosystem taken from pain-point discovery and use-case definition through launch.",
-      "problem": "Students needed a trusted, easy way to get timely academic and college-related help from experienced peers.",
-      "solution": "Identified core student pain points and launched a dual app + website platform matching learners with peer helpers.",
+      "caption": "Built and launched an app + website helping students with projects and other needs — onboarding 20+ providers and supporting 150+ students.",
+      "summary": "Self-initiated student platform (app + website) that helped students with projects and other academic/college-related needs.",
+      "problem": "Students needed a trusted, easy way to get help with projects and other academic or college-related needs from peers.",
+      "role": "Initiator — handled ideation, core use cases, and execution from concept to launch.",
+      "whatIDid": [
+        "Identified student pain points and defined core use cases for peer-to-peer help.",
+        "Built and launched an app and website connecting students seeking help with peer providers.",
+        "Onboarded student providers and supported early adoption."
+      ],
+      "result": [
+        "Onboarded 20+ student providers.",
+        "Supported 150+ students seeking help with projects and other academic or college needs."
+      ],
+      "solution": "App + website platform connecting students seeking help with peer providers.",
       "impact": [
         "Onboarded 20+ student providers",
-        "Supported 150+ students seeking academic & college assistance"
+        "Supported 150+ students with projects and other needs"
       ],
+      "skills": ["Product Ideation", "User Research", "App + Web Launch", "Execution"],
       "techStack": ["Product Ideation", "User Research", "App + Web Launch"],
+      "proofLinks": [
+        { "label": "web-app- on GitHub", "url": "https://github.com/TheVee7/web-app-" }
+      ],
       "links": {
         "demo": "",
-        "repo": "",
-        "caseStudy": ""
+        "repo": "https://github.com/TheVee7/web-app-",
+        "caseStudy": "./projects/the-helping-app/"
       },
+      "media": [
+        {
+          "src": "./assets/images/helping-app-01.svg",
+          "kind": "illustration",
+          "alt": "Illustrative geometric poster graphic for The Helping App",
+          "description": "Illustrative SVG graphic used as the portfolio cover image (not an app screenshot)."
+        }
+      ],
       "conversationId": "conv-proj-helping",
       "likesLabel": "Product",
-      "tags": ["Peer Learning", "App", "Product"]
+      "tags": ["Peer Support", "App", "Product"]
+    },
+    {
+      "id": "proj-06",
+      "slug": "bambeats",
+      "title": "BamBeats — Sustainable E-Waste Speakers",
+      "shortTitle": "BamBeats",
+      "category": "Sustainability",
+      "year": "Aug–Dec 2024",
+      "status": "Completed",
+      "featured": true,
+      "postType": "single",
+      "coverImage": "./assets/images/bambeats-01.svg",
+      "accentTheme": "sunshine",
+      "caption": "Built eco-friendly speakers using recycled speakers and locally sourced bamboo — handling testing, procurement, and vendor communication.",
+      "summary": "Circular hardware product tackling speaker waste by building eco-friendly speakers from recycled speakers and locally sourced bamboo.",
+      "problem": "Many repairable speakers end up as waste.",
+      "role": "Product & operations — handled testing, procurement, and vendor communication.",
+      "whatIDid": [
+        "Built eco-friendly speakers using recycled speakers and locally sourced bamboo without virgin materials.",
+        "Managed component testing, procurement, and vendor communication."
+      ],
+      "result": [
+        "Produced functional eco-friendly speaker systems using recycled speakers and locally sourced bamboo without virgin materials."
+      ],
+      "solution": "Eco-friendly speakers built from recycled speakers and locally sourced bamboo.",
+      "impact": [
+        "Built functional speakers from recycled speakers and locally sourced bamboo",
+        "Owned testing, procurement, and vendor communication"
+      ],
+      "skills": ["Circular Design", "Testing", "Procurement", "Vendor Ops", "Sustainability"],
+      "techStack": ["Circular Design", "Testing", "Procurement", "Vendor Ops"],
+      "proofLinks": [
+        { "label": "BamBeat on GitHub", "url": "https://github.com/TheVee7/BamBeat" }
+      ],
+      "links": {
+        "demo": "",
+        "repo": "https://github.com/TheVee7/BamBeat",
+        "caseStudy": "./projects/bambeats/"
+      },
+      "media": [
+        {
+          "src": "./assets/images/bambeats-01.svg",
+          "kind": "illustration",
+          "alt": "Illustrative geometric poster graphic for BamBeats",
+          "description": "Illustrative SVG graphic used as the portfolio cover image (not a product photograph)."
+        }
+      ],
+      "conversationId": "conv-proj-bambeats",
+      "likesLabel": "Circular Design",
+      "tags": ["E-Waste", "Bamboo", "Hardware", "Sustainability"]
+    },
+    {
+      "id": "proj-05",
+      "slug": "second-chance",
+      "title": "Second Chance — Awareness Programme",
+      "shortTitle": "Second Chance",
+      "category": "Campaign",
+      "year": "2023–2024 (B.Voc Yr 1)",
+      "status": "Ended",
+      "featured": false,
+      "postType": "single",
+      "coverImage": "./assets/images/project-04.svg",
+      "accentTheme": "mint",
+      "caption": "First-year B.Voc awareness campaign incl. Punar Nirman QR bottle rewards and 3 café partners — 500+ reach across blog and platforms.",
+      "summary": "Brief first-year B.Voc sustainability awareness programme tackling littering, low waste awareness, and campus waste management gaps.",
+      "problem": "Littering, low waste awareness, and gaps in waste management among students.",
+      "role": "Campaign initiator & lead (with teammates Anushka and Chandra Kant; faculty co-ordinator: Prof Soami P. Satsangee).",
+      "whatIDid": [
+        "Ran online awareness campaigns and built the campaign website (News & Updates, Blogs & Articles, Video & Media, Interactive Campaigns, and an online recycled-products store).",
+        "Ran Punar Nirman (पुनर्निर्माण): deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and receive a discount coupon by phone.",
+        "Partnered with 3 cafés to offer discounts on those coupons."
+      ],
+      "result": [
+        "500+ reach, combining blog views and audiences across platforms.",
+        "Partnered with 3 cafés for discount coupons.",
+        "Ended after the college fully banned mobile phones and reach dropped."
+      ],
+      "solution": "Online awareness campaigns plus Punar Nirman (QR-scanned bottle deposits unlocking discount coupons at 3 partner cafés).",
+      "impact": [
+        "500+ combined reach (blog views and audiences across platforms)",
+        "Partnered with 3 cafés for coupon discounts",
+        "Ended after college mobile phone ban lowered reach"
+      ],
+      "skills": ["Campaign Strategy", "Digital Outreach", "Partnerships", "Sustainability"],
+      "techStack": ["Campaign Strategy", "Content Creation", "Social Media", "QR-Code Bins"],
+      "proofLinks": [
+        { "label": "Second Chance Website (Wix)", "url": "https://secondchancedei.wixsite.com/secondchance" }
+      ],
+      "links": {
+        "demo": "https://secondchancedei.wixsite.com/secondchance",
+        "repo": "",
+        "caseStudy": "./projects/second-chance/"
+      },
+      "media": [
+        {
+          "src": "./assets/images/projects/second-chance/second-chance-poster.jpg",
+          "kind": "photo",
+          "alt": "Photograph of the printed Second Chance initiative poster showing its five pillars (News and Updates, Blogs and Articles, Video and Media, Interactive Campaigns, Online Store) and the Punar Nirman QR bottle campaign workflow",
+          "description": "Photograph of the printed Second Chance poster displayed at D.E.I. Shows five initiative pillars (News and Updates, Blogs and Articles, Video and Media featuring DEI EM Solutions, Waste Bottle Collection Campaign, and an Online Store selling recycled planters), the Punar Nirman (पुनर्निर्माण) QR-code flow (scan QR on dustbins, provide 5 bottles within 10 days, receive discount coupons), Instagram handle @secondchance.dei, email secondchance.dei@gmail.com, team (Varun, Anushka, Chandrakant — B.Voc Waste Management and Water Sanitation), and co-ordinator Prof Soami P. Satsangee."
+        },
+        {
+          "src": "./assets/images/project-04.svg",
+          "kind": "illustration",
+          "alt": "Illustrative geometric poster graphic labeled 2ND CHANCE",
+          "description": "Illustrative SVG graphic labeled 2ND CHANCE used as the square grid thumbnail (not a campaign photograph)."
+        }
+      ],
+      "conversationId": "conv-proj-04",
+      "likesLabel": "Campaign",
+      "tags": ["B.Voc Yr 1", "Punar Nirman", "Sustainability"]
     },
     {
       "id": "proj-08",
+      "slug": "motion-ai",
       "title": "MotionAI — Python Task Assistant",
       "shortTitle": "MotionAI",
       "category": "AI / Product",
@@ -223,16 +424,35 @@
       "caption": "Personalized Python-based AI assistant built to automate daily tasks including search, notes, and music with custom workflows.",
       "summary": "Hobby automation project built in Python to streamline everyday productivity tasks.",
       "problem": "Switching between everyday tools for quick searches, notes, and music adds small daily friction.",
+      "role": "Solo builder (hobby project).",
+      "whatIDid": [
+        "Built a personalized Python AI assistant with custom features to automate search, notes, and music tasks."
+      ],
+      "result": [
+        "Automated daily search, note-taking, and music workflows in Python."
+      ],
       "solution": "Built a personalized Python AI assistant with custom features to automate search, notes, and music tasks.",
       "impact": [
         "Automated daily search, note-taking, and music workflows in Python"
       ],
+      "skills": ["Python", "AI Automation", "Custom Workflows"],
       "techStack": ["Python", "AI Automation", "Custom Workflows"],
+      "proofLinks": [
+        { "label": "AI-assistant-Motion-AI- on GitHub", "url": "https://github.com/TheVee7/AI-assistant-Motion-AI-" }
+      ],
       "links": {
         "demo": "",
-        "repo": "",
-        "caseStudy": ""
+        "repo": "https://github.com/TheVee7/AI-assistant-Motion-AI-",
+        "caseStudy": "./projects/motion-ai/"
       },
+      "media": [
+        {
+          "src": "./assets/images/motion-ai-01.svg",
+          "kind": "illustration",
+          "alt": "Illustrative geometric poster graphic for MotionAI",
+          "description": "Illustrative SVG graphic used as the portfolio cover image (not an app screenshot)."
+        }
+      ],
       "conversationId": "conv-proj-motionai",
       "likesLabel": "Hobby",
       "tags": ["Python", "AI", "Automation"]

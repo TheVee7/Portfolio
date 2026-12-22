@@ -42,8 +42,8 @@
       trimmed.startsWith("https://") ||
       trimmed.startsWith("http://") ||
       trimmed.startsWith("mailto:") ||
-      trimmed.startsWith("tel:") ||
       trimmed.startsWith("./") ||
+      trimmed.startsWith("../") ||
       trimmed.startsWith("#")
     ) {
       return trimmed;
@@ -101,22 +101,31 @@
         theme: themeName(gradRight.accentColor, "cobalt"),
         carousel: true,
         caption: gradRight.summary || "",
-        problem: "",
-        solution: gradRight.location || "",
+        problem: gradRight.problem || "",
+        solution: gradRight.solution || "",
+        role: "",
+        whatIDid: [],
+        result: Array.isArray(gradRight.highlights) ? gradRight.highlights : [],
+        planned: [],
         impact: Array.isArray(gradRight.highlights) ? gradRight.highlights : [],
         tags: Array.isArray(gradRight.skills) ? gradRight.skills : [],
-        links: { demo: "https://www.linkedin.com/company/gradright/" },
+        proofLinks: gradRight.link ? [{ label: "GradRight on LinkedIn", url: gradRight.link }] : [],
+        links: { demo: gradRight.link || "https://www.linkedin.com/company/gradright/" },
+        href: "#panel-experience",
+        caseStudy: "",
         conversationId: gradRight.conversationId || "conv-exp-00"
       });
     }
 
-    // 2. All projects (8)
+    // 2. All projects in PM & analytics value order (8)
     projects.forEach((p, idx) => {
+      const slug = p.slug || "";
+      const caseStudy = slug ? "./projects/" + slug + "/" : "";
       posts.push({
         id: p.id || "proj-" + (idx + 1),
         kind: "project",
         badge: p.category || "Project",
-        title: p.title || "Untitled Project",
+        title: p.title || "Project",
         shortTitle: p.shortTitle || p.title || "Project",
         year: p.year || "",
         status: p.status || "",
@@ -126,9 +135,16 @@
         caption: p.caption || p.summary || "",
         problem: p.problem || "",
         solution: p.solution || "",
+        role: p.role || "",
+        whatIDid: Array.isArray(p.whatIDid) ? p.whatIDid : [],
+        result: Array.isArray(p.result) ? p.result : [],
+        planned: Array.isArray(p.planned) ? p.planned : [],
         impact: Array.isArray(p.impact) ? p.impact : [],
-        tags: Array.isArray(p.techStack) ? p.techStack : (p.tags || []),
+        tags: Array.isArray(p.skills) ? p.skills : (Array.isArray(p.techStack) ? p.techStack : (p.tags || [])),
+        proofLinks: Array.isArray(p.proofLinks) ? p.proofLinks : [],
         links: p.links || {},
+        href: caseStudy || "#panel-projects",
+        caseStudy,
         conversationId: p.conversationId || "conv-intro"
       });
     });
@@ -150,14 +166,21 @@
         caption: plantables.summary || "",
         problem: "",
         solution: plantables.location || "",
+        role: "",
+        whatIDid: [],
+        result: Array.isArray(plantables.highlights) ? plantables.highlights : [],
+        planned: [],
         impact: Array.isArray(plantables.highlights) ? plantables.highlights : [],
         tags: Array.isArray(plantables.skills) ? plantables.skills : [],
-        links: { demo: "https://www.linkedin.com/company/plantables/" },
+        proofLinks: plantables.link ? [{ label: "Plantables on LinkedIn", url: plantables.link }] : [],
+        links: { demo: plantables.link || "https://www.linkedin.com/company/plantables/" },
+        href: "#panel-experience",
+        caseStudy: "",
         conversationId: plantables.conversationId || "conv-exp-01"
       });
     }
 
-    // 4. Anveshna real award photo + IIT Delhi Winner (totals 12 symmetrical 4x3 posts)
+    // 4. Anveshna real award photo + IIT Delhi Winner (totals 12 symmetrical posts)
     const anveshna = competitions.find((c) => c.id === "comp-04");
     if (anveshna) {
       posts.push({
@@ -174,9 +197,16 @@
         caption: anveshna.summary || "",
         problem: "",
         solution: anveshna.organizer || "",
+        role: "",
+        whatIDid: [],
+        result: Array.isArray(anveshna.deliverables) ? anveshna.deliverables : [],
+        planned: [],
         impact: Array.isArray(anveshna.deliverables) ? anveshna.deliverables : [],
         tags: [anveshna.placement, "Compost 360", "Mentoring"].filter(Boolean),
+        proofLinks: [],
         links: {},
+        href: "#panel-info",
+        caseStudy: "",
         conversationId: anveshna.conversationId || "conv-comp-01"
       });
     }
@@ -197,9 +227,16 @@
         caption: iitd.summary || "",
         problem: "",
         solution: iitd.organizer || "",
+        role: "",
+        whatIDid: [],
+        result: Array.isArray(iitd.deliverables) ? iitd.deliverables : [],
+        planned: [],
         impact: Array.isArray(iitd.deliverables) ? iitd.deliverables : [],
         tags: [iitd.placement, iitd.category, iitd.date].filter(Boolean),
+        proofLinks: [],
         links: {},
+        href: "#panel-info",
+        caseStudy: "",
         conversationId: iitd.conversationId || "conv-comp-01"
       });
     }
@@ -227,11 +264,11 @@
       : [
           {
             eyebrow: "ABOUT",
-            title: profile.displayName || "Your Name",
+            title: profile.displayName || "",
             body: (profile.bio || []).join(" "),
             image: safeUrl(profile.avatar) || "./assets/images/profile-photo.jpg",
             theme: "coral",
-            badge: "@" + (profile.username || "yourhandle"),
+            badge: profile.username ? "@" + profile.username : "",
             tags: ["Profile"],
             date: "2026",
             conversationId: "conv-intro"
@@ -304,7 +341,7 @@
           body: ed.institution + (ed.field ? " · " + ed.field : "") + (ed.highlights && ed.highlights[0] ? ". " + ed.highlights[0] : ""),
           image: safeUrl(ed.image) || "./assets/images/education-01.svg",
           theme: themeName(ed.accentColor, "lilac"),
-          badge: ed.gradePlaceholder || "LEARNING",
+          badge: ed.grade || "LEARNING",
           tags: (Array.isArray(ed.coursework) ? ed.coursework : []).slice(0, 4),
           date: (ed.startDate || "") + " – " + (ed.endDate || ""),
           conversationId: ed.conversationId || "conv-intro"

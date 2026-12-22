@@ -1281,3 +1281,344 @@ a.meta-item:hover { text-decoration: underline; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Progressive Enhancement (JS-Off Readability) & Static Case-Study Pages
+   ========================================================================== */
+a.post-tile {
+  text-decoration: none;
+}
+
+.panel-heading {
+  margin: 28px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Without JS: all sections remain visible and readable vertically */
+html:not(.js) .tab-panel {
+  display: block !important;
+  margin-bottom: 24px;
+}
+html:not(.js) .tabs-bar,
+html:not(.js) .filter-bar,
+html:not(.js) .dm-jump-btn,
+html:not(.js) .dm-info-btn,
+html:not(.js) .hl-arrow,
+html:not(.js) .desktop-actions,
+html:not(.js) .mobile-actions-row,
+html:not(.js) .ig-note-bubble {
+  display: none !important;
+}
+html:not(.js) .projects-static-list {
+  margin-top: 16px;
+}
+
+/* With JS: exact Instagram tabbed layout */
+html.js .panel-heading,
+html.js .projects-static-list {
+  display: none;
+}
+html.js .tab-panel:not(.is-active) {
+  display: none;
+}
+
+a.highlight-btn {
+  text-decoration: none;
+}
+a.snav-btn {
+  text-decoration: none;
+}
+
+.proj-brief-line {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+.proj-brief-line strong {
+  color: var(--ink);
+}
+
+.cs-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cs-inline-link {
+  text-decoration: none;
+  color: var(--ink);
+}
+.cs-inline-link:hover {
+  color: var(--ink-link);
+  text-decoration: underline;
+}
+
+.post-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.post-case-study-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--bg-fill);
+}
+.post-case-study-link:hover {
+  background: var(--bg-fill-hover);
+}
+
+/* Static Case-Study Pages (projects/ and projects/<slug>/) */
+.cs-shell {
+  max-width: 780px;
+}
+
+.cs-top-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ig-blue);
+  text-decoration: none;
+}
+
+.cs-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+.cs-breadcrumb a {
+  color: var(--ink-link);
+  text-decoration: none;
+  font-weight: 500;
+}
+.cs-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.cs-article {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cs-hero {
+  padding: 24px 24px 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.cs-hero-compact {
+  margin-bottom: 16px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+.cs-hero h1 {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.cs-lead {
+  margin: 0 0 16px;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+.cs-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.cs-featured-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ig-blue);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.cs-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cs-figure {
+  margin: 0;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--line-soft);
+}
+.cs-figure img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background: var(--bg-subtle);
+}
+.cs-figure.is-photo img {
+  background: #141414;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.cs-figure figcaption {
+  padding: 10px 24px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--line-soft);
+  line-height: 1.45;
+}
+
+.cs-sections {
+  display: grid;
+  gap: 0;
+}
+.cs-section {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.cs-section:last-child {
+  border-bottom: none;
+}
+.cs-section h2 {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.cs-section p,
+.cs-section li {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink);
+}
+.cs-section p {
+  margin: 0;
+}
+.cs-section ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.cs-section li + li {
+  margin-top: 6px;
+}
+.cs-section-planned {
+  background: var(--bg-subtle);
+}
+
+.cs-proof-list {
+  list-style: none;
+  padding-left: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cs-proof-list li + li {
+  margin-top: 0 !important;
+}
+.cs-proof-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+  color: var(--ink-link);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cs-proof-link:hover {
+  background: var(--bg-fill);
+}
+
+.cs-pager {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cs-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+}
+.cs-pager-link:hover {
+  background: var(--bg-subtle);
+}
+.cs-pager-link span {
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cs-pager-link strong {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.cs-pager-next {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .cs-shell {
+    padding: 14px 12px 24px;
+  }
+  .cs-hero,
+  .cs-section,
+  .cs-figure figcaption {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .cs-pager {
+    grid-template-columns: 1fr;
+  }
+  .cs-pager-next {
+    text-align: left;
+  }
+}
+
+/* Multi-photo gallery & framed convocation photo support */
+.cs-gallery {
+  display: grid;
+  gap: 0;
+}
+.cs-figure.is-photo img {
+  object-fit: contain;
+  background: #141414;
+  max-height: 520px;
+}
+.info-item-photo.is-contain {
+  background: #7D1B2A;
+  max-height: 280px;
+  aspect-ratio: 7 / 5;
+}
+.info-item-photo.is-contain img {
+  object-fit: contain;
+  object-position: center;
+}

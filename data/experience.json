@@ -13,14 +13,17 @@
       "startDate": "Jun 2026",
       "endDate": "Present",
       "current": true,
-      "summary": "Contributing as a Product Management Intern at GradRight Inc. — collaborating on initiatives to enhance product development and deliver impactful solutions. Building for future.",
+      "summary": "Product Intern at GradRight Inc., building Grady — an AI decision layer that provides qualitative and factual college data and matches colleges to a student's personality.",
+      "problem": "Class 11–12 students rely heavily on YouTube and static web information, and feel influenced more than in charge of their college decision.",
+      "solution": "Building Grady, an AI decision layer that gives qualitative and factual college data and matches colleges to the student's personality.",
       "highlights": [
-        "Collaborating on product development initiatives to deliver impactful higher-education solutions.",
-        "Working across product management and analytics inside a 51–200 person team."
+        "Problem: Class 11–12 students rely heavily on YouTube and static web information, feeling influenced more than in charge of their college decision.",
+        "Building Grady: an AI decision layer combining qualitative and factual college data to match colleges to each student's personality."
       ],
-      "skills": ["Product Management", "Product Development", "Analytics"],
+      "skills": ["Product Management", "AI Product", "Product Development", "Analytics"],
       "accentColor": "cobalt",
       "image": "./assets/images/gradright-01.svg",
+      "link": "https://www.linkedin.com/company/gradright/",
       "conversationId": "conv-exp-00"
     },
     {
@@ -32,16 +35,19 @@
       "startDate": "Sep 2025",
       "endDate": "Present",
       "current": true,
-      "summary": "MBA academic EdTech project exploring how curiosity can be used as a starting point for learning instead of memorization.",
+      "summary": "MBA academic EdTech project built on the thesis that content like Cocomelon consumed at a high-neuroplasticity age was damaging students' curiosity — offering 5-week 1-on-1 sessions and a tutor-first GTM.",
+      "problem": "Content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity (our thesis).",
+      "solution": "5-week one-on-one sessions to spark creativity and curiosity; launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
       "highlights": [
-        "Leading a team of 8 to turn an academic idea into a functional EdTech platform.",
-        "Built a tutor discovery system prioritizing student–tutor alignment over random selection.",
-        "Shaped 'Curiosity Sessions' to make students question, not just consume content.",
-        "Applying MBA concepts in real-time across decisions, execution, and team coordination."
+        "Leading a team of 8 to turn the thesis into a functional EdTech platform.",
+        "Designed 5-week one-on-one sessions focused on sparking creativity and curiosity.",
+        "Go-to-market: launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
+        "Planned (not yet built): AI tracking of how curiosity changes."
       ],
-      "skills": ["Product Incubation", "Team Leadership", "EdTech", "Market Research"],
+      "skills": ["Product Incubation", "Go-to-Market", "Team Leadership", "EdTech", "Market Research"],
       "accentColor": "lilac",
       "image": "./assets/images/project-01.svg",
+      "link": "https://www.linkedin.com/company/curiouspi/",
       "conversationId": "conv-proj-01"
     },
     {
@@ -62,6 +68,7 @@
       "skills": ["R&D", "Carbon Accounting", "SOPs", "Operations", "Analytics", "Prototyping"],
       "accentColor": "mint",
       "image": "./assets/images/experience-01.svg",
+      "link": "https://www.linkedin.com/company/plantables/",
       "conversationId": "conv-exp-01"
     },
     {
@@ -92,7 +99,7 @@
       "startDate": "Aug 2023",
       "endDate": "May 2024",
       "current": false,
-      "summary": "Built and launched a student-focused platform (app + website) connecting students seeking academic support with peers willing to help.",
+      "summary": "Built and launched a student-focused platform (app + website) connecting students needing help with projects and other needs with peers willing to help.",
       "highlights": [
         "Onboarded 20+ student providers and supported 150+ students seeking academic and college-related assistance.",
         "Identified student pain points, defined core use cases, and led execution from concept to launch."

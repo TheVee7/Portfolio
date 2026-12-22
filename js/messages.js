@@ -355,7 +355,8 @@
   }
 
   function copyEmail() {
-    const email = state.profile.email || "hello@example.com";
+    const email = state.profile.email || "";
+    if (!email) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(email).then(
         () => state.onToast && state.onToast("Copied " + email),

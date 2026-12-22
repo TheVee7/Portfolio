@@ -2,8 +2,9 @@
   "_meta": {
     "schema": "portfolio.profile.v1",
     "placeholder": false,
-    "instructions": "Keep asset paths relative (no leading slash) for GitHub Pages subdirectory compatibility."
+    "instructions": "Single source of truth for identity, contact links, bio, and intro story slides. Edit JSON files in data/ and run python scripts/build.py to regenerate HTML, llms.txt, llms-full.txt, and sitemap.xml. Keep asset paths relative (no leading slash) for GitHub Pages subdirectory compatibility."
   },
+  "siteUrl": "https://thevee7.github.io/Portfolio/",
   "username": "varundevsharma",
   "displayName": "Varun Dev Sharma",
   "headline": "Builder · PM · Analytics | GradRight Inc. · DEI",
@@ -11,15 +12,19 @@
     "Product Intern @ GradRight · MBA @ DEI '27",
     "Director's Medal · IIT Delhi TRYST '26 Winner"
   ],
+  "summary": "MBA candidate at Dayalbagh Educational Institute (D.E.I.), Agra and Product Intern at GradRight Inc., building Grady — an AI decision layer for college selection. Leading CuriousPi, building open-source tools like Chess Lens, and working across product management, analytics, and sustainability.",
   "location": "Greater Agra Area, India",
   "availabilityStatus": "PM @ GradRight",
   "pronouns": "",
   "avatar": "./assets/images/profile-photo.jpg",
   "email": "varundevsharma.work@gmail.com",
-  "phone": "+91-6398793971",
   "website": {
     "label": "linkedin.com/in/varun-dev-sharma",
     "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259"
+  },
+  "github": {
+    "label": "github.com/TheVee7",
+    "url": "https://github.com/TheVee7"
   },
   "socialLinks": [
     {
@@ -30,18 +35,18 @@
       "color": "#0A66C2"
     },
     {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "TheVee7",
+      "url": "https://github.com/TheVee7",
+      "color": "#111111"
+    },
+    {
       "id": "email",
       "label": "Email",
       "handle": "varundevsharma.work@gmail.com",
       "url": "mailto:varundevsharma.work@gmail.com",
       "color": "#E1306C"
-    },
-    {
-      "id": "phone",
-      "label": "Call",
-      "handle": "+91-6398793971",
-      "url": "tel:+916398793971",
-      "color": "#00A88F"
     }
   ],
   "quickFacts": [
@@ -58,8 +63,8 @@
       "value": "Greater Agra Area, India"
     },
     {
-      "label": "LinkedIn Network",
-      "value": "650 followers · 637 connections"
+      "label": "GitHub",
+      "value": "github.com/TheVee7"
     }
   ],
   "storySlides": [
@@ -78,7 +83,7 @@
       "id": "intro-2",
       "eyebrow": "WHAT I BUILD",
       "title": "Products · Analytics · Sustainability",
-      "body": "Leading CuriousPi (8-member EdTech team), building open-source tools like Chess Lens, and grounded in sustainability R&D & analytics.",
+      "body": "Building Grady at GradRight, leading CuriousPi (8-member EdTech team), and shipping projects like Compost360 and Chess Lens.",
       "image": "./assets/images/gradright-01.svg",
       "theme": "cobalt",
       "badge": "NOW",
@@ -93,5 +98,5 @@
     "skills": null,
     "awards": null
   },
-  "lastUpdated": "2026-12-22"
+  "lastUpdated": "2026-12-23"
 }

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Analytics • Case Study • Varun Dev Sharma</title>
+  <meta name="description" content="A practice analytics project analysing Kaggle&#x27;s Pakistan Largest E-Commerce dataset (~585K orders, 115,327 customers, 21 features) across SQL, Excel, Python, and Power BI.">
+  <meta name="author" content="Varun Dev Sharma">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thevee7.github.io/Portfolio/projects/data-analytics/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link rel="alternate" type="text/plain" href="../../llms.txt" title="LLM Discovery Guide">
+  <link rel="alternate" type="text/plain" href="../../llms-full.txt" title="Full Portfolio Context">
+  <link rel="alternate" type="application/json" href="../../data/projects.json" title="Projects JSON">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "name": "Pakistan E-Commerce Analytics (Practice Project)",
+      "url": "https://thevee7.github.io/Portfolio/projects/data-analytics/",
+      "description": "A practice analytics project analysing Kaggle's Pakistan Largest E-Commerce dataset (~585K orders, 115,327 customers, 21 features) across SQL, Excel, Python, and Power BI.",
+      "image": "https://thevee7.github.io/Portfolio/assets/images/project-02.svg",
+      "keywords": [
+        "SQL (MySQL)",
+        "Python (Pandas, Matplotlib)",
+        "Power BI",
+        "Excel",
+        "Business Analysis",
+        "Data Visualisation"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://thevee7.github.io/Portfolio/#person",
+        "name": "Varun Dev Sharma",
+        "sameAs": [
+          "https://www.linkedin.com/in/varun-dev-sharma-b88260259",
+          "https://github.com/TheVee7"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Varun Dev Sharma",
+          "item": "https://thevee7.github.io/Portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://thevee7.github.io/Portfolio/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "E-Commerce Analytics",
+          "item": "https://thevee7.github.io/Portfolio/projects/data-analytics/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <aside class="ig-sidebar" aria-label="Primary navigation">
+    <a href="../../index.html" class="sidebar-brand" aria-label="Varun Dev Sharma home">
+      <span class="sidebar-brand-icon" aria-hidden="true">
+        <img src="../../assets/icons/favicon.svg" alt="" width="28" height="28">
+      </span>
+      <span class="sidebar-brand-text">Portfolio</span>
+    </a>
+    <nav class="sidebar-nav">
+      <a class="snav-btn" href="../../index.html" aria-label="Home">
+        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span class="snav-label">Home</span>
+      </a>
+      <a class="snav-btn is-active" href="../../projects/" aria-label="All projects">
+        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10.2,8.4 16.5,7.5 13.8,13.8 7.5,16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="snav-label">Projects</span>
+      </a>
+      <a class="snav-btn" href="../../llms-full.txt" aria-label="Plain-text context">
+        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6M9 16h6M9 8h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="snav-label">llms-full.txt</span>
+      </a>
+      <a class="snav-btn" href="../../data/projects.json" aria-label="Projects JSON">
+        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5c-2 0-2.5 1.2-2.5 3v2c0 1.4-1 2-2 2 1 0 2 .6 2 2v2c0 1.8.5 3 2.5 3M16 5c2 0 2.5 1.2 2.5 3v2c0 1.4 1 2 2 2-1 0-2 .6-2 2v2c0 1.8-.5 3-2.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="snav-label">JSON Data</span>
+      </a>
+      <a class="snav-btn snav-profile-btn" href="../../index.html" aria-label="Profile">
+        <span class="snav-icon"><img src="../../assets/images/profile-photo.jpg" alt="" width="24" height="24"></span>
+        <span class="snav-label">varundevsharma</span>
+      </a>
+    </nav>
+  </aside>
+
+  <header class="mobile-topbar">
+    <div class="mobile-topbar-inner">
+      <a href="../../index.html" class="brand-link">
+        <span class="brand-handle">← varundevsharma</span>
+      </a>
+      <div class="mobile-top-actions">
+        <a class="cs-top-link" href="../../projects/">Projects</a>
+      </div>
+    </div>
+  </header>
+  <div class="app-stage">
+    <main class="page-shell cs-shell">
+      <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Varun Dev Sharma</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>E-Commerce Analytics</span>
+      </nav>
+
+      <article class="cs-article">
+        <header class="cs-hero">
+          <div class="cs-meta-row">
+            <span class="chip">Analytics</span>
+            <span class="chip">2026</span>
+            <span class="chip">Practice Project</span>
+            
+          </div>
+          <h1>Pakistan E-Commerce Analytics (Practice Project)</h1>
+          <p class="cs-lead">A practice analytics project analysing Kaggle&#x27;s Pakistan Largest E-Commerce dataset (~585K orders, 115,327 customers, 21 features) across SQL, Excel, Python, and Power BI.</p>
+          <div class="cs-hero-actions">
+            <a class="btn btn-ig-follow" href="../../index.html#dm/conv-proj-02">Open DM walkthrough</a>
+            <a class="btn btn-ig-secondary" href="../../index.html">Back to profile</a>
+          </div>
+        </header>
+
+        <div class="cs-gallery"><figure class="cs-figure"><img src="../../assets/images/project-02.svg" alt="Illustrative geometric poster graphic labeled ANALYTICS" loading="lazy"><figcaption>Illustrative SVG graphic labeled ANALYTICS used as the portfolio cover image (not a Power BI screenshot).</figcaption></figure></div>
+
+        <div class="cs-sections">
+          <section class="cs-section"><h2>Problem</h2><p>Despite 585K orders, overall completion rate is only 53.28% — leaving ~47% of orders uncompleted (~₨3.39B in Pakistani Rupees).</p></section><section class="cs-section"><h2>My role</h2><p>Solo analyst (practice project).</p></section><section class="cs-section"><h2>What I did</h2><ul><li>Cleaned the Kaggle dataset in Excel (missing values and price/discount/total inconsistencies).</li><li>Queried completion rates, order status revenue, category conversion, repeat vs. one-time buyers, discount buckets, and payment methods in MySQL (SQL CODE.sql).</li><li>Built supporting analysis in Python (Pandas, Matplotlib) and interactive visuals in Power BI.</li><li>Summarized findings and business recommendations in a 12-slide presentation deck on GitHub.</li></ul></section><section class="cs-section"><h2>Result</h2><ul><li>Verified from deck &amp; charts: 585K orders, 115,327 customers, 15 categories, 18 payment methods, ₨1.64B completed revenue (Complete ₨1.19B + Received ₨446.2M + Closed ₨3.8M), and 53.28% overall completion rate.</li><li>Order status breakdown (deck pie chart): Complete 233.7K (39.98%), Canceled 201.25K (34.43%), Received 77.29K (13.22%), Refunded 67.58K (11.56%), other small statuses 2.86K (0.49%).</li><li>Revenue leakage (non-completed orders): ~₨3.39B total (Canceled ₨2.91B, Refunded ₨453.1M, plus smaller pending/hold/fraud statuses).</li><li>Discount buckets vs. completion rate: 0% → 54.12% | 1–10% → 45.79% | 10–20% → 54.25% | 20%+ → 56.53%.</li><li>Mobiles &amp; Tablets: highest completed revenue (₨624.5M) with 43% completion rate (~8 pts below ~51% category average; deck estimates ~₨115M–₨120M unlock if lifted to average).</li><li>Payment methods: methods below 50% completion rate (incl. Jazz Wallet 48%, Internet Banking 34%, Easypay 33%, Payaxis 32%, Bank Alfalah 25%, UBL Credit Card 22%, APG 19%, My Gateway 2%) account for ₨3.34B in uncompleted orders; COD is 71%.</li></ul></section><section class="cs-section"><h2>Skills</h2><div class="chip-row"><span class="chip">SQL (MySQL)</span><span class="chip">Python (Pandas, Matplotlib)</span><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Business Analysis</span><span class="chip">Data Visualisation</span></div></section><section class="cs-section"><h2>Proof links</h2><ul class="cs-proof-list"><li><a class="cs-proof-link" href="https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project" target="_blank" rel="noopener noreferrer">GitHub Repo (PPTX + SQL + README) ↗</a></li><li><a class="cs-proof-link" href="https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK" target="_blank" rel="noopener noreferrer">Power BI Dashboard (from repo README) ↗</a></li></ul></section><section class="cs-section"><h2>Media descriptions</h2><ul><li><strong>Illustration:</strong> Illustrative SVG graphic labeled ANALYTICS used as the portfolio cover image (not a Power BI screenshot).</li></ul></section>
+        </div>
+      </article>
+
+      <nav class="cs-pager" aria-label="Project navigation">
+        <a class="cs-pager-link" href="../chess-lens/"><span>← Previous</span><strong>Chess Lens</strong></a>
+        <a class="cs-pager-link cs-pager-next" href="../the-helping-app/"><span>Next →</span><strong>Helping App</strong></a>
+      </nav>
+    </main>
+    <footer class="site-footer"><div class="footer-links"><a href="../../projects/">Projects</a><a href="../../llms.txt">llms.txt</a><a href="../../llms-full.txt">llms-full.txt</a><a href="../../data/profile.json">JSON Data</a><a href="../../sitemap.xml">Sitemap</a><a href="https://github.com/TheVee7" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><p class="footer-copy" id="footer-copy">© 2026 Varun Dev Sharma</p></footer>
+  </div>
+</body>
+</html>

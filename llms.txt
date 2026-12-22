@@ -1,32 +1,48 @@
 # Varun Dev Sharma — Portfolio
 
-> Static, Instagram-inspired personal portfolio for **Varun Dev Sharma** (`@varundevsharma`) — Builder · PM · Analytics | Product Intern @ GradRight Inc. · MBA Candidate @ Dayalbagh Educational Institute (D.E.I.), Agra.
+> Static personal portfolio for **Varun Dev Sharma** (`@varundevsharma`) — Builder · PM · Analytics | GradRight Inc. · DEI. Built for both humans (Instagram-style profile) and AI agents (complete raw HTML, per-project static pages, JSON source of truth, and plain-text context).
 
-No JavaScript is required to read this portfolio. All facts live in plain-text summaries and structured JSON files inside `data/` using relative paths.
+No JavaScript is required to read any page on this site.
 
 ## Recommended Agent Read Order
 
-1. Start with [llms-full.txt](llms-full.txt) for a complete, single-file plain-text summary of every role, project, degree, award, competition, and skill.
-2. Fetch specific JSON files below whenever you need structured fields, dates, IDs, or cross-references (`conversationId` links items to DM walkthrough threads).
-3. Consult [index.html](index.html) for embedded Schema.org JSON-LD (`ProfilePage` / `Person`) and `<noscript>` fallback links.
+1. Read [llms-full.txt](llms-full.txt) for a complete, single-file plain-text summary of every role, project, degree, award, competition, and skill.
+2. Open individual static case studies under [projects/](projects/) for Problem, My role, What I did, Result, Skills, Proof links, and image descriptions.
+3. Fetch `data/*.json` whenever you need structured fields, dates, IDs, or cross-references.
 
-## Structured Data (Source of Truth)
+## Project Case Studies (Ordered by PM & Analytics Value)
 
-- [Profile](data/profile.json): Identity, headline, short bio, contact details (`varundevsharma.work@gmail.com`, `+91-6398793971`), LinkedIn, LinkedIn follower/connection count, quick facts, and intro story slides (`portfolio.profile.v1`).
-- [Experience](data/experience.json): 7 roles — GradRight Inc., CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering (`portfolio.experience.v1`).
-- [Projects](data/projects.json): 8 projects — CuriousPi, Chess Lens, Data Analytics Portfolio, Compost360, Second Chance, BamBeats, The Helping App, and MotionAI (`portfolio.projects.v1`).
-- [Education](data/education.json): MBA & B.Voc at D.E.I., Agra, plus Advance Excel Modular Course certification (`portfolio.education.v1`).
+- [CuriousPi — EdTech Startup](projects/curiouspi/): MBA academic EdTech project exploring how curiosity — not memorization — can be the starting point for learning.
+- [Compost360 — Smart Compost Monitoring System](projects/compost360/): Featured hardware + software civic-tech project built with ESP32 and Python to track on-site composting compliance and flag issues to urban local bodies.
+- [Chess Lens — AI Chess Game Analyser](projects/chess-lens/): Free, open-source Android app combining an offline Stockfish engine with the Gemini API to turn raw engine numbers into plain-English coaching.
+- [Pakistan E-Commerce Analytics (Practice Project)](projects/data-analytics/): A practice analytics project analysing Kaggle's Pakistan Largest E-Commerce dataset (~585K orders, 115,327 customers, 21 features) across SQL, Excel, Python, and Power BI.
+- [The Helping App — Peer Support Platform](projects/the-helping-app/): Self-initiated student platform (app + website) that helped students with projects and other academic/college-related needs.
+- [BamBeats — Sustainable E-Waste Speakers](projects/bambeats/): Circular hardware product tackling speaker waste by building eco-friendly speakers from recycled speakers and locally sourced bamboo.
+- [Second Chance — Awareness Programme](projects/second-chance/): Brief first-year B.Voc sustainability awareness programme tackling littering, low waste awareness, and campus waste management gaps.
+- [MotionAI — Python Task Assistant](projects/motion-ai/): Hobby automation project built in Python to streamline everyday productivity tasks.
+
+## Structured Data (Single Source of Truth)
+
+- [Profile](data/profile.json): Identity, headline, short bio, email (`varundevsharma.work@gmail.com`), LinkedIn, GitHub (`https://github.com/TheVee7`), quick facts, and intro story slides (`portfolio.profile.v1`).
+- [Experience](data/experience.json): 7 roles — GradRight Inc. (Grady), CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering (`portfolio.experience.v1`).
+- [Projects](data/projects.json): 8 projects ordered by PM & analytics value (`portfolio.projects.v1`).
+- [Education](data/education.json): MBA & B.Voc at D.E.I., Agra, plus Advance Excel Modular Course (`portfolio.education.v1`).
 - [Achievements](data/achievements.json): Director's Medal, MBA Top 5 in Batch, and volunteering (`portfolio.achievements.v1`).
 - [Competitions](data/competitions.json): IIT Delhi SimXStrat Winner, SRCC National Finalist, AWE & DEI Poster Presentation (2nd Rank), Anveshna Regional Event (3rd Prize, ₹10,000), Cause 2025, and English Debate (`portfolio.competitions.v1`).
-- [Skills](data/skills.json): 30 skills across Product & Strategy, Programming/AI & Tools, Analytics & Growth, and Core Competencies (`portfolio.skills.v1`).
-- [Conversations](data/conversations.json): 14 static, pre-authored DM walkthrough threads linked by `conversationId` — not a live AI chatbot (`portfolio.conversations.v1`).
+- [Skills](data/skills.json): Skills across Product & Strategy, Programming/AI & Tools, Analytics & Growth, and Core Competencies (`portfolio.skills.v1`).
+- [Conversations](data/conversations.json): Static pre-authored DM walkthrough threads linked by `conversationId` — not a live AI chatbot (`portfolio.conversations.v1`).
 
 ## Key Visual Assets
 
-- [Profile portrait](assets/images/profile-photo.jpg): Square portrait (640×640).
-- [Anveshna Regional Event award photo](assets/images/anveshna-2025.jpg): 3rd Prize (₹10,000) cheque for Compost 360 (1400×934).
+- [Profile portrait](assets/images/profile-photo.jpg): Square portrait photograph (640×640).
+- [Director's Medal — 44th Convocation](assets/images/directors-medal-2026.jpg): Stage photograph receiving the Director's Medal at D.E.I. 44th Convocation (04 Apr 2026).
+- [Compost360 hardware prototype](assets/images/projects/compost360/compost360-device.jpg): Handheld photograph of the Compost360 enclosure labeled Cloud storage, Powered by Python, and Wifi Connectivity.
+- [Anveshna Regional Event award photo](assets/images/anveshna-2025.jpg): Real stage photograph — 3rd Prize (₹10,000) cheque for Compost 360: Revolutionizing Waste Management (30 Jan 2025).
+- [Anveshna 2025 press interview](assets/images/projects/compost360/anveshna-2025-interview.jpg): Media interview with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN.
+- [Chess Lens icon](assets/images/projects/chess-lens/chess-lens-icon.jpg): 3D white pawn wearing black glasses on a dark green background.
+- [Second Chance initiative poster](assets/images/projects/second-chance/second-chance-poster.jpg): Printed campus poster documenting the 5 pillars and Punar Nirman (5 bottles within 10 days) QR campaign.
 
 ## Crawler Metadata
 
-- [sitemap.xml](sitemap.xml): XML sitemap indexing HTML, `llms.txt`, `llms-full.txt`, and all 8 JSON files.
-- [robots.txt](robots.txt): Crawler rules explicitly allowing search and AI retrieval agents.
+- [sitemap.xml](sitemap.xml): XML sitemap indexing homepage, `projects/`, all 8 project case study pages, `llms.txt`, `llms-full.txt`, and all 8 JSON files.
+- [robots.txt](robots.txt): Crawler directives allowing search and AI retrieval agents.

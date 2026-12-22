@@ -1,17 +1,24 @@
-# Static Instagram-Inspired Portfolio (Memphis Edition)
+# Varun Dev Sharma — Portfolio
 
-A lightweight, playful personal portfolio website styled like an **Instagram profile** with colorful **Memphis Design** aesthetics. Built strictly with **HTML5, CSS3, Vanilla JavaScript, and JSON** — no frameworks, bundlers, Node.js, or backend required.
+Static, Instagram-inspired personal portfolio for **Varun Dev Sharma** (`@varundevsharma`), built to serve both human visitors and AI agents with zero JavaScript required to read any page.
 
-All profile text, projects, stories, and DM walkthroughs are powered by JSON files inside `data/` using **placeholder content** so you can customize everything without touching layout code.
+- **Live site (GitHub Pages):** https://thevee7.github.io/Portfolio/
+- **Single source of truth:** `data/*.json`
+- **Local generator (no runtime build tools):** `python scripts/build.py`
 
-## Features
+## How It Works
 
-- **Instagram-style profile homepage** — circular story-ring avatar, handle, verified-style badge, bio, dynamic stats (auto-computed from JSON), social links, and status sticker.
-- **Horizontally scrollable story highlights** — full-screen vertical story viewer with segmented progress bars, pause/resume, tap zones, keyboard arrows (`←` / `→` / `Space` / `Esc`), touch swipe, seen-ring tracking, and colorful Memphis slide themes.
-- **Posts grid & project modal** — responsive Instagram-style square grid, carousel badges, category filter pills, split detail modal, interactive like/bookmark/share states, and prev/next navigation.
-- **Instagram-inspired DM interface** — clicking **More details** in any story, post, or card opens a pre-authored conversation thread with sequential message reveal, typing indicator, rich message cards/metrics/chips/links, inbox switcher, and back navigation. *(Static JSON walkthroughs — not an AI chatbot.)*
-- **Agent-friendly data layer** — structured JSON datasets plus `llms.txt`, `llms-full.txt`, `robots.txt`, and `sitemap.xml`.
-- **GitHub Pages subdirectory ready** — strictly relative paths (`./`) and hash-based URLs (`#tab/...`, `#story/...`, `#post/...`, `#dm/...`).
+1. Edit JSON files inside `data/` (`profile.json`, `experience.json`, `projects.json`, `education.json`, `achievements.json`, `competitions.json`, `skills.json`, `conversations.json`).
+2. Run `python scripts/build.py` (Python 3 standard library only) to regenerate:
+   - `index.html` (all profile, project, experience, skills, education, honor, and agent-index content pre-rendered in raw HTML, with `Person` JSON-LD)
+   - `projects/index.html` and all 8 static case-study pages (`projects/<slug>/index.html`)
+   - `llms.txt`, `llms-full.txt`, and `sitemap.xml`
+3. Commit and push to `main`. GitHub Pages serves pure static HTML, CSS, vanilla JS, and JSON with zero server-side build step.
+
+## With JS Off vs. JS On
+
+- **JS disabled:** All sections on `index.html` and every `projects/<slug>/` case study render visibly and completely.
+- **JS enabled:** The exact Instagram-style tabbed profile activates — project tiles open the popup modal (with a **Full case study →** link and **More details in DM →**), plus the Search drawer, 3D Story Viewer, and guided DM walkthroughs.
 
 ## Folder Structure
 
@@ -21,7 +28,18 @@ All profile text, projects, stories, and DM walkthroughs are powered by JSON fil
 ├── llms-full.txt
 ├── robots.txt
 ├── sitemap.xml
-├── README.md
+├── projects/
+│   ├── index.html
+│   ├── curiouspi/index.html
+│   ├── compost360/index.html
+│   ├── chess-lens/index.html
+│   ├── data-analytics/index.html
+│   ├── the-helping-app/index.html
+│   ├── bambeats/index.html
+│   ├── second-chance/index.html
+│   └── motion-ai/index.html
+├── scripts/
+│   └── build.py
 ├── css/
 │   └── style.css
 ├── js/
@@ -30,45 +48,19 @@ All profile text, projects, stories, and DM walkthroughs are powered by JSON fil
 │   ├── messages.js
 │   └── app.js
 ├── data/
-│   ├── profile.json
-│   ├── experience.json
-│   ├── projects.json
-│   ├── education.json
-│   ├── achievements.json
-│   ├── competitions.json
-│   ├── skills.json
-│   └── conversations.json
+│   └── *.json
 └── assets/
     ├── images/
     ├── icons/
     └── fonts/
 ```
 
-## Deploy to GitHub Pages
-
-1. Create a new repository on GitHub (for example, `portfolio`, or `<your-username>.github.io` for a root user site).
-2. Upload all files and folders in this directory to the root of the repository (so `index.html` is at the top level) and commit them to the `main` branch.
-3. On GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-5. Choose branch **`main`** and folder **`/ (root)`**, then click **Save**.
-6. Wait ~1 minute and visit your published site:
-   - Project site: `https://<your-username>.github.io/<repo-name>/`
-   - User site: `https://<your-username>.github.io/`
-
-## Customizing Your Content
-
-1. **Edit the JSON files in `data/`** — replace every bracketed placeholder (`[...]`), `@yourhandle`, and `example.com` link with your real details.
-   - To remove the yellow "Template preview" banner, set `"placeholder": false` inside `data/profile.json` → `_meta`.
-   - Keep image paths relative (e.g., `./assets/images/your-photo.jpg`).
-2. **Swap the visual artwork** — replace or add images in `assets/images/` (square 1:1 images work best for the avatar, highlight covers, and posts grid).
-3. **Update discovery files before publishing**:
-   - Replace `https://username.github.io/repository-name/` in `robots.txt` and `sitemap.xml` with your live GitHub Pages URL.
-   - Keep `llms.txt` and `llms-full.txt` aligned with your updated JSON content.
-4. **Fonts (optional)** — by default `index.html` loads Google Fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`, `Space Mono`) with system fallbacks. See `assets/fonts/README.md` if you want to self-host `.woff2` files instead.
-
 ## Preview Locally
 
-Because browsers block `fetch()` for local JSON files opened via `file://`, use any quick static server while editing locally:
+Because browsers block `fetch()` for local JSON files over `file://`, use a static server when testing JS interactions:
 
-- **Python**: `python -m http.server 8000` (then open `http://localhost:8000`)
-- **VS Code**: install the *Live Server* extension and click **Go Live**
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.

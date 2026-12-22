@@ -16,7 +16,6 @@
     linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.9 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM5.2 10h3.4v9.5H5.2V10Zm5.5 0h3.2v1.3h.1c.5-.9 1.6-1.6 3.2-1.6 3.4 0 4 2.1 4 4.9v4.9h-3.4v-4.4c0-1 0-2.4-1.5-2.4s-1.8 1.1-1.8 2.3v4.5h-3.4V10Z"/></svg>',
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.3 3H21l-5.9 6.7L22 21h-5.4l-4.2-6-5.3 6H4.4l6.3-7.2L4 3h5.5l3.8 5.4L18.3 3Zm-1 16.3h1.5L8.8 4.6H7.2l10.1 14.7Z"/></svg>',
     email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h3.2l1.6 4.4-2.1 1.6a13 13 0 0 0 5.8 5.8l1.6-2.1L20 15.3v3.2a1.5 1.5 0 0 1-1.6 1.5C10.5 19.6 4.4 13.5 4 5.6A1.5 1.5 0 0 1 5.5 4Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>',
     default: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
   };
 
@@ -103,16 +102,13 @@
         if (el) el.href = mailHref;
       });
     }
-    if (profile.phone) {
-      const callEl = document.getElementById("opt-call");
-      if (callEl) {
-        callEl.href = "tel:" + profile.phone.replace(/[^+\d]/g, "");
-        callEl.textContent = "Call " + profile.phone;
-      }
-    }
     if (profile.website && window.PortfolioData.safeUrl(profile.website.url)) {
       const liEl = document.getElementById("opt-linkedin");
       if (liEl) liEl.href = window.PortfolioData.safeUrl(profile.website.url);
+    }
+    if (profile.github && window.PortfolioData.safeUrl(profile.github.url)) {
+      const ghEl = document.getElementById("opt-github");
+      if (ghEl) ghEl.href = window.PortfolioData.safeUrl(profile.github.url);
     }
 
     const pronounsEl = document.getElementById("profile-pronouns");
@@ -121,11 +117,6 @@
       pronounsEl.hidden = false;
     } else {
       pronounsEl.hidden = true;
-    }
-
-    const noticeEl = document.getElementById("placeholder-notice");
-    if (profile._meta && profile._meta.placeholder) {
-      noticeEl.hidden = false;
     }
 
     const bioEl = document.getElementById("profile-bio");
@@ -139,6 +130,13 @@
         '<a class="meta-item" href="' + esc(window.PortfolioData.safeUrl(profile.website.url)) + '" target="_blank" rel="noopener noreferrer">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
           esc(profile.website.label || profile.website.url) +
+        "</a>"
+      );
+    }
+    if (profile.github && window.PortfolioData.safeUrl(profile.github.url)) {
+      metaItems.push(
+        '<a class="meta-item" href="' + esc(window.PortfolioData.safeUrl(profile.github.url)) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(profile.github.label || profile.github.url) +
         "</a>"
       );
     }
@@ -205,10 +203,10 @@
 
   function createPostTile(post, index, list) {
     const esc = window.PortfolioData.escapeHtml;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "post-tile accent-" + window.PortfolioData.themeName(post.theme, "cobalt");
-    btn.setAttribute("aria-label", "Open post: " + post.title);
+    const link = document.createElement("a");
+    link.href = window.PortfolioData.safeUrl(post.href) || "#panel-posts";
+    link.className = "post-tile accent-" + window.PortfolioData.themeName(post.theme, "cobalt");
+    link.setAttribute("aria-label", "Open post: " + post.title);
 
     const carouselIcon = post.carousel
       ? '<span class="tile-carousel-icon" aria-hidden="true">' +
@@ -216,7 +214,7 @@
         '</span>'
       : "";
 
-    btn.innerHTML =
+    link.innerHTML =
       '<img src="' + esc(post.image) + '" alt="' + esc(post.title) + '" loading="lazy">' +
       '<span class="tile-badge-top">' + esc(post.badge) + '</span>' +
       carouselIcon +
@@ -229,8 +227,14 @@
         '</span>' +
       '</span>';
 
-    btn.addEventListener("click", () => openPostModal(list, index, btn));
-    return btn;
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      event.preventDefault();
+      openPostModal(list, index, link);
+    });
+    return link;
   }
 
   function renderPostsGrid(posts) {
@@ -379,23 +383,28 @@
           '<p>' + esc([ed.field, ed.location, (ed.startDate || "") + " – " + (ed.endDate || "")].filter(Boolean).join(" · ")) + '</p>' +
           '<div class="chip-row">' + (ed.coursework || []).map((c) => '<span class="chip">' + esc(c) + '</span>').join("") + '</div>' +
           '<div class="info-item-footer">' +
-            '<span class="chip">' + esc(ed.gradePlaceholder || "Completed") + '</span>' +
+            '<span class="chip">' + esc(ed.grade || "Completed") + '</span>' +
           '</div>' +
         '</article>'
       ).join("");
 
     const achCards = (Array.isArray(data.achievements.items) ? data.achievements.items : [])
-      .map((a) =>
-        '<article class="info-item-card accent-' + window.PortfolioData.themeName(a.accentColor, "sunshine") + '">' +
-          '<h3>' + esc(a.title) + '</h3>' +
-          '<div class="info-item-sub">' + esc([a.issuer, a.date].filter(Boolean).join(" · ")) + '</div>' +
-          '<p>' + esc(a.summary || "") + '</p>' +
-          '<div class="info-item-footer">' +
-            '<span class="chip">' + esc(a.metric || a.category || "Award") + '</span>' +
-            '<button type="button" class="filter-pill dm-info-btn" data-conv="' + esc(a.conversationId || "conv-ach-01") + '">More details</button>' +
-          '</div>' +
-        '</article>'
-      ).join("");
+      .map((a) => {
+        const imgUrl = window.PortfolioData.safeUrl(a.image);
+        const isPhoto = imgUrl && /\.(jpe?g|png|webp)$/i.test(imgUrl);
+        return (
+          '<article class="info-item-card accent-' + window.PortfolioData.themeName(a.accentColor, "sunshine") + '">' +
+            (isPhoto ? '<div class="info-item-photo is-contain"><img src="' + esc(imgUrl) + '" alt="' + esc(a.title) + '" loading="lazy"></div>' : "") +
+            '<h3>' + esc(a.title) + '</h3>' +
+            '<div class="info-item-sub">' + esc([a.issuer, a.date].filter(Boolean).join(" · ")) + '</div>' +
+            '<p>' + esc(a.summary || "") + '</p>' +
+            '<div class="info-item-footer">' +
+              '<span class="chip">' + esc(a.metric || a.category || "Award") + '</span>' +
+              '<button type="button" class="filter-pill dm-info-btn" data-conv="' + esc(a.conversationId || "conv-ach-01") + '">More details</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
 
     const compCards = (Array.isArray(data.competitions.items) ? data.competitions.items : [])
       .map((c) => {
@@ -421,16 +430,17 @@
       .join("");
 
     const agentFiles = [
+      { label: "projects/", desc: "Dedicated case-study pages", href: "./projects/" },
       { label: "llms.txt", desc: "Concise AI overview", href: "./llms.txt" },
-      { label: "llms-full.txt", desc: "Full text context", href: "./llms-full.txt" },
+      { label: "llms-full.txt", desc: "Full plain-text context", href: "./llms-full.txt" },
       { label: "robots.txt", desc: "Crawler directives", href: "./robots.txt" },
       { label: "sitemap.xml", desc: "Static sitemap", href: "./sitemap.xml" },
       { label: "data/profile.json", desc: "Identity & bio", href: "./data/profile.json" },
       { label: "data/projects.json", desc: "Project case studies", href: "./data/projects.json" },
       { label: "data/experience.json", desc: "Roles & highlights", href: "./data/experience.json" },
       { label: "data/education.json", desc: "Degrees & courses", href: "./data/education.json" },
-      { label: "data/achievements.json", desc: "Awards & talks", href: "./data/achievements.json" },
-      { label: "data/competitions.json", desc: "Hackathons & jams", href: "./data/competitions.json" },
+      { label: "data/achievements.json", desc: "Awards & volunteering", href: "./data/achievements.json" },
+      { label: "data/competitions.json", desc: "Competitions & honors", href: "./data/competitions.json" },
       { label: "data/skills.json", desc: "Capabilities & tools", href: "./data/skills.json" },
       { label: "data/conversations.json", desc: "DM thread scripts", href: "./data/conversations.json" }
     ];
@@ -504,13 +514,30 @@
     if (post.problem) {
       blocks.push('<div class="detail-block"><h3>Problem</h3><p>' + esc(post.problem) + "</p></div>");
     }
-    if (post.solution) {
+    if (post.role) {
+      blocks.push('<div class="detail-block"><h3>My role</h3><p>' + esc(post.role) + "</p></div>");
+    }
+    if (post.solution && !Array.isArray(post.whatIDid) || (post.solution && !post.whatIDid.length)) {
       blocks.push('<div class="detail-block"><h3>Details</h3><p>' + esc(post.solution) + "</p></div>");
+    }
+    if (Array.isArray(post.whatIDid) && post.whatIDid.length) {
+      blocks.push(
+        '<div class="detail-block"><h3>What I did</h3><ul>' +
+          post.whatIDid.map((i) => "<li>" + esc(i) + "</li>").join("") +
+        "</ul></div>"
+      );
     }
     if (Array.isArray(post.impact) && post.impact.length) {
       blocks.push(
         '<div class="detail-block"><h3>Highlights</h3><ul>' +
           post.impact.map((i) => "<li>" + esc(i) + "</li>").join("") +
+        "</ul></div>"
+      );
+    }
+    if (Array.isArray(post.planned) && post.planned.length) {
+      blocks.push(
+        '<div class="detail-block"><h3>Planned (not yet built)</h3><ul>' +
+          post.planned.map((i) => "<li>" + esc(i) + "</li>").join("") +
         "</ul></div>"
       );
     }
@@ -523,11 +550,20 @@
     }
 
     const linkItems = [];
-    if (post.links && window.PortfolioData.safeUrl(post.links.demo)) {
-      linkItems.push('<a class="post-ext-link" href="' + esc(window.PortfolioData.safeUrl(post.links.demo)) + '" target="_blank" rel="noopener noreferrer">Demo ↗</a>');
-    }
-    if (post.links && window.PortfolioData.safeUrl(post.links.repo)) {
-      linkItems.push('<a class="post-ext-link" href="' + esc(window.PortfolioData.safeUrl(post.links.repo)) + '" target="_blank" rel="noopener noreferrer">Code ↗</a>');
+    if (Array.isArray(post.proofLinks) && post.proofLinks.length) {
+      post.proofLinks.forEach((pl) => {
+        const href = window.PortfolioData.safeUrl(pl.url);
+        if (href) {
+          linkItems.push('<a class="post-ext-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(pl.label) + ' ↗</a>');
+        }
+      });
+    } else {
+      if (post.links && window.PortfolioData.safeUrl(post.links.demo)) {
+        linkItems.push('<a class="post-ext-link" href="' + esc(window.PortfolioData.safeUrl(post.links.demo)) + '" target="_blank" rel="noopener noreferrer">Demo ↗</a>');
+      }
+      if (post.links && window.PortfolioData.safeUrl(post.links.repo)) {
+        linkItems.push('<a class="post-ext-link" href="' + esc(window.PortfolioData.safeUrl(post.links.repo)) + '" target="_blank" rel="noopener noreferrer">Code ↗</a>');
+      }
     }
     if (linkItems.length) {
       blocks.push('<div class="post-ext-links">' + linkItems.join("") + "</div>");
@@ -535,6 +571,17 @@
 
     document.getElementById("post-modal-details").innerHTML = blocks.join("");
     document.getElementById("post-more-details-btn").dataset.conv = post.conversationId || "conv-intro";
+
+    const caseStudyLink = document.getElementById("post-case-study-link");
+    if (caseStudyLink) {
+      const csHref = window.PortfolioData.safeUrl(post.caseStudy);
+      if (csHref) {
+        caseStudyLink.href = csHref;
+        caseStudyLink.hidden = false;
+      } else {
+        caseStudyLink.hidden = true;
+      }
+    }
     syncPostReactionButtons(post.id);
 
     if (history.replaceState) {
@@ -705,7 +752,7 @@
         title: ed.degree,
         subtitle: ed.institution,
         image: window.PortfolioData.safeUrl(ed.image) || "./assets/images/education-01.svg",
-        keywords: [ed.degree, ed.institution, ed.gradePlaceholder, "education", "mba", "bvoc", "dei"].join(" ").toLowerCase(),
+        keywords: [ed.degree, ed.institution, ed.grade, "education", "mba", "bvoc", "dei"].join(" ").toLowerCase(),
         action: () => {
           switchTab("info");
           document.querySelector(".tabs-section").scrollIntoView({ behavior: "smooth" });
@@ -996,6 +1043,7 @@
       renderExperienceTab(data);
       renderSkillsTab(data);
       renderInfoTab(data);
+      switchTab(state.activeTab, false);
 
       window.PortfolioMessages.init({
         threads: data.threads,
