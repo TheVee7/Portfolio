@@ -1,6 +1,5 @@
 /* ==========================================================================
-   data.js — JSON Loader, Derived View Models & Safe Helpers
-   Uses relative paths (./data/*.json) for GitHub Pages subdirectories.
+   data.js — JSON Loader, 9-Post Grid, 4 Real-Photo Highlights
    ========================================================================== */
 
 (function () {
@@ -16,15 +15,6 @@
     skills: "./data/skills.json",
     conversations: "./data/conversations.json"
   };
-
-  const ALLOWED_THEMES = new Set([
-    "coral",
-    "cobalt",
-    "mint",
-    "tangerine",
-    "lilac",
-    "sunshine"
-  ]);
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -51,8 +41,8 @@
     return "";
   }
 
-  function themeName(value, fallback = "coral") {
-    return ALLOWED_THEMES.has(value) ? value : fallback;
+  function isRaster(src) {
+    return Boolean(src && /\.(jpe?g|png|webp)$/i.test(src));
   }
 
   function readStorage(key, fallback) {
@@ -68,369 +58,146 @@
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch (_err) {
-      // Ignore storage errors (private mode, quota, etc.)
+      // Ignore storage errors
     }
   }
 
   async function fetchJson(path) {
     const response = await fetch(path, { cache: "no-cache" });
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status + " while loading " + path);
-    }
+    if (!response.ok) throw new Error("HTTP " + response.status + " while loading " + path);
     return response.json();
   }
 
   function buildPostsFeed(data) {
     const posts = [];
-    const projects = Array.isArray(data.projects.items) ? data.projects.items : [];
-    const competitions = Array.isArray(data.competitions.items) ? data.competitions.items : [];
     const experience = Array.isArray(data.experience.items) ? data.experience.items : [];
+    const projects = Array.isArray(data.projects.items) ? data.projects.items : [];
 
-    // 1. Lead with current role (GradRight Inc.)
-    const gradRight = experience.find((e) => e.id === "exp-00") || experience[0];
+    // Pinned 1: GradRight
+    const gradRight = experience.find((e) => e.id === "exp-00");
     if (gradRight) {
       posts.push({
-        id: "post-" + gradRight.id,
-        kind: "experience",
-        badge: "Current Role",
-        title: gradRight.role + " @ " + gradRight.organization,
-        shortTitle: gradRight.organization,
-        year: (gradRight.startDate || "") + (gradRight.endDate ? " – " + gradRight.endDate : ""),
-        status: gradRight.location || gradRight.type || "",
-        image: safeUrl(gradRight.image) || "./assets/images/gradright-01.svg",
-        theme: themeName(gradRight.accentColor, "cobalt"),
-        carousel: true,
-        caption: gradRight.summary || "",
+        id: "gradright",
+        kind: "role",
+        pinned: true,
+        title: "GradRight — Graddie",
+        shortTitle: gradRight.shortTitle || "GradRight",
+        problemShort: gradRight.problemShort || "Students feel influenced picking a college",
+        subtitle: (gradRight.role || "Product Intern") + " · " + (gradRight.startDate || "") + " – " + (gradRight.endDate || ""),
+        summary: "Building Graddie, an AI decision layer that gives qualitative and factual college data and matches colleges to each student's personality.",
         problem: gradRight.problem || "",
-        solution: gradRight.solution || "",
-        role: "",
-        whatIDid: [],
-        result: Array.isArray(gradRight.highlights) ? gradRight.highlights : [],
+        role: (gradRight.role || "Product Intern") + " at " + (gradRight.organization || "GradRight Inc.") + " (" + (gradRight.location || "") + ").",
+        whatIDid: gradRight.solution ? [gradRight.solution] : [],
+        result: [],
         planned: [],
-        impact: Array.isArray(gradRight.highlights) ? gradRight.highlights : [],
-        tags: Array.isArray(gradRight.skills) ? gradRight.skills : [],
+        coverImage: "",
+        coverKind: "accent",
+        modalImage: "",
         proofLinks: gradRight.link ? [{ label: "GradRight on LinkedIn", url: gradRight.link }] : [],
-        links: { demo: gradRight.link || "https://www.linkedin.com/company/gradright/" },
-        href: "#panel-experience",
+        href: "#post/gradright",
         caseStudy: "",
         conversationId: gradRight.conversationId || "conv-exp-00"
       });
     }
 
-    // 2. All projects in PM & analytics value order (8)
-    projects.forEach((p, idx) => {
-      const slug = p.slug || "";
+    // Grid 2–9: projects in exact order from data/projects.json
+    projects.forEach((p) => {
+      const slug = p.slug || p.id;
+      const cover = isRaster(p.coverImage) ? safeUrl(p.coverImage) : "";
+      const media = (Array.isArray(p.media) ? p.media : []).filter((m) => isRaster(m.src));
+      const modalImg = media.length ? safeUrl(media[0].src) : cover;
       const caseStudy = slug ? "./projects/" + slug + "/" : "";
+
       posts.push({
-        id: p.id || "proj-" + (idx + 1),
+        id: slug,
         kind: "project",
-        badge: p.category || "Project",
-        title: p.title || "Project",
-        shortTitle: p.shortTitle || p.title || "Project",
-        year: p.year || "",
-        status: p.status || "",
-        image: safeUrl(p.coverImage) || "./assets/images/project-01.svg",
-        theme: themeName(p.accentTheme, "cobalt"),
-        carousel: p.postType === "carousel",
-        caption: p.caption || p.summary || "",
+        pinned: Boolean(p.pinned),
+        title: p.title || p.shortTitle || "",
+        shortTitle: p.shortTitle || p.title || "",
+        problemShort: p.problemShort || "",
+        subtitle: [p.category, p.year].filter(Boolean).join(" · "),
+        summary: p.summary || "",
         problem: p.problem || "",
-        solution: p.solution || "",
         role: p.role || "",
         whatIDid: Array.isArray(p.whatIDid) ? p.whatIDid : [],
         result: Array.isArray(p.result) ? p.result : [],
         planned: Array.isArray(p.planned) ? p.planned : [],
-        impact: Array.isArray(p.impact) ? p.impact : [],
-        tags: Array.isArray(p.skills) ? p.skills : (Array.isArray(p.techStack) ? p.techStack : (p.tags || [])),
+        coverImage: cover,
+        coverKind: cover ? "photo" : "solid",
+        modalImage: modalImg,
         proofLinks: Array.isArray(p.proofLinks) ? p.proofLinks : [],
-        links: p.links || {},
-        href: caseStudy || "#panel-projects",
+        href: caseStudy || "#post/" + slug,
         caseStudy,
         conversationId: p.conversationId || "conv-intro"
       });
     });
 
-    // 3. Plantables R&D Intern
-    const plantables = experience.find((e) => e.id === "exp-01");
-    if (plantables) {
-      posts.push({
-        id: "post-" + plantables.id,
-        kind: "experience",
-        badge: "R&D Intern",
-        title: plantables.role + " @ " + plantables.organization,
-        shortTitle: plantables.organization,
-        year: (plantables.startDate || "") + " – " + (plantables.endDate || ""),
-        status: plantables.type || "",
-        image: safeUrl(plantables.image) || "./assets/images/experience-01.svg",
-        theme: themeName(plantables.accentColor, "mint"),
-        carousel: true,
-        caption: plantables.summary || "",
-        problem: "",
-        solution: plantables.location || "",
-        role: "",
-        whatIDid: [],
-        result: Array.isArray(plantables.highlights) ? plantables.highlights : [],
-        planned: [],
-        impact: Array.isArray(plantables.highlights) ? plantables.highlights : [],
-        tags: Array.isArray(plantables.skills) ? plantables.skills : [],
-        proofLinks: plantables.link ? [{ label: "Plantables on LinkedIn", url: plantables.link }] : [],
-        links: { demo: plantables.link || "https://www.linkedin.com/company/plantables/" },
-        href: "#panel-experience",
-        caseStudy: "",
-        conversationId: plantables.conversationId || "conv-exp-01"
-      });
-    }
-
-    // 4. Anveshna real award photo + IIT Delhi Winner (totals 12 symmetrical posts)
-    const anveshna = competitions.find((c) => c.id === "comp-04");
-    if (anveshna) {
-      posts.push({
-        id: "post-" + anveshna.id,
-        kind: "competition",
-        badge: "3rd Prize",
-        title: anveshna.name + " — " + anveshna.placement,
-        shortTitle: "Anveshna '25",
-        year: anveshna.date || "",
-        status: anveshna.placement || "",
-        image: safeUrl(anveshna.image) || "./assets/images/anveshna-2025.jpg",
-        theme: themeName(anveshna.accentColor, "tangerine"),
-        carousel: false,
-        caption: anveshna.summary || "",
-        problem: "",
-        solution: anveshna.organizer || "",
-        role: "",
-        whatIDid: [],
-        result: Array.isArray(anveshna.deliverables) ? anveshna.deliverables : [],
-        planned: [],
-        impact: Array.isArray(anveshna.deliverables) ? anveshna.deliverables : [],
-        tags: [anveshna.placement, "Compost 360", "Mentoring"].filter(Boolean),
-        proofLinks: [],
-        links: {},
-        href: "#panel-info",
-        caseStudy: "",
-        conversationId: anveshna.conversationId || "conv-comp-01"
-      });
-    }
-
-    const iitd = competitions.find((c) => c.id === "comp-01");
-    if (iitd) {
-      posts.push({
-        id: "post-" + iitd.id,
-        kind: "competition",
-        badge: "Winner",
-        title: iitd.name + " — " + iitd.organizer,
-        shortTitle: "IIT Delhi #1",
-        year: iitd.date || "",
-        status: iitd.placement || "",
-        image: safeUrl(iitd.image) || "./assets/images/competition-01.svg",
-        theme: themeName(iitd.accentColor, "cobalt"),
-        carousel: false,
-        caption: iitd.summary || "",
-        problem: "",
-        solution: iitd.organizer || "",
-        role: "",
-        whatIDid: [],
-        result: Array.isArray(iitd.deliverables) ? iitd.deliverables : [],
-        planned: [],
-        impact: Array.isArray(iitd.deliverables) ? iitd.deliverables : [],
-        tags: [iitd.placement, iitd.category, iitd.date].filter(Boolean),
-        proofLinks: [],
-        links: {},
-        href: "#panel-info",
-        caseStudy: "",
-        conversationId: iitd.conversationId || "conv-comp-01"
-      });
-    }
-
-    return posts;
+    return posts.slice(0, 9);
   }
 
   function buildStoryDecks(data) {
-    const profile = data.profile;
-    const decks = [];
-
-    // 1. About deck
-    const introSlides = Array.isArray(profile.storySlides) && profile.storySlides.length
-      ? profile.storySlides.map((slide, idx) => ({
-          eyebrow: slide.eyebrow || "ABOUT",
-          title: slide.title || profile.displayName,
-          body: slide.body || "",
-          image: safeUrl(slide.image) || safeUrl(profile.avatar),
-          theme: themeName(slide.theme, idx % 2 === 0 ? "coral" : "cobalt"),
-          badge: slide.badge || "@" + (profile.username || "you"),
-          tags: Array.isArray(slide.tags) ? slide.tags : [],
-          date: slide.date || "NOW",
-          conversationId: slide.conversationId || "conv-intro"
-        }))
-      : [
+    // Only 4 highlights, every slide uses a real photo + one short line
+    return [
+      {
+        id: "about",
+        label: "About",
+        cover: "./assets/images/profile-photo.jpg",
+        slides: [
           {
-            eyebrow: "ABOUT",
-            title: profile.displayName || "",
-            body: (profile.bio || []).join(" "),
-            image: safeUrl(profile.avatar) || "./assets/images/profile-photo.jpg",
-            theme: "coral",
-            badge: profile.username ? "@" + profile.username : "",
-            tags: ["Profile"],
-            date: "2026",
-            conversationId: "conv-intro"
+            image: "./assets/images/profile-photo.jpg",
+            caption: "Varun Dev Sharma — Product Intern at GradRight, working on Graddie."
           }
-        ];
-
-    decks.push({
-      id: "about",
-      label: "About",
-      cover: safeUrl(profile.avatar) || "./assets/images/profile-photo.jpg",
-      theme: "coral",
-      slides: introSlides
-    });
-
-    // 2. Projects deck
-    const projects = Array.isArray(data.projects.items) ? data.projects.items : [];
-    if (projects.length) {
-      decks.push({
-        id: "projects",
-        label: "Projects",
-        cover: safeUrl(projects[0].coverImage) || "./assets/images/project-01.svg",
-        theme: "cobalt",
-        slides: projects.map((p) => ({
-          eyebrow: p.category || "PROJECT",
-          title: p.title || p.shortTitle,
-          body: p.caption || p.summary || "",
-          image: safeUrl(p.coverImage) || "./assets/images/project-01.svg",
-          theme: themeName(p.accentTheme, "cobalt"),
-          badge: p.status || p.year || "PROJECT",
-          tags: (Array.isArray(p.techStack) ? p.techStack : []).slice(0, 4),
-          date: p.year || "",
-          conversationId: p.conversationId || "conv-intro"
-        }))
-      });
-    }
-
-    // 3. Experience deck
-    const experience = Array.isArray(data.experience.items) ? data.experience.items : [];
-    if (experience.length) {
-      decks.push({
-        id: "experience",
+        ]
+      },
+      {
+        id: "work",
         label: "Work",
-        cover: safeUrl(experience[0].image) || "./assets/images/experience-01.svg",
-        theme: "mint",
-        slides: experience.map((e) => ({
-          eyebrow: e.type || "EXPERIENCE",
-          title: e.role,
-          body: (e.organization ? e.organization + " — " : "") + (e.summary || ""),
-          image: safeUrl(e.image) || "./assets/images/experience-01.svg",
-          theme: themeName(e.accentColor, "mint"),
-          badge: e.current ? "CURRENT" : (e.endDate || "PAST"),
-          tags: (Array.isArray(e.skills) ? e.skills : []).slice(0, 4),
-          date: (e.startDate || "") + " – " + (e.endDate || ""),
-          conversationId: e.conversationId || "conv-exp-01"
-        }))
-      });
-    }
-
-    // 4. Education deck
-    const education = Array.isArray(data.education.items) ? data.education.items : [];
-    if (education.length) {
-      decks.push({
+        cover: "./assets/images/projects/compost360/compost360-device.jpg",
+        slides: [
+          {
+            image: "./assets/images/projects/compost360/compost360-device.jpg",
+            caption: "Compost360 prototype — tracks organic waste composting on-site."
+          },
+          {
+            image: "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
+            caption: "Chess Lens — free, unlimited chess analysis using Stockfish and Gemini."
+          },
+          {
+            image: "./assets/images/projects/second-chance/second-chance-poster.jpg",
+            caption: "Second Chance — first-year B.Voc waste awareness and QR bottle drive."
+          }
+        ]
+      },
+      {
         id: "education",
         label: "Education",
-        cover: safeUrl(education[0].image) || "./assets/images/education-01.svg",
-        theme: "lilac",
-        slides: education.map((ed) => ({
-          eyebrow: "EDUCATION",
-          title: ed.degree,
-          body: ed.institution + (ed.field ? " · " + ed.field : "") + (ed.highlights && ed.highlights[0] ? ". " + ed.highlights[0] : ""),
-          image: safeUrl(ed.image) || "./assets/images/education-01.svg",
-          theme: themeName(ed.accentColor, "lilac"),
-          badge: ed.grade || "LEARNING",
-          tags: (Array.isArray(ed.coursework) ? ed.coursework : []).slice(0, 4),
-          date: (ed.startDate || "") + " – " + (ed.endDate || ""),
-          conversationId: ed.conversationId || "conv-intro"
-        }))
-      });
-    }
-
-    // 5. Achievements deck
-    const achievements = Array.isArray(data.achievements.items) ? data.achievements.items : [];
-    if (achievements.length) {
-      decks.push({
+        cover: "./assets/images/directors-medal-2026.jpg",
+        slides: [
+          {
+            image: "./assets/images/directors-medal-2026.jpg",
+            caption: "D.E.I. 44th Convocation (04 Apr 2026) — Director's Medal for B.Voc; now MBA '27."
+          }
+        ]
+      },
+      {
         id: "awards",
         label: "Awards",
-        cover: safeUrl(achievements[0].image) || "./assets/images/achievement-01.svg",
-        theme: "sunshine",
-        slides: achievements.map((a) => ({
-          eyebrow: a.category || "AWARD",
-          title: a.title,
-          body: (a.issuer ? a.issuer + " — " : "") + (a.summary || ""),
-          image: safeUrl(a.image) || "./assets/images/achievement-01.svg",
-          theme: themeName(a.accentColor, "sunshine"),
-          badge: a.metric || "MILESTONE",
-          tags: [a.category, a.date].filter(Boolean),
-          date: a.date || "",
-          conversationId: a.conversationId || "conv-ach-01"
-        }))
-      });
-    }
-
-    // 6. Competitions deck
-    const competitions = Array.isArray(data.competitions.items) ? data.competitions.items : [];
-    if (competitions.length) {
-      decks.push({
-        id: "competitions",
-        label: "Compete",
-        cover: safeUrl(competitions[0].image) || "./assets/images/competition-01.svg",
-        theme: "tangerine",
-        slides: competitions.map((c) => ({
-          eyebrow: c.category || "COMPETITION",
-          title: c.name,
-          body: (c.organizer ? c.organizer + " — " : "") + (c.summary || ""),
-          image: safeUrl(c.image) || "./assets/images/competition-01.svg",
-          theme: themeName(c.accentColor, "tangerine"),
-          badge: c.placement || "ENTRY",
-          tags: (Array.isArray(c.deliverables) ? c.deliverables : []).slice(0, 4),
-          date: c.date || "",
-          conversationId: c.conversationId || "conv-comp-01"
-        }))
-      });
-    }
-
-    // 7. Skills deck
-    const categories = Array.isArray(data.skills.categories) ? data.skills.categories : [];
-    if (categories.length) {
-      decks.push({
-        id: "skills",
-        label: "Skills",
-        cover: "./assets/images/skills-01.svg",
-        theme: "coral",
-        slides: categories.map((cat) => ({
-          eyebrow: "TOOLKIT",
-          title: cat.name,
-          body: "Key capabilities highlighted in this area.",
-          image: "./assets/images/skills-01.svg",
-          theme: themeName(cat.accentColor, "cobalt"),
-          badge: (cat.items ? cat.items.length : 0) + " SKILLS",
-          tags: (cat.items || []).map((i) => i.name).slice(0, 5),
-          date: "STACK",
-          conversationId: "conv-intro"
-        }))
-      });
-    }
-
-    return decks;
-  }
-
-  function computeStats(data, posts) {
-    const overrides = data.profile.statsOverrides || {};
-    const projectCount = Array.isArray(data.projects.items) ? data.projects.items.length : 0;
-    const skillCount = (Array.isArray(data.skills.categories) ? data.skills.categories : [])
-      .reduce((sum, cat) => sum + (Array.isArray(cat.items) ? cat.items.length : 0), 0);
-    const awardCount = (Array.isArray(data.achievements.items) ? data.achievements.items.length : 0) +
-      (Array.isArray(data.competitions.items) ? data.competitions.items.length : 0);
-
-    return [
-      { value: overrides.posts ?? posts.length, label: "posts" },
-      { value: overrides.projects ?? projectCount, label: "projects" },
-      { value: overrides.skills ?? skillCount, label: "skills" },
-      { value: overrides.awards ?? awardCount, label: "honors" }
+        cover: "./assets/images/anveshna-2025.jpg",
+        slides: [
+          {
+            image: "./assets/images/anveshna-2025.jpg",
+            caption: "Anveshna Regional Event — 3rd Prize (₹10,000) for Compost 360."
+          },
+          {
+            image: "./assets/images/projects/compost360/anveshna-2025-interview.jpg",
+            caption: "Press interview at Anveshna 2025 with regional news channels."
+          },
+          {
+            image: "./assets/images/directors-medal-2026.jpg",
+            caption: "Director's Medal — highest grade points in Bachelor's at D.E.I."
+          }
+        ]
+      }
     ];
   }
 
@@ -444,7 +211,6 @@
 
     const posts = buildPostsFeed(data);
     const decks = buildStoryDecks(data);
-    const stats = computeStats(data, posts);
     const threads = Array.isArray(data.conversations.threads) ? data.conversations.threads : [];
     const threadsById = new Map();
     threads.forEach((t) => threadsById.set(t.id, t));
@@ -453,10 +219,8 @@
       ...data,
       posts,
       decks,
-      stats,
       threads,
-      threadsById,
-      dataFiles: DATA_FILES
+      threadsById
     };
   }
 
@@ -464,7 +228,6 @@
     loadAll,
     escapeHtml,
     safeUrl,
-    themeName,
     readStorage,
     writeStorage
   };

@@ -2,24 +2,26 @@
   "_meta": {
     "schema": "portfolio.profile.v1",
     "placeholder": false,
-    "instructions": "Single source of truth for identity, contact links, bio, and intro story slides. Edit JSON files in data/ and run python scripts/build.py to regenerate HTML, llms.txt, llms-full.txt, and sitemap.xml. Keep asset paths relative (no leading slash) for GitHub Pages subdirectory compatibility."
+    "instructions": "Single source of truth for identity, contact links, bio, and intro story slides. Edit JSON files in data/ and run python scripts/build.py to regenerate HTML, llms.txt, llms-full.txt, and sitemap.xml."
   },
   "siteUrl": "https://thevee7.github.io/Portfolio/",
   "username": "varundevsharma",
   "displayName": "Varun Dev Sharma",
-  "headline": "Builder · PM · Analytics | GradRight Inc. · DEI",
+  "nameLine": "Varun Dev Sharma | Product & Analytics",
+  "headline": "Product & Analytics",
   "bio": [
-    "Product Intern @ GradRight · MBA @ DEI '27",
-    "Director's Medal · IIT Delhi TRYST '26 Winner"
+    "Product Intern at GradRight, working on Graddie",
+    "MBA at DEI, class of 2027",
+    "I solve problems with AI, data and hardware",
+    "Winner, IIT Delhi TRYST '26 · Director's Medal"
   ],
-  "summary": "MBA candidate at Dayalbagh Educational Institute (D.E.I.), Agra and Product Intern at GradRight Inc., building Graddie — an AI decision layer for college selection. Leading CuriousPi, building open-source tools like Chess Lens, and working across product management, analytics, and sustainability.",
+  "summary": "Varun Dev Sharma — Product Intern at GradRight, working on Graddie. MBA at DEI, class of 2027. Solving problems with AI, data and hardware. Winner, IIT Delhi TRYST '26 and Director's Medal recipient.",
   "location": "Greater Agra Area, India",
-  "availabilityStatus": "PM @ GradRight",
   "pronouns": "",
   "avatar": "./assets/images/profile-photo.jpg",
   "email": "varundevsharma.work@gmail.com",
   "website": {
-    "label": "linkedin.com/in/varun-dev-sharma",
+    "label": "LinkedIn",
     "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259"
   },
   "github": {
@@ -31,32 +33,29 @@
       "id": "linkedin",
       "label": "LinkedIn",
       "handle": "varun-dev-sharma-b88260259",
-      "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259",
-      "color": "#0A66C2"
+      "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259"
     },
     {
       "id": "github",
       "label": "GitHub",
       "handle": "TheVee7",
-      "url": "https://github.com/TheVee7",
-      "color": "#111111"
+      "url": "https://github.com/TheVee7"
     },
     {
       "id": "email",
       "label": "Email",
       "handle": "varundevsharma.work@gmail.com",
-      "url": "mailto:varundevsharma.work@gmail.com",
-      "color": "#E1306C"
+      "url": "mailto:varundevsharma.work@gmail.com"
     }
   ],
   "quickFacts": [
     {
       "label": "Current Role",
-      "value": "Product Intern @ GradRight Inc. (Gurugram)"
+      "value": "Product Intern at GradRight Inc., Gurugram"
     },
     {
       "label": "Education",
-      "value": "MBA @ Dayalbagh Educational Institute (2025–2027)"
+      "value": "MBA at Dayalbagh Educational Institute (2025–2027)"
     },
     {
       "label": "Location",
@@ -70,32 +69,13 @@
   "storySlides": [
     {
       "id": "intro-1",
-      "eyebrow": "HEY THERE",
-      "title": "I'm Varun Dev Sharma",
-      "body": "Builder · PM · Analytics. Product Intern at GradRight Inc. and MBA candidate at Dayalbagh Educational Institute (D.E.I.), Agra.",
-      "image": "./assets/images/profile-photo.jpg",
-      "theme": "coral",
-      "badge": "@varundevsharma",
-      "tags": ["Product @ GradRight", "MBA '27", "Greater Agra"],
-      "date": "2026"
-    },
-    {
-      "id": "intro-2",
-      "eyebrow": "WHAT I BUILD",
-      "title": "Products · Analytics · Sustainability",
-      "body": "Building Graddie at GradRight, leading CuriousPi (8-member EdTech team), and shipping projects like Compost360 and Chess Lens.",
-      "image": "./assets/images/gradright-01.svg",
-      "theme": "cobalt",
-      "badge": "NOW",
-      "tags": ["Product Management", "Analytics", "EdTech", "AI"],
-      "date": "NOW",
-      "conversationId": "conv-intro"
+      "title": "Varun Dev Sharma",
+      "body": "Product Intern at GradRight, working on Graddie.",
+      "image": "./assets/images/profile-photo.jpg"
     }
   ],
   "statsOverrides": {
-    "posts": null,
-    "projects": null,
-    "skills": null,
+    "posts": 9,
     "awards": null
   },
   "lastUpdated": "2026-12-23"

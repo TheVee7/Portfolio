@@ -2,86 +2,32 @@
   "_meta": {
     "schema": "portfolio.projects.v1",
     "placeholder": false,
-    "ordering": "Ordered by PM and analytics value, with Compost360 featured and Second Chance near the end."
+    "ordering": "Pinned: GradRight (from experience), Compost360, Chess Lens. Then: CuriousPi, Data Analytics, MotionAI, The Helping App, BamBeats, Second Chance."
   },
   "items": [
-    {
-      "id": "proj-01",
-      "slug": "curiouspi",
-      "title": "CuriousPi — EdTech Startup",
-      "shortTitle": "CuriousPi",
-      "category": "PM / Startup",
-      "year": "2025–Present",
-      "status": "MBA Project",
-      "featured": true,
-      "postType": "carousel",
-      "coverImage": "./assets/images/project-01.svg",
-      "accentTheme": "cobalt",
-      "caption": "Leading an 8-member team building 5-week 1-on-1 curiosity sessions with a tutor-first go-to-market strategy.",
-      "summary": "MBA academic EdTech project exploring how curiosity — not memorization — can be the starting point for learning.",
-      "problem": "Content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity (our thesis).",
-      "role": "Project Initiator & Team Lead (leading an 8-member team).",
-      "whatIDid": [
-        "Designed an offering centered on 5-week one-on-one sessions to spark creativity and curiosity.",
-        "Chose a tutor-first go-to-market: launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
-        "Shaped the tutor discovery experience to prioritize student–tutor alignment over random selection.",
-        "Applied MBA frameworks across product decisions, competitive positioning, market research, website development, and team execution."
-      ],
-      "result": [
-        "Leading an 8-member team turning the thesis into a functional EdTech platform.",
-        "Continuously testing visibility, usability, and early user engagement."
-      ],
-      "planned": [
-        "Planned (not yet built): AI tracking of how a student's curiosity changes over time."
-      ],
-      "solution": "5-week one-on-one sessions to spark creativity and curiosity; launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
-      "impact": [
-        "Leading an 8-member team from academic thesis to functional EdTech platform",
-        "Tutor-first GTM reaching households via tutors who can also sell the 5-week program",
-        "Planned: AI tracking of how curiosity changes"
-      ],
-      "skills": ["Product Management", "Go-to-Market Strategy", "Market Research", "Team Leadership", "EdTech", "Website Dev"],
-      "techStack": ["Product Management", "Go-to-Market", "Market Research", "EdTech"],
-      "proofLinks": [
-        { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
-      ],
-      "links": {
-        "demo": "https://www.linkedin.com/company/curiouspi/",
-        "repo": "",
-        "caseStudy": "./projects/curiouspi/"
-      },
-      "media": [
-        {
-          "src": "./assets/images/project-01.svg",
-          "kind": "illustration",
-          "alt": "Illustrative geometric poster graphic labeled CURIOUSPI",
-          "description": "Illustrative SVG graphic labeled CURIOUSPI used as the portfolio cover image (not a product screenshot)."
-        }
-      ],
-      "conversationId": "conv-proj-01",
-      "likesLabel": "Startup",
-      "tags": ["EdTech", "Go-to-Market", "Team Lead", "MBA Project"]
-    },
     {
       "id": "proj-04",
       "slug": "compost360",
       "title": "Compost360 — Smart Compost Monitoring System",
       "shortTitle": "Compost360",
+      "problemShort": "Cities can't verify organic waste composting",
+      "pinned": true,
       "category": "Hardware + Software",
       "year": "2024–2025",
       "status": "3rd Prize · ₹10K",
       "featured": true,
-      "postType": "carousel",
-      "coverImage": "./assets/images/project-03.svg",
-      "accentTheme": "tangerine",
-      "caption": "Hardware + software system helping urban local bodies verify Bulk Waste Generator composting compliance — Anveshna 3rd Prize (₹10,000).",
-      "summary": "Featured hardware + software civic-tech project built with ESP32 and Python to track on-site composting compliance and flag issues to urban local bodies.",
+      "postType": "single",
+      "coverImage": "./assets/images/anveshna-2025.jpg",
+      "coverKind": "photo",
+      "accentTheme": "dark",
+      "caption": "Hardware and software system that tracks on-site composting and alerts urban local bodies when organic waste isn't treated properly.",
+      "summary": "An on-site ESP32 and Python device that tracks composting and alerts urban local bodies on improper treatment.",
       "problem": "Bulk Waste Generators (BWGs) must legally treat their organic waste, but often don't, and urban local bodies lack an effective way to check.",
-      "role": "Hardware + software builder and mentor (mentored two school students to present the engineering project at Anveshna Regional Event).",
+      "role": "Hardware and software builder, and mentor to two school students who co-presented the project at Anveshna Regional Event.",
       "whatIDid": [
         "Built a small on-site monitoring device using ESP32 and Python to track composting conditions over time.",
         "Designed the system so it can alert the urban local body when composting isn't being done properly.",
-        "Mentored two school students on the engineering project to co-present it at the Anveshna Regional Event (Agastya International Foundation & Synopsys)."
+        "Mentored two school students on the engineering project to co-present it at Anveshna Regional Event (Agastya International Foundation & Synopsys)."
       ],
       "result": [
         "Built a working hardware + software prototype tracking composting conditions in real time with ESP32 & Python.",
@@ -121,34 +67,30 @@
           "kind": "photo",
           "alt": "Photograph of Varun Dev Sharma being interviewed by four regional news microphones (GNS News, Vidhan Kesari, UP Super Fast News 24, AIN) in front of the Anveshna 2025 backdrop",
           "description": "Media interview photograph from Anveshna 2025 showing Varun speaking into microphones from GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN in front of the Anveshna \"Bridges to Innovation\" backdrop."
-        },
-        {
-          "src": "./assets/images/project-03.svg",
-          "kind": "illustration",
-          "alt": "Illustrative geometric poster graphic labeled COMPOST360",
-          "description": "Illustrative SVG graphic labeled COMPOST360 used as the square grid thumbnail (not a hardware photograph)."
         }
       ],
       "conversationId": "conv-proj-03",
-      "likesLabel": "IoT",
-      "tags": ["Featured", "Hardware + Software", "ESP32", "Anveshna"]
+      "tags": ["Hardware + Software", "ESP32", "Python"]
     },
     {
       "id": "proj-02",
       "slug": "chess-lens",
       "title": "Chess Lens — AI Chess Game Analyser",
       "shortTitle": "Chess Lens",
+      "problemShort": "Free Chess.com allows one daily review",
+      "pinned": true,
       "category": "AI / Product",
       "year": "Oct 2026",
       "status": "Open Source",
       "featured": true,
-      "postType": "carousel",
+      "postType": "single",
       "coverImage": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
-      "accentTheme": "lilac",
-      "caption": "Free, open-source chess analyser built on Stockfish and the Gemini API for unlimited game reviews — removing Chess.com's 1-review/day free limit.",
-      "summary": "Free, open-source Android app combining an offline Stockfish engine with the Gemini API to turn raw engine numbers into plain-English coaching.",
+      "coverKind": "photo",
+      "accentTheme": "dark",
+      "caption": "Free, open-source Android chess analyser built on offline Stockfish and the Gemini API for unlimited plain-English game reviews.",
+      "summary": "A free, open-source Android app combining offline Stockfish with Gemini coaching for unlimited game reviews.",
       "problem": "Free Chess.com users get only one game review a day, and raw engine numbers are hard for new to intermediate players to understand.",
-      "role": "Creator & solo builder (open source under GPL-3.0).",
+      "role": "Creator and solo builder (open source under GPL-3.0).",
       "whatIDid": [
         "Built an open-source Flutter/Android app integrating the offline Stockfish 16 engine for unlimited local game analysis.",
         "Added a Google Gemini API coaching layer to explain missed moves and improvements in a plain human tone.",
@@ -180,27 +122,81 @@
           "src": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
           "kind": "illustration",
           "alt": "Chess Lens mascot artwork showing a glossy white chess pawn wearing black glasses against a dark green glow background",
-          "description": "Chess Lens project mascot/icon artwork: a 3D white chess pawn wearing black glasses on a dark green background (brand icon, not an in-app screenshot)."
+          "description": "Chess Lens project icon artwork: a 3D white chess pawn wearing black glasses on a dark green background (brand icon, not an in-app screenshot)."
         }
       ],
       "conversationId": "conv-proj-chess",
-      "likesLabel": "AI Tool",
       "tags": ["Chess", "Stockfish", "Gemini API", "Open Source"]
+    },
+    {
+      "id": "proj-01",
+      "slug": "curiouspi",
+      "title": "CuriousPi — EdTech Startup",
+      "shortTitle": "CuriousPi",
+      "problemShort": "Passive content may dull young curiosity",
+      "pinned": false,
+      "category": "PM / Startup",
+      "year": "2025–Present",
+      "status": "MBA Project",
+      "featured": false,
+      "postType": "single",
+      "coverImage": "",
+      "coverKind": "solid",
+      "accentTheme": "solid",
+      "caption": "MBA academic EdTech project offering 5-week 1-on-1 curiosity sessions with a tutor-first go-to-market strategy.",
+      "summary": "An 8-member MBA EdTech project exploring 5-week 1-on-1 sessions to spark curiosity instead of memorization.",
+      "problem": "Content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity (our thesis).",
+      "role": "Project Initiator and Team Lead, leading an 8-member team.",
+      "whatIDid": [
+        "Designed an offering centered on 5-week one-on-one sessions to spark creativity and curiosity.",
+        "Chose a tutor-first go-to-market: launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
+        "Shaped the tutor discovery experience to prioritize student–tutor alignment over random selection.",
+        "Applied MBA frameworks across product decisions, competitive positioning, market research, website development, and team execution."
+      ],
+      "result": [
+        "Leading an 8-member team turning the thesis into a functional EdTech platform.",
+        "Continuously testing visibility, usability, and early user engagement."
+      ],
+      "planned": [
+        "Planned (not yet built): AI tracking of how a student's curiosity changes over time."
+      ],
+      "solution": "5-week one-on-one sessions to spark creativity and curiosity; launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
+      "impact": [
+        "Leading an 8-member team from academic thesis to functional EdTech platform",
+        "Tutor-first GTM reaching households via tutors who can also sell the 5-week program",
+        "Planned: AI tracking of how curiosity changes"
+      ],
+      "skills": ["Product Management", "Go-to-Market Strategy", "Market Research", "Team Leadership", "EdTech", "Website Dev"],
+      "techStack": ["Product Management", "Go-to-Market", "Market Research", "EdTech"],
+      "proofLinks": [
+        { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
+      ],
+      "links": {
+        "demo": "https://www.linkedin.com/company/curiouspi/",
+        "repo": "",
+        "caseStudy": "./projects/curiouspi/"
+      },
+      "media": [],
+      "conversationId": "conv-proj-01",
+      "tags": ["EdTech", "Go-to-Market", "Team Lead"]
     },
     {
       "id": "proj-03",
       "slug": "data-analytics",
       "title": "Pakistan E-Commerce Analytics (Practice Project)",
-      "shortTitle": "E-Commerce Analytics",
+      "shortTitle": "Data Analytics",
+      "problemShort": "Nearly half of orders never complete",
+      "pinned": false,
       "category": "Analytics",
       "year": "2026",
       "status": "Practice Project",
-      "featured": true,
-      "postType": "carousel",
-      "coverImage": "./assets/images/project-02.svg",
-      "accentTheme": "coral",
-      "caption": "Practice analytics project on 585K Kaggle e-commerce orders (MySQL, Python, Excel, Power BI) examining completion rate (53.28%), ~₨3.39B uncompleted orders, discounts, and payment methods.",
-      "summary": "A practice analytics project analysing Kaggle's Pakistan Largest E-Commerce dataset (~585K orders, 115,327 customers, 21 features) across SQL, Excel, Python, and Power BI.",
+      "featured": false,
+      "postType": "single",
+      "coverImage": "",
+      "coverKind": "solid",
+      "accentTheme": "solid",
+      "caption": "Practice SQL, Excel, Python, and Power BI analysis on 585K Kaggle e-commerce orders examining completion rate and revenue leakage.",
+      "summary": "A practice analysis of 585K Kaggle e-commerce orders across SQL, Excel, Python, and Power BI.",
       "problem": "Despite 585K orders, overall completion rate is only 53.28% — leaving ~47% of orders uncompleted (~₨3.39B in Pakistani Rupees).",
       "role": "Solo analyst (practice project).",
       "whatIDid": [
@@ -220,9 +216,7 @@
       "solution": "Analysed order completion, revenue leakage, discount ranges, categories, and payment methods using Excel, MySQL, Python, and Power BI.",
       "impact": [
         "585K orders · 115,327 customers · 53.28% completion rate",
-        "₨1.64B completed revenue vs. ~₨3.39B uncompleted (PKR)",
-        "Mobiles & Tablets: ₨624.5M revenue at 43% completion",
-        "Discount buckets: 1–10% at 45.79% vs. 20%+ at 56.53%"
+        "₨1.64B completed revenue vs. ~₨3.39B uncompleted (PKR)"
       ],
       "skills": ["SQL (MySQL)", "Python (Pandas, Matplotlib)", "Power BI", "Excel", "Business Analysis", "Data Visualisation"],
       "techStack": ["MySQL", "Python", "Power BI", "Excel"],
@@ -235,32 +229,70 @@
         "repo": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project",
         "caseStudy": "./projects/data-analytics/"
       },
-      "media": [
-        {
-          "src": "./assets/images/project-02.svg",
-          "kind": "illustration",
-          "alt": "Illustrative geometric poster graphic labeled ANALYTICS",
-          "description": "Illustrative SVG graphic labeled ANALYTICS used as the portfolio cover image (not a Power BI screenshot)."
-        }
-      ],
+      "media": [],
       "conversationId": "conv-proj-02",
-      "likesLabel": "Analytics",
       "tags": ["Practice Project", "SQL", "Power BI", "Python"]
+    },
+    {
+      "id": "proj-08",
+      "slug": "motion-ai",
+      "title": "MotionAI — Python Task Assistant",
+      "shortTitle": "MotionAI",
+      "problemShort": "Small daily tasks add tool friction",
+      "pinned": false,
+      "category": "AI / Product",
+      "year": "2024",
+      "status": "Hobby Project",
+      "featured": false,
+      "postType": "single",
+      "coverImage": "",
+      "coverKind": "solid",
+      "accentTheme": "solid",
+      "caption": "Personalized Python-based AI assistant built to automate daily tasks including search, notes, and music.",
+      "summary": "A hobby Python assistant automating everyday search, note-taking, and music tasks.",
+      "problem": "Switching between everyday tools for quick searches, notes, and music adds small daily friction.",
+      "role": "Solo builder (hobby project).",
+      "whatIDid": [
+        "Built a personalized Python AI assistant with custom features to automate search, notes, and music tasks."
+      ],
+      "result": [
+        "Automated daily search, note-taking, and music workflows in Python."
+      ],
+      "solution": "Built a personalized Python AI assistant with custom features to automate search, notes, and music tasks.",
+      "impact": [
+        "Automated daily search, note-taking, and music workflows in Python"
+      ],
+      "skills": ["Python", "AI Automation", "Custom Workflows"],
+      "techStack": ["Python", "AI Automation", "Custom Workflows"],
+      "proofLinks": [
+        { "label": "AI-assistant-Motion-AI- on GitHub", "url": "https://github.com/TheVee7/AI-assistant-Motion-AI-" }
+      ],
+      "links": {
+        "demo": "",
+        "repo": "https://github.com/TheVee7/AI-assistant-Motion-AI-",
+        "caseStudy": "./projects/motion-ai/"
+      },
+      "media": [],
+      "conversationId": "conv-proj-motionai",
+      "tags": ["Python", "AI", "Automation"]
     },
     {
       "id": "proj-07",
       "slug": "the-helping-app",
       "title": "The Helping App — Peer Support Platform",
-      "shortTitle": "Helping App",
+      "shortTitle": "The Helping App",
+      "problemShort": "Students lack trusted peer project help",
+      "pinned": false,
       "category": "Product",
       "year": "2023–2024",
       "status": "Launched",
-      "featured": true,
+      "featured": false,
       "postType": "single",
-      "coverImage": "./assets/images/helping-app-01.svg",
-      "accentTheme": "tangerine",
-      "caption": "Built and launched an app + website helping students with projects and other needs — onboarding 20+ providers and supporting 150+ students.",
-      "summary": "Self-initiated student platform (app + website) that helped students with projects and other academic/college-related needs.",
+      "coverImage": "",
+      "coverKind": "solid",
+      "accentTheme": "solid",
+      "caption": "Student-focused app and website helping students with projects and other needs — 20+ providers, 150+ students supported.",
+      "summary": "A self-initiated app and website connecting students needing project help with peer providers.",
       "problem": "Students needed a trusted, easy way to get help with projects and other academic or college-related needs from peers.",
       "role": "Initiator — handled ideation, core use cases, and execution from concept to launch.",
       "whatIDid": [
@@ -287,16 +319,8 @@
         "repo": "https://github.com/TheVee7/web-app-",
         "caseStudy": "./projects/the-helping-app/"
       },
-      "media": [
-        {
-          "src": "./assets/images/helping-app-01.svg",
-          "kind": "illustration",
-          "alt": "Illustrative geometric poster graphic for The Helping App",
-          "description": "Illustrative SVG graphic used as the portfolio cover image (not an app screenshot)."
-        }
-      ],
+      "media": [],
       "conversationId": "conv-proj-helping",
-      "likesLabel": "Product",
       "tags": ["Peer Support", "App", "Product"]
     },
     {
@@ -304,17 +328,20 @@
       "slug": "bambeats",
       "title": "BamBeats — Sustainable E-Waste Speakers",
       "shortTitle": "BamBeats",
+      "problemShort": "Repairable speakers end up as waste",
+      "pinned": false,
       "category": "Sustainability",
       "year": "Aug–Dec 2024",
       "status": "Completed",
-      "featured": true,
+      "featured": false,
       "postType": "single",
-      "coverImage": "./assets/images/bambeats-01.svg",
-      "accentTheme": "sunshine",
-      "caption": "Built eco-friendly speakers using recycled speakers and locally sourced bamboo — handling testing, procurement, and vendor communication.",
-      "summary": "Circular hardware product tackling speaker waste by building eco-friendly speakers from recycled speakers and locally sourced bamboo.",
+      "coverImage": "",
+      "coverKind": "solid",
+      "accentTheme": "solid",
+      "caption": "Eco-friendly speakers built from recycled speakers and locally sourced bamboo — handling testing, procurement, and vendors.",
+      "summary": "Eco-friendly speakers built using recycled speakers and locally sourced bamboo without virgin materials.",
       "problem": "Many repairable speakers end up as waste.",
-      "role": "Product & operations — handled testing, procurement, and vendor communication.",
+      "role": "Product and operations — handled testing, procurement, and vendor communication.",
       "whatIDid": [
         "Built eco-friendly speakers using recycled speakers and locally sourced bamboo without virgin materials.",
         "Managed component testing, procurement, and vendor communication."
@@ -337,34 +364,29 @@
         "repo": "https://github.com/TheVee7/BamBeat",
         "caseStudy": "./projects/bambeats/"
       },
-      "media": [
-        {
-          "src": "./assets/images/bambeats-01.svg",
-          "kind": "illustration",
-          "alt": "Illustrative geometric poster graphic for BamBeats",
-          "description": "Illustrative SVG graphic used as the portfolio cover image (not a product photograph)."
-        }
-      ],
+      "media": [],
       "conversationId": "conv-proj-bambeats",
-      "likesLabel": "Circular Design",
-      "tags": ["E-Waste", "Bamboo", "Hardware", "Sustainability"]
+      "tags": ["E-Waste", "Bamboo", "Hardware"]
     },
     {
       "id": "proj-05",
       "slug": "second-chance",
       "title": "Second Chance — Awareness Programme",
       "shortTitle": "Second Chance",
+      "problemShort": "Campus littering and low waste awareness",
+      "pinned": false,
       "category": "Campaign",
       "year": "2023–2024 (B.Voc Yr 1)",
       "status": "Ended",
       "featured": false,
       "postType": "single",
-      "coverImage": "./assets/images/project-04.svg",
-      "accentTheme": "mint",
-      "caption": "First-year B.Voc awareness campaign incl. Punar Nirman QR bottle rewards and 3 café partners — 500+ reach across blog and platforms.",
-      "summary": "Brief first-year B.Voc sustainability awareness programme tackling littering, low waste awareness, and campus waste management gaps.",
+      "coverImage": "./assets/images/projects/second-chance/second-chance-poster.jpg",
+      "coverKind": "photo",
+      "accentTheme": "dark",
+      "caption": "First-year B.Voc awareness campaign including Punar Nirman QR bottle rewards and 3 partner cafés.",
+      "summary": "A first-year B.Voc awareness programme tackling campus littering with Punar Nirman QR bottle rewards.",
       "problem": "Littering, low waste awareness, and gaps in waste management among students.",
-      "role": "Campaign initiator & lead (with teammates Anushka and Chandra Kant; faculty co-ordinator: Prof Soami P. Satsangee).",
+      "role": "Campaign initiator and lead (with teammates Anushka and Chandra Kant; faculty co-ordinator: Prof Soami P. Satsangee).",
       "whatIDid": [
         "Ran online awareness campaigns and built the campaign website (News & Updates, Blogs & Articles, Video & Media, Interactive Campaigns, and an online recycled-products store).",
         "Ran Punar Nirman (पुनर्निर्माण): deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and receive a discount coupon by phone.",
@@ -397,65 +419,10 @@
           "kind": "photo",
           "alt": "Photograph of the printed Second Chance initiative poster showing its five pillars (News and Updates, Blogs and Articles, Video and Media, Interactive Campaigns, Online Store) and the Punar Nirman QR bottle campaign workflow",
           "description": "Photograph of the printed Second Chance poster displayed at D.E.I. Shows five initiative pillars (News and Updates, Blogs and Articles, Video and Media featuring DEI EM Solutions, Waste Bottle Collection Campaign, and an Online Store selling recycled planters), the Punar Nirman (पुनर्निर्माण) QR-code flow (scan QR on dustbins, provide 5 bottles within 10 days, receive discount coupons), Instagram handle @secondchance.dei, email secondchance.dei@gmail.com, team (Varun, Anushka, Chandrakant — B.Voc Waste Management and Water Sanitation), and co-ordinator Prof Soami P. Satsangee."
-        },
-        {
-          "src": "./assets/images/project-04.svg",
-          "kind": "illustration",
-          "alt": "Illustrative geometric poster graphic labeled 2ND CHANCE",
-          "description": "Illustrative SVG graphic labeled 2ND CHANCE used as the square grid thumbnail (not a campaign photograph)."
         }
       ],
       "conversationId": "conv-proj-04",
-      "likesLabel": "Campaign",
       "tags": ["B.Voc Yr 1", "Punar Nirman", "Sustainability"]
-    },
-    {
-      "id": "proj-08",
-      "slug": "motion-ai",
-      "title": "MotionAI — Python Task Assistant",
-      "shortTitle": "MotionAI",
-      "category": "AI / Product",
-      "year": "2024",
-      "status": "Hobby Project",
-      "featured": false,
-      "postType": "single",
-      "coverImage": "./assets/images/motion-ai-01.svg",
-      "accentTheme": "cobalt",
-      "caption": "Personalized Python-based AI assistant built to automate daily tasks including search, notes, and music with custom workflows.",
-      "summary": "Hobby automation project built in Python to streamline everyday productivity tasks.",
-      "problem": "Switching between everyday tools for quick searches, notes, and music adds small daily friction.",
-      "role": "Solo builder (hobby project).",
-      "whatIDid": [
-        "Built a personalized Python AI assistant with custom features to automate search, notes, and music tasks."
-      ],
-      "result": [
-        "Automated daily search, note-taking, and music workflows in Python."
-      ],
-      "solution": "Built a personalized Python AI assistant with custom features to automate search, notes, and music tasks.",
-      "impact": [
-        "Automated daily search, note-taking, and music workflows in Python"
-      ],
-      "skills": ["Python", "AI Automation", "Custom Workflows"],
-      "techStack": ["Python", "AI Automation", "Custom Workflows"],
-      "proofLinks": [
-        { "label": "AI-assistant-Motion-AI- on GitHub", "url": "https://github.com/TheVee7/AI-assistant-Motion-AI-" }
-      ],
-      "links": {
-        "demo": "",
-        "repo": "https://github.com/TheVee7/AI-assistant-Motion-AI-",
-        "caseStudy": "./projects/motion-ai/"
-      },
-      "media": [
-        {
-          "src": "./assets/images/motion-ai-01.svg",
-          "kind": "illustration",
-          "alt": "Illustrative geometric poster graphic for MotionAI",
-          "description": "Illustrative SVG graphic used as the portfolio cover image (not an app screenshot)."
-        }
-      ],
-      "conversationId": "conv-proj-motionai",
-      "likesLabel": "Hobby",
-      "tags": ["Python", "AI", "Automation"]
     }
   ]
 }
