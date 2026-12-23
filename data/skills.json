@@ -3,81 +3,62 @@
     "schema": "portfolio.skills.v1",
     "placeholder": false
   },
+  "groups": [
+    {
+      "name": "Product",
+      "items": ["Product Management", "User Research", "Market Research", "Go-to-Market", "SOPs & Operations", "Stakeholder Coordination"]
+    },
+    {
+      "name": "Data",
+      "items": ["SQL (MySQL)", "Python (Pandas, Matplotlib)", "Power BI", "Advanced Excel", "Carbon Accounting", "Business Analysis"]
+    },
+    {
+      "name": "Build",
+      "items": ["AI & Gemini API", "Stockfish", "ESP32 & Hardware Prototyping", "Flutter / Android", "Git / GitHub", "Web Prototyping"]
+    }
+  ],
   "categories": [
     {
       "id": "cat-pm",
       "name": "Product & Strategy",
-      "accentColor": "lilac",
       "items": [
-        { "name": "Product Management", "level": "Product" },
-        { "name": "Product Incubation", "level": "0→1" },
-        { "name": "User Research", "level": "UX" },
-        { "name": "Qualitative Research", "level": "Research" },
-        { "name": "Market Research", "level": "Strategy" },
-        { "name": "Strategic Planning", "level": "Strategy" },
-        { "name": "Operations Management", "level": "Ops" },
-        { "name": "Process Optimisation", "level": "Ops" },
-        { "name": "Sustainability", "level": "Domain" }
+        { "name": "Product Management" },
+        { "name": "Product Incubation" },
+        { "name": "User Research" },
+        { "name": "Qualitative Research" },
+        { "name": "Market Research" },
+        { "name": "Strategic Planning" },
+        { "name": "Operations Management" },
+        { "name": "Process Optimisation" },
+        { "name": "Sustainability" }
       ]
     },
     {
-      "id": "cat-tools",
-      "name": "Programming, AI & Tools",
-      "accentColor": "cobalt",
+      "id": "cat-data",
+      "name": "Analytics & Data",
       "items": [
-        { "name": "Python (Pandas, NumPy, Matplotlib)", "level": "Code" },
-        { "name": "Artificial Intelligence (AI)", "level": "AI" },
-        { "name": "Vibe Coding", "level": "Builder" },
-        { "name": "Android Development", "level": "Mobile" },
-        { "name": "MySQL / SQL", "level": "Data" },
-        { "name": "Power BI", "level": "BI" },
-        { "name": "Advanced Excel & Google Sheets", "level": "Modelling" },
-        { "name": "Jupyter & Flask", "level": "Dev" },
-        { "name": "Git / GitHub", "level": "Workflow" },
-        { "name": "MS Office Suite & Canva", "level": "Design" }
+        { "name": "SQL / MySQL" },
+        { "name": "Python (Pandas, NumPy, Matplotlib)" },
+        { "name": "Power BI" },
+        { "name": "Advanced Excel & Google Sheets" },
+        { "name": "Data Analysis & Business Analysis" },
+        { "name": "EDA & Statistical Analysis" },
+        { "name": "A/B Testing" },
+        { "name": "Carbon Accounting" }
       ]
     },
     {
-      "id": "cat-analytics",
-      "name": "Analytics & Growth",
-      "accentColor": "coral",
+      "id": "cat-build",
+      "name": "Build & Tools",
       "items": [
-        { "name": "Data Analysis & Business Analysis", "level": "Analysis" },
-        { "name": "EDA & Statistical Analysis", "level": "Stats" },
-        { "name": "Data Visualisation & Dashboarding", "level": "BI" },
-        { "name": "RFM Segmentation", "level": "Growth" },
-        { "name": "A/B Testing", "level": "Experiment" },
-        { "name": "Marketing & Meta Ads", "level": "Growth" },
-        { "name": "Social Media", "level": "Outreach" }
-      ]
-    },
-    {
-      "id": "cat-core",
-      "name": "Core Competencies",
-      "accentColor": "mint",
-      "items": [
-        { "name": "Analytical Thinking", "level": "Core" },
-        { "name": "Structured Problem-Solving", "level": "Core" },
-        { "name": "Stakeholder Communication", "level": "Core" },
-        { "name": "Team Leadership & Mentoring", "level": "Core" }
+        { "name": "Artificial Intelligence (AI) & Gemini API" },
+        { "name": "Vibe Coding" },
+        { "name": "Android Development / Flutter" },
+        { "name": "Jupyter & Flask" },
+        { "name": "ESP32 & Prototyping" },
+        { "name": "Git / GitHub" },
+        { "name": "Canva & MS Office" }
       ]
     }
-  ],
-  "tools": [
-    "Python",
-    "SQL / MySQL",
-    "Power BI",
-    "Advanced Excel",
-    "Google Sheets",
-    "Jupyter",
-    "Flask",
-    "ESP32",
-    "Git / GitHub",
-    "Android Dev",
-    "Gemini AI",
-    "Canva",
-    "Meta Ads"
-  ],
-  "languages": [],
-  "currentlyExploring": []
+  ]
 }

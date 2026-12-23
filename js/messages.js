@@ -1,7 +1,6 @@
 /* ==========================================================================
-   messages.js — Pre-written Q&A Direct Messages
-   Clearly marked as pre-written. No fake visitor opening message.
-   Shows tappable questions instead.
+   messages.js — Pre-written answers DMs (2-3 tappable questions per topic).
+   No fake visitor messages.
    ========================================================================== */
 
 (function () {
@@ -31,36 +30,25 @@
     };
   }
 
-  function ownerSummary(thread) {
-    const msgs = Array.isArray(thread.messages) ? thread.messages : [];
-    const lines = [];
-    msgs.forEach((m) => {
-      if (m.sender === "owner") {
-        if (m.type === "text" && m.text) lines.push(m.text);
-        else if (m.type === "card" && m.text) lines.push(m.text);
-      }
-    });
-    return lines;
-  }
-
-  function threadLinks(thread) {
-    const links = [];
-    (thread.messages || []).forEach((m) => {
-      if (m.sender === "owner" && m.type === "links" && Array.isArray(m.items)) {
-        m.items.forEach((l) => {
-          const url = window.PortfolioData.safeUrl(l.url);
-          if (url) links.push({ label: l.label || "Open link", url });
-        });
-      }
-    });
-    return links;
-  }
-
-  function appendBubble(text, kind, isHtml = false) {
+  function appendBubble(text, cls, links) {
     const div = document.createElement("div");
-    div.className = "dm-bubble " + kind;
-    if (isHtml) div.innerHTML = text;
-    else div.textContent = text;
+    div.className = "dm-bubble " + cls;
+    const p = document.createElement("span");
+    p.textContent = text;
+    div.appendChild(p);
+    if (Array.isArray(links) && links.length) {
+      const esc = window.PortfolioData.escapeHtml;
+      const wrap = document.createElement("div");
+      wrap.className = "dm-links";
+      wrap.innerHTML = links
+        .map((l) => {
+          const url = window.PortfolioData.safeUrl(l.url);
+          return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + "</a>" : "";
+        })
+        .filter(Boolean)
+        .join(" · ");
+      div.appendChild(wrap);
+    }
     els.messages.appendChild(div);
     els.messages.scrollTop = els.messages.scrollHeight;
   }
@@ -68,14 +56,12 @@
   function renderInbox() {
     const esc = window.PortfolioData.escapeHtml;
     els.threadList.innerHTML = "";
-    state.threads.forEach((thread) => {
+    state.threads.forEach((t) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "dm-thread-item" + (thread.id === state.activeId ? " is-active" : "");
-      btn.innerHTML =
-        "<strong>" + esc(thread.title) + "</strong>" +
-        "<span>" + esc(thread.subtitle || "") + "</span>";
-      btn.addEventListener("click", () => selectThread(thread.id));
+      btn.className = "dm-thread-item" + (t.id === state.activeId ? " is-active" : "");
+      btn.innerHTML = "<strong>" + esc(t.title) + "</strong><span>" + esc(t.subtitle || "") + "</span>";
+      btn.addEventListener("click", () => selectThread(t.id));
       els.threadList.appendChild(btn);
     });
   }
@@ -90,48 +76,22 @@
     els.threadTitle.textContent = thread.title;
     renderInbox();
 
-    // Never show a fake visitor opener — prompt user to pick a question
     els.messages.innerHTML = "";
-    appendBubble("Pre-written Q&A for " + thread.title + ". Pick a question below to see the answer.", "is-owner");
-
-    const esc = window.PortfolioData.escapeHtml;
-    const answers = ownerSummary(thread);
-    const links = threadLinks(thread);
-    const questions = [
-      {
-        label: "What is " + thread.title + "?",
-        reply: () => appendBubble(answers[0] || thread.subtitle || "See the project page for full details.", "is-owner")
-      }
-    ];
-    if (answers.length > 1) {
-      questions.push({
-        label: "Tell me more",
-        reply: () => appendBubble(answers.slice(1).join(" "), "is-owner")
-      });
-    }
-    if (links.length) {
-      questions.push({
-        label: "Where are the links?",
-        reply: () =>
-          appendBubble(
-            links
-              .map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + "</a>")
-              .join(" · "),
-            "is-owner",
-            true
-          )
-      });
-    }
+    const note = document.createElement("p");
+    note.className = "dm-empty-note";
+    note.textContent = "Pre-written answers. Choose a question below.";
+    els.messages.appendChild(note);
 
     els.prompts.innerHTML = "";
-    questions.forEach((q) => {
+    (thread.qa || []).forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "dm-prompt-btn";
-      btn.textContent = q.label;
+      btn.textContent = item.q;
       btn.addEventListener("click", () => {
-        appendBubble(q.label, "is-question");
-        q.reply();
+        if (note.parentElement) note.remove();
+        appendBubble(item.q, "is-question");
+        appendBubble(item.a, "is-owner", item.links);
       });
       els.prompts.appendChild(btn);
     });
@@ -148,9 +108,7 @@
     state.isOpen = true;
     els.overlay.hidden = false;
     document.body.classList.add("modal-open");
-    if (history.pushState) {
-      history.pushState({ modal: "dm" }, "", "#dm");
-    }
+    if (history.pushState) history.pushState({ modal: "dm" }, "", "#dm");
     if (window.innerWidth <= 768) showInbox();
     else selectThread(state.activeId || state.threads[0].id);
   }
@@ -160,9 +118,7 @@
     state.isOpen = true;
     els.overlay.hidden = false;
     document.body.classList.add("modal-open");
-    if (history.pushState) {
-      history.pushState({ modal: "dm", id: threadId }, "", "#dm/" + encodeURIComponent(threadId));
-    }
+    if (history.pushState) history.pushState({ modal: "dm", id: threadId }, "", "#dm/" + encodeURIComponent(threadId));
     selectThread(threadId);
   }
 
@@ -171,9 +127,7 @@
     state.isOpen = false;
     els.overlay.hidden = true;
     document.body.classList.remove("modal-open");
-    if (!fromPopState && typeof state.onCloseHash === "function") {
-      state.onCloseHash();
-    }
+    if (!fromPopState && typeof state.onCloseHash === "function") state.onCloseHash();
   }
 
   function init(options) {
@@ -196,11 +150,5 @@
     });
   }
 
-  window.PortfolioMessages = {
-    init,
-    openInbox,
-    openThread,
-    close,
-    isOpen: () => state.isOpen
-  };
+  window.PortfolioMessages = { init, openInbox, openThread, close, isOpen: () => state.isOpen };
 })();

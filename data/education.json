@@ -7,55 +7,29 @@
     {
       "id": "edu-01",
       "institution": "Dayalbagh Educational Institute (D.E.I.), Agra",
-      "degree": "MBA – General Management",
-      "field": "General Management",
+      "degree": "MBA — General Management",
       "location": "Agra, Uttar Pradesh",
       "startDate": "Aug 2025",
       "endDate": "May 2027",
-      "grade": "CGPA: 8.9/10 (Module-1) · Top 5 in Batch",
-      "highlights": [
-        "Top 5 in Batch",
-        "Activities: Dissertation, Research, Debate"
-      ],
-      "coursework": ["Business Analytics", "Strategic Planning", "Market Research", "Dissertation"],
-      "accentColor": "lilac",
-      "image": "./assets/images/education-01.svg",
-      "conversationId": "conv-intro"
+      "grade": "8.9/10 GPA (Module-1) · Top 5 in batch"
     },
     {
       "id": "edu-02",
       "institution": "Dayalbagh Educational Institute (D.E.I.), Agra",
-      "degree": "B.Voc – Waste Management & Water Sanitation",
-      "field": "Sustainability",
+      "degree": "B.Voc - Waste Management & Water Sanitation",
       "location": "Agra, Uttar Pradesh",
       "startDate": "Jul 2022",
       "endDate": "May 2025",
-      "grade": "CGPA: 8.6/10 · Director's Medalist",
-      "highlights": [
-        "Highest grade points in Bachelor's — awarded Director's Medal",
-        "Activities: Entrepreneurship, Cricket, Chess"
-      ],
-      "coursework": ["Waste Management", "Water Sanitation", "Sustainability"],
-      "accentColor": "mint",
-      "image": "./assets/images/education-01.svg",
-      "conversationId": "conv-ach-01"
+      "grade": "8.6/10 CGPA · Director's Medal"
     },
     {
       "id": "edu-03",
       "institution": "Dayalbagh Educational Institute (D.E.I.)",
       "degree": "Advance Excel Modular Course",
-      "field": "Certification",
       "location": "Agra, Uttar Pradesh",
       "startDate": "Apr 2026",
       "endDate": "Completed",
-      "grade": "Certificate",
-      "highlights": [
-        "Completed modular certification in Advanced Excel."
-      ],
-      "coursework": ["Advanced Excel", "Data Analysis", "Modelling"],
-      "accentColor": "sunshine",
-      "image": "./assets/images/project-02.svg",
-      "conversationId": "conv-proj-02"
+      "grade": "Certificate"
     }
   ]
 }

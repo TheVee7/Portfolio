@@ -1,5 +1,6 @@
 /* ==========================================================================
-   data.js — JSON Loader, 9-Post Grid, 4 Real-Photo Highlights
+   data.js — Single-source loader matching Phase A/B/C spec exactly.
+   Solid colours: #1F4FD8, #00796B, #6A3FC4, #C2412D.
    ========================================================================== */
 
 (function () {
@@ -69,133 +70,178 @@
   }
 
   function buildPostsFeed(data) {
-    const posts = [];
-    const experience = Array.isArray(data.experience.items) ? data.experience.items : [];
-    const projects = Array.isArray(data.projects.items) ? data.projects.items : [];
+    const profile = data.profile;
+    const expById = new Map((data.experience.items || []).map((e) => [e.id, e]));
+    const projBySlug = new Map((data.projects.items || []).map((p) => [p.slug, p]));
 
-    // Pinned 1: GradRight
-    const gradRight = experience.find((e) => e.id === "exp-00");
-    if (gradRight) {
-      posts.push({
-        id: "gradright",
-        kind: "role",
-        pinned: true,
-        title: "GradRight — Graddie",
-        shortTitle: gradRight.shortTitle || "GradRight",
-        problemShort: gradRight.problemShort || "Students feel influenced picking a college",
-        subtitle: (gradRight.role || "Product Intern") + " · " + (gradRight.startDate || "") + " – " + (gradRight.endDate || ""),
-        summary: "Building Graddie, an AI decision layer that gives qualitative and factual college data and matches colleges to each student's personality.",
-        problem: gradRight.problem || "",
-        role: (gradRight.role || "Product Intern") + " at " + (gradRight.organization || "GradRight Inc.") + " (" + (gradRight.location || "") + ").",
-        whatIDid: gradRight.solution ? [gradRight.solution] : [],
-        result: [],
-        planned: [],
-        coverImage: "",
-        coverKind: "accent",
-        modalImage: "",
-        proofLinks: gradRight.link ? [{ label: "GradRight on LinkedIn", url: gradRight.link }] : [],
-        href: "#post/gradright",
-        caseStudy: "",
-        conversationId: gradRight.conversationId || "conv-exp-00"
-      });
-    }
+    const gr = expById.get("exp-00");
+    const pl = expById.get("exp-01");
+    const nn = expById.get("exp-02");
+    const c360 = projBySlug.get("compost360");
+    const cp = projBySlug.get("curiouspi");
+    const cl = projBySlug.get("chess-lens");
+    const ha = projBySlug.get("the-helping-app");
+    const sc = projBySlug.get("second-chance");
 
-    // Grid 2–9: projects in exact order from data/projects.json
-    projects.forEach((p) => {
-      const slug = p.slug || p.id;
+    function fromProj(p, title, problemLine, pinned, color, storyNote) {
       const cover = isRaster(p.coverImage) ? safeUrl(p.coverImage) : "";
-      const media = (Array.isArray(p.media) ? p.media : []).filter((m) => isRaster(m.src));
-      const modalImg = media.length ? safeUrl(media[0].src) : cover;
-      const caseStudy = slug ? "./projects/" + slug + "/" : "";
-
-      posts.push({
-        id: slug,
-        kind: "project",
-        pinned: Boolean(p.pinned),
-        title: p.title || p.shortTitle || "",
-        shortTitle: p.shortTitle || p.title || "",
-        problemShort: p.problemShort || "",
+      const media = (p.media || []).filter((m) => isRaster(m.src));
+      const modalImage = media.length ? safeUrl(media[0].src) : cover;
+      return {
+        id: p.slug,
+        pinned,
+        title,
+        problemLine,
         subtitle: [p.category, p.year].filter(Boolean).join(" · "),
         summary: p.summary || "",
         problem: p.problem || "",
-        role: p.role || "",
         whatIDid: Array.isArray(p.whatIDid) ? p.whatIDid : [],
         result: Array.isArray(p.result) ? p.result : [],
         planned: Array.isArray(p.planned) ? p.planned : [],
+        storyNote: storyNote || "",
         coverImage: cover,
-        coverKind: cover ? "photo" : "solid",
-        modalImage: modalImg,
-        proofLinks: Array.isArray(p.proofLinks) ? p.proofLinks : [],
-        href: caseStudy || "#post/" + slug,
-        caseStudy,
-        conversationId: p.conversationId || "conv-intro"
-      });
-    });
+        modalImage,
+        color: p.color || color,
+        links: Array.isArray(p.proofLinks) ? p.proofLinks : [],
+        caseStudy: "./projects/" + p.slug + "/",
+        conversationId: p.conversationId || "conv-about"
+      };
+    }
 
-    return posts.slice(0, 9);
+    return [
+      {
+        id: "who-i-am",
+        pinned: true,
+        title: "Who I am",
+        problemLine: "From campus waste to college decisions",
+        subtitle: "About · Varun Dev Sharma",
+        summary: profile.brandLine || "I turn messy problems into products.",
+        problem: "",
+        whatIDid: [
+          "Campus waste (Second Chance) -> city waste (Agra Nagar Nigam) -> sustainability startup (Plantables) -> MBA and products (CuriousPi, Compost360, Chess Lens) -> helping students choose colleges (GradRight)."
+        ],
+        result: ["IIT Delhi TRYST '26 winner · Director's Medal, B.Voc."],
+        planned: [],
+        storyNote: "",
+        coverImage: "./assets/images/profile-photo.jpg",
+        modalImage: "./assets/images/profile-photo.jpg",
+        color: "#1F4FD8",
+        links: [{ label: "LinkedIn", url: profile.website.url }],
+        caseStudy: "",
+        conversationId: "conv-about"
+      },
+      {
+        id: "gradright",
+        pinned: true,
+        title: "GradRight",
+        problemLine: "Students feel influenced, not in charge",
+        subtitle: gr.role + " · " + gr.startDate + " – " + gr.endDate,
+        summary: gr.summary,
+        problem: gr.problem,
+        whatIDid: gr.solution ? [gr.solution] : [],
+        result: [],
+        planned: [],
+        storyNote: "",
+        coverImage: "",
+        modalImage: "",
+        color: "#1F4FD8",
+        links: gr.link ? [{ label: "GradRight on LinkedIn", url: gr.link }] : [],
+        caseStudy: "",
+        conversationId: "conv-gradright"
+      },
+      fromProj(c360, "Compost360", "Composting is hard to verify", true, "#00796B", ""),
+      fromProj(cp, "CuriousPi", "Keeping children curious", false, "#6A3FC4", ""),
+      fromProj(cl, "Chess Lens", "One free review isn't enough", false, "#1F4FD8", ""),
+      {
+        id: "plantables",
+        pinned: false,
+        title: "Plantables",
+        problemLine: "Turning ideas into working prototypes",
+        subtitle: pl.role + " · " + pl.startDate + " – " + pl.endDate,
+        summary: pl.summary,
+        problem: pl.problem || "",
+        whatIDid: pl.highlights || [],
+        result: [],
+        planned: [],
+        storyNote: "",
+        coverImage: "",
+        modalImage: "",
+        color: "#00796B",
+        links: pl.link ? [{ label: "Plantables on LinkedIn", url: pl.link }] : [],
+        caseStudy: "",
+        conversationId: "conv-plantables"
+      },
+      {
+        id: "nagar-nigam",
+        pinned: false,
+        title: "Nagar Nigam",
+        problemLine: "Who is really treating their waste?",
+        subtitle: nn.role + " · " + nn.startDate + " – " + nn.endDate,
+        summary: nn.summary,
+        problem: nn.problem || "",
+        whatIDid: nn.highlights || [],
+        result: [],
+        planned: [],
+        storyNote: "Here I tracked bulk waste generators. Compost360 tackles the same gap.",
+        coverImage: "",
+        modalImage: "",
+        color: "#C2412D",
+        links: [],
+        caseStudy: "",
+        conversationId: "conv-nagar-nigam"
+      },
+      fromProj(ha, "The Helping App", "Where students find help", false, "#1F4FD8", ""),
+      fromProj(sc, "Where it started", "Littering on campus", false, "#00796B", "My first campaign: Second Chance.")
+    ];
   }
 
-  function buildStoryDecks(data) {
-    // Only 4 highlights, every slide uses a real photo + one short line
+  function buildStoryDecks() {
+    // Section 4 verbatim story copy
     return [
       {
         id: "about",
         label: "About",
-        cover: "./assets/images/profile-photo.jpg",
+        color: "#1F4FD8",
         slides: [
-          {
-            image: "./assets/images/profile-photo.jpg",
-            caption: "Varun Dev Sharma — Product Intern at GradRight, working on Graddie."
-          }
+          { image: "./assets/images/profile-photo.jpg", color: "#1F4FD8", text: "I'm Varun. I turn messy problems into products.", dm: "conv-about" },
+          { image: "", color: "#00796B", text: "I start with the people: research first, then what to build.", dm: "conv-about" },
+          { image: "", color: "#6A3FC4", text: "My toolkit: user research, data, AI, and hardware when needed.", dm: "conv-about" },
+          { image: "./assets/images/directors-medal-2026.jpg", color: "#C2412D", text: "MBA at DEI '27. Before that, B.Voc in waste management and sustainability, with the Director's Medal.", dm: "conv-about" }
         ]
       },
       {
         id: "work",
         label: "Work",
-        cover: "./assets/images/projects/compost360/compost360-device.jpg",
+        color: "#00796B",
         slides: [
-          {
-            image: "./assets/images/projects/compost360/compost360-device.jpg",
-            caption: "Compost360 prototype — tracks organic waste composting on-site."
-          },
-          {
-            image: "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
-            caption: "Chess Lens — free, unlimited chess analysis using Stockfish and Gemini."
-          },
-          {
-            image: "./assets/images/projects/second-chance/second-chance-poster.jpg",
-            caption: "Second Chance — first-year B.Voc waste awareness and QR bottle drive."
-          }
+          { image: "", color: "#C2412D", text: "Jun-Aug 2024 · Samvedna, with Agra Nagar Nigam. Tracked bulk waste generator compliance in the field.", dm: "conv-nagar-nigam" },
+          { image: "", color: "#00796B", text: "Aug 2024-Aug 2025 · Plantables. 10+ R&D projects, SOPs and carbon accounting (8,188 kg CO2e for one event).", dm: "conv-plantables" },
+          { image: "", color: "#1F4FD8", text: "Jun 2026-now · GradRight. Building the UG decision layer: research, community, and Graddie, its AI part.", dm: "conv-gradright" }
         ]
       },
       {
-        id: "education",
-        label: "Education",
-        cover: "./assets/images/directors-medal-2026.jpg",
+        id: "projects",
+        label: "Projects",
+        color: "#6A3FC4",
         slides: [
-          {
-            image: "./assets/images/directors-medal-2026.jpg",
-            caption: "D.E.I. 44th Convocation (04 Apr 2026) — Director's Medal for B.Voc; now MBA '27."
-          }
+          { image: "", color: "#6A3FC4", text: "CuriousPi: screen content was dulling curiosity (our thesis). We're testing 5-week one-on-one sessions.", dm: "conv-curiouspi" },
+          { image: "./assets/images/projects/compost360/compost360-device.jpg", color: "#00796B", text: "Compost360: bulk waste generators often skip composting. A device that tracks it and can alert the city body.", dm: "conv-compost360" },
+          { image: "./assets/images/projects/chess-lens/chess-lens-icon.jpg", color: "#1F4FD8", text: "Chess Lens: one free game review a day wasn't enough. Unlimited reviews with Stockfish and Gemini.", dm: "conv-chess-lens" },
+          { image: "", color: "#1F4FD8", text: "E-commerce analysis (practice): only 53.28% of 585K orders completed.", dm: "conv-analytics" },
+          { image: "", color: "#1F4FD8", text: "The Helping App: students needed help. 150+ supported, 20+ providers.", dm: "conv-helping-app" },
+          { image: "./assets/images/projects/second-chance/second-chance-poster.jpg", color: "#00796B", text: "Second Chance: campus littering. Bottle deposits for café coupons, 3 cafés, 500+ reach.", dm: "conv-second-chance" }
         ]
       },
       {
         id: "awards",
         label: "Awards",
-        cover: "./assets/images/anveshna-2025.jpg",
+        color: "#C2412D",
         slides: [
-          {
-            image: "./assets/images/anveshna-2025.jpg",
-            caption: "Anveshna Regional Event — 3rd Prize (₹10,000) for Compost 360."
-          },
-          {
-            image: "./assets/images/projects/compost360/anveshna-2025-interview.jpg",
-            caption: "Press interview at Anveshna 2025 with regional news channels."
-          },
-          {
-            image: "./assets/images/directors-medal-2026.jpg",
-            caption: "Director's Medal — highest grade points in Bachelor's at D.E.I."
-          }
+          { image: "", color: "#1F4FD8", text: "Winner, SimXStrat case competition, IIT Delhi (Mar 2026)", dm: "conv-awards" },
+          { image: "./assets/images/directors-medal-2026.jpg", color: "#C2412D", text: "Director's Medal for highest grade points in my B.Voc", dm: "conv-awards" },
+          { image: "./assets/images/anveshna-2025.jpg", color: "#00796B", text: "3rd Prize, Anveshna regional, for Compost360 (Jan 2025)", dm: "conv-awards" },
+          { image: "", color: "#6A3FC4", text: "2nd, poster presentation on entrepreneurship (Nov 2025)", dm: "conv-awards" },
+          { image: "", color: "#C2412D", text: "2nd, intra-faculty English debate (Mar 2025)", dm: "conv-awards" }
         ]
       }
     ];
@@ -210,25 +256,13 @@
     });
 
     const posts = buildPostsFeed(data);
-    const decks = buildStoryDecks(data);
+    const decks = buildStoryDecks();
     const threads = Array.isArray(data.conversations.threads) ? data.conversations.threads : [];
     const threadsById = new Map();
     threads.forEach((t) => threadsById.set(t.id, t));
 
-    return {
-      ...data,
-      posts,
-      decks,
-      threads,
-      threadsById
-    };
+    return { ...data, posts, decks, threads, threadsById };
   }
 
-  window.PortfolioData = {
-    loadAll,
-    escapeHtml,
-    safeUrl,
-    readStorage,
-    writeStorage
-  };
+  window.PortfolioData = { loadAll, escapeHtml, safeUrl, readStorage, writeStorage };
 })();

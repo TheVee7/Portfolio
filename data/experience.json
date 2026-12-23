@@ -7,145 +7,143 @@
     {
       "id": "exp-00",
       "shortTitle": "GradRight",
-      "problemShort": "Students feel influenced picking a college",
+      "problemShort": "Students feel influenced, not in charge",
       "role": "Product Intern",
       "organization": "GradRight Inc.",
       "location": "Gurugram",
       "type": "Internship · Higher Education",
+      "countedInExperience": true,
       "startDate": "Jun 2026",
       "endDate": "Present",
       "current": true,
-      "summary": "Product Intern at GradRight Inc., building Graddie — an AI decision layer that provides qualitative and factual college data and matches colleges to a student's personality.",
-      "problem": "Class 11–12 students rely heavily on YouTube and static web information, and feel influenced more than in charge of their college decision.",
-      "solution": "Building Graddie, an AI decision layer that gives qualitative and factual college data and matches colleges to the student's personality.",
+      "summary": "Building the UG decision layer: research, community, and Graddie, its AI part.",
+      "problem": "Class 11–12 students rely heavily on YouTube and static web information. They feel influenced more than in charge of their college decision.",
+      "solution": "Building the UG decision layer — research, community, and Graddie (its AI part), which gives qualitative and factual college data and matches colleges to a student's personality.",
       "highlights": [
-        "Problem: Class 11–12 students rely heavily on YouTube and static web information, feeling influenced more than in charge of their college decision.",
-        "Building Graddie: an AI decision layer combining qualitative and factual college data to match colleges to each student's personality."
+        "Research, community, and Graddie (the AI part of the UG decision layer)."
       ],
-      "skills": ["Product Management", "AI Product", "Product Development", "Analytics"],
-      "accentColor": "cobalt",
-      "image": "./assets/images/gradright-01.svg",
+      "skills": ["Product Management", "User Research", "Community", "AI Product"],
+      "color": "#1F4FD8",
       "link": "https://www.linkedin.com/company/gradright/",
-      "conversationId": "conv-exp-00"
+      "conversationId": "conv-gradright"
     },
     {
       "id": "exp-00b",
-      "role": "Project Initiator | Team Lead",
+      "shortTitle": "CuriousPi",
+      "role": "Project Initiator · Team Lead",
       "organization": "CuriousPi",
-      "location": "D.E.I. Agra",
-      "type": "Self-employed · EdTech Project",
+      "location": "D.E.I., Agra",
+      "type": "Startup · Not counted in 20 months",
+      "countedInExperience": false,
       "startDate": "Sep 2025",
       "endDate": "Present",
       "current": true,
-      "summary": "MBA academic EdTech project built on the thesis that content like Cocomelon consumed at a high-neuroplasticity age was damaging students' curiosity — offering 5-week 1-on-1 sessions and a tutor-first GTM.",
-      "problem": "Content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity (our thesis).",
-      "solution": "5-week one-on-one sessions to spark creativity and curiosity; launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
+      "summary": "MBA EdTech startup testing 5-week one-on-one sessions to keep children curious. Leading a team of 8.",
+      "problem": "Content like Cocomelon, consumed at a high-neuroplasticity age, was dulling students' curiosity (our thesis).",
+      "solution": "5-week one-on-one sessions to spark creativity and curiosity. Launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
       "highlights": [
-        "Leading a team of 8 to turn the thesis into a functional EdTech platform.",
-        "Designed 5-week one-on-one sessions focused on sparking creativity and curiosity.",
-        "Go-to-market: launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
-        "Planned (not yet built): AI tracking of how curiosity changes."
+        "Leading an 8-member team.",
+        "AI tracking of how curiosity changes is planned, not built yet."
       ],
-      "skills": ["Product Incubation", "Go-to-Market", "Team Leadership", "EdTech", "Market Research"],
-      "accentColor": "lilac",
-      "image": "./assets/images/project-01.svg",
+      "skills": ["Product Management", "Go-to-Market", "Market Research", "Team Leadership"],
+      "color": "#6A3FC4",
       "link": "https://www.linkedin.com/company/curiouspi/",
-      "conversationId": "conv-proj-01"
+      "conversationId": "conv-curiouspi"
     },
     {
       "id": "exp-01",
+      "shortTitle": "Plantables",
+      "problemShort": "Turning ideas into working prototypes",
       "role": "Research & Development Intern",
       "organization": "Plantables®",
       "location": "Agra, Uttar Pradesh, India",
       "type": "Internship · Sustainability Startup",
+      "countedInExperience": true,
       "startDate": "Aug 2024",
       "endDate": "Aug 2025",
       "current": false,
-      "summary": "Worked across R&D, operations, and analytics at a sustainability-focused startup, handling multiple projects end-to-end in an unstructured environment.",
+      "summary": "10+ R&D projects, SOPs, prototypes, and carbon accounting (8,188 kg CO2e for one event).",
+      "problem": "Early sustainability ideas needed fast testing, SOPs, and tracking under tight resources.",
+      "solution": "Ran 10+ R&D initiatives, built MVP eco-product prototypes (recycled paper, eco-incense, 3D-printed moulds), wrote SOPs, and accounted carbon emissions.",
       "highlights": [
-        "Led 10+ end-to-end R&D initiatives involving material innovation, process optimization, and sustainability analysis.",
-        "Conducted carbon emission accounting quantifying 8,188 kg CO2e for a large-scale event; authored SOPs, workflow systems, and digital tracking.",
-        "Built MVP eco-product prototypes (recycled paper, eco-incense, 3D-printed moulds) evaluating scalability and ROI under resource constraints."
+        "Led 10+ R&D projects in material innovation and process improvement.",
+        "Carbon accounting: 8,188 kg CO2e quantified for one large event.",
+        "Wrote SOPs, workflow systems, and digital tracking."
       ],
-      "skills": ["R&D", "Carbon Accounting", "SOPs", "Operations", "Analytics", "Prototyping"],
-      "accentColor": "mint",
-      "image": "./assets/images/experience-01.svg",
+      "skills": ["R&D", "Carbon Accounting", "SOPs", "Prototyping", "Analytics"],
+      "color": "#00796B",
       "link": "https://www.linkedin.com/company/plantables/",
-      "conversationId": "conv-exp-01"
+      "conversationId": "conv-plantables"
     },
     {
       "id": "exp-02",
+      "shortTitle": "Nagar Nigam",
+      "problemShort": "Who is really treating their waste?",
       "role": "Project Intern",
-      "organization": "Samvedna Development Society",
+      "organization": "Samvedna Development Society (with Agra Nagar Nigam)",
       "location": "Agra",
       "type": "Internship · Swachh Survekshan 2024",
+      "countedInExperience": true,
       "startDate": "Jun 2024",
       "endDate": "Aug 2024",
       "current": false,
-      "summary": "Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024, supporting social media, digital communication, and field operations.",
+      "summary": "Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024. Tracked bulk waste generator compliance in the field.",
+      "problem": "City bodies had to track whether bulk waste generators were actually complying with waste rules.",
+      "solution": "Handled field data collection, stakeholder coordination, compliance tracking, and digital communication.",
       "highlights": [
-        "Handled Bulk Waste Generator (BWG) monitoring and compliance, including field data collection, stakeholder coordination, and tracking implementation.",
-        "Contributed to awareness campaigns, digital communication, and social media outreach for large-scale civic execution."
+        "Tracked bulk waste generator compliance in the field.",
+        "Supported awareness campaigns and digital communication for Swachh Survekshan 2024."
       ],
-      "skills": ["IEC Campaigns", "Field Operations", "Stakeholder Management", "Social Media"],
-      "accentColor": "tangerine",
-      "image": "./assets/images/project-05.svg",
-      "conversationId": "conv-exp-02"
+      "storyNote": "Here I tracked bulk waste generators. Compost360 tackles the same gap.",
+      "skills": ["Field Research", "Compliance Tracking", "Stakeholder Coordination", "Social Media"],
+      "color": "#C2412D",
+      "conversationId": "conv-nagar-nigam"
     },
     {
       "id": "exp-03",
-      "role": "Initiator – The Helping App",
-      "organization": "Self-Initiated | Remote",
+      "shortTitle": "The Helping App",
+      "role": "Initiator",
+      "organization": "The Helping App",
       "location": "Dayal Bagh",
-      "type": "Peer-to-Peer Academic Support Platform",
+      "type": "Self-initiated · Peer Support Platform",
+      "countedInExperience": false,
       "startDate": "Aug 2023",
       "endDate": "May 2024",
       "current": false,
-      "summary": "Built and launched a student-focused platform (app + website) connecting students needing help with projects and other needs with peers willing to help.",
-      "highlights": [
-        "Onboarded 20+ student providers and supported 150+ students seeking academic and college-related assistance.",
-        "Identified student pain points, defined core use cases, and led execution from concept to launch."
-      ],
-      "skills": ["Product Ideation", "User Research", "Platform Development", "Execution"],
-      "accentColor": "coral",
-      "image": "./assets/images/helping-app-01.svg",
-      "conversationId": "conv-proj-helping"
+      "summary": "Built and launched an app and website where students find peer help. 150+ supported, 20+ providers.",
+      "skills": ["Product Ideation", "User Research", "App + Web Launch"],
+      "color": "#1F4FD8",
+      "conversationId": "conv-helping-app"
     },
     {
       "id": "exp-04",
       "role": "Campus Ambassador",
       "organization": "Internshala",
-      "location": "Agra, Uttar Pradesh, India",
+      "location": "Agra",
       "type": "Internship",
+      "countedInExperience": false,
       "startDate": "Oct 2023",
       "endDate": "Dec 2023",
       "current": false,
-      "summary": "Promoted Internshala on campus through targeted student promotional activities.",
-      "highlights": [
-        "Drove campus awareness and student outreach for Internshala programs."
-      ],
-      "skills": ["Marketing", "Campus Outreach", "Social Media"],
-      "accentColor": "sunshine",
-      "image": "./assets/images/project-04.svg",
-      "conversationId": "conv-intro"
+      "summary": "Promoted Internshala on campus through student outreach activities.",
+      "skills": ["Campus Outreach", "Marketing"],
+      "color": "#00796B",
+      "conversationId": "conv-about"
     },
     {
       "id": "exp-05",
       "role": "Student Volunteer",
       "organization": "National Service Scheme (NSS) · Muskurahat · Rekart",
-      "location": "Agra, India",
-      "type": "Volunteering · Social Services",
+      "location": "Agra",
+      "type": "Volunteering",
+      "countedInExperience": false,
       "startDate": "Dec 2022",
       "endDate": "Present",
       "current": true,
-      "summary": "Active contributor across social services, education, and sustainability volunteering initiatives.",
-      "highlights": [
-        "Student Volunteer with National Service Scheme (NSS) since Dec 2022 alongside Muskurahat Foundation and Rekart Waste Campaigns."
-      ],
-      "skills": ["Community Engagement", "Environmental Awareness", "Outreach"],
-      "accentColor": "mint",
-      "image": "./assets/images/achievement-01.svg",
-      "conversationId": "conv-ach-01"
+      "summary": "Community engagement and environmental awareness drives.",
+      "skills": ["Community Engagement", "Outreach"],
+      "color": "#00796B",
+      "conversationId": "conv-awards"
     }
   ]
 }

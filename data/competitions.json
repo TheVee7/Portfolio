@@ -6,59 +6,51 @@
   "items": [
     {
       "id": "comp-01",
-      "name": "SimXStrat Case Study Competition",
+      "name": "SimXStrat case competition",
       "organizer": "IIT Delhi (TRYST '26)",
       "date": "Mar 2026",
-      "placement": "Winner · Rank 1",
+      "placement": "Winner",
       "category": "Case Study",
-      "teamSize": "",
-      "summary": "Secured Rank 1 in SimXStrat, a case study competition hosted at IIT Delhi challenging participants to develop and present strategic solutions to real-world business scenarios.",
-      "deliverables": ["Business Case Analysis", "Strategy Presentation"],
-      "accentColor": "cobalt",
-      "image": "./assets/images/competition-01.svg",
-      "conversationId": "conv-comp-01"
+      "summary": "Rank 1 in SimXStrat at IIT Delhi, solving a real business case and presenting strategy.",
+      "image": "",
+      "color": "#1F4FD8",
+      "conversationId": "conv-awards"
     },
     {
       "id": "comp-02",
       "name": "Shri Ram Crisis Maina",
-      "organizer": "History & Political Science Society, SRCC",
+      "organizer": "SRCC",
       "date": "Mar 2026",
       "placement": "National Finalist",
       "category": "Crisis Management",
-      "teamSize": "",
-      "summary": "Analysed the LPG crisis in a national crisis management competition at SRCC, exploring government decision-making and policy formation during critical situations.",
-      "deliverables": ["LPG Crisis Analysis", "Policy Pitch"],
-      "accentColor": "lilac",
-      "image": "./assets/images/project-06.svg",
-      "conversationId": "conv-comp-01"
+      "summary": "Analysed the LPG crisis and government policy decisions in a crisis management competition at SRCC.",
+      "image": "",
+      "color": "#6A3FC4",
+      "conversationId": "conv-awards"
     },
     {
       "id": "comp-03",
-      "name": "Poster Presentation — Dialogue on Entrepreneurship",
+      "name": "Poster presentation on entrepreneurship",
       "organizer": "AWE & Dayalbagh Educational Institute",
       "date": "Nov 2025",
-      "placement": "2nd Rank",
+      "placement": "2nd",
       "category": "Poster",
-      "teamSize": "",
-      "summary": "Presented a business concept in poster format, earning second place and receiving the Director Sir's distinguished attention.",
-      "deliverables": ["Business Concept Poster", "Pitch"],
-      "accentColor": "coral",
-      "image": "./assets/images/project-01.svg",
-      "conversationId": "conv-comp-01"
+      "summary": "Presented a business concept in poster format and placed 2nd.",
+      "image": "",
+      "color": "#C2412D",
+      "conversationId": "conv-awards"
     },
     {
       "id": "comp-04",
-      "name": "Anveshna Regional Event",
+      "name": "Anveshna regional",
       "organizer": "Agastya International Foundation & Synopsys",
       "date": "30 Jan 2025",
-      "placement": "3rd Prize · ₹10,000",
+      "placement": "3rd Prize",
       "category": "Engineering & Science Fair",
-      "teamSize": "",
-      "summary": "Ranked 3rd (₹10,000 prize) for \"Compost 360: Revolutionizing Waste Management\" — mentored two school students to present the engineering project alongside us.",
-      "deliverables": ["Compost 360 Showcase", "Student Mentoring"],
-      "accentColor": "tangerine",
+      "summary": "3rd Prize for Compost360. I mentored two school students who co-presented the project with us.",
       "image": "./assets/images/anveshna-2025.jpg",
-      "conversationId": "conv-comp-01"
+      "color": "#00796B",
+      "conversationId": "conv-awards"
     },
     {
       "id": "comp-05",
@@ -67,26 +59,22 @@
       "date": "Apr 2025",
       "placement": "Qualified",
       "category": "Global",
-      "teamSize": "",
-      "summary": "Qualified for Cause 2025 among 8,000+ students from 13 countries.",
-      "deliverables": ["Global Qualifier Entry"],
-      "accentColor": "mint",
-      "image": "./assets/images/skills-01.svg",
-      "conversationId": "conv-comp-01"
+      "summary": "Qualified among 8,000+ students from 13 countries.",
+      "image": "",
+      "color": "#1F4FD8",
+      "conversationId": "conv-awards"
     },
     {
       "id": "comp-06",
-      "name": "English Debate (Intra-faculty)",
+      "name": "Intra-faculty English debate",
       "organizer": "Dayalbagh Educational Institute (D.E.I.)",
       "date": "Mar 2025",
-      "placement": "2nd Position",
+      "placement": "2nd",
       "category": "Debate",
-      "teamSize": "",
-      "summary": "Secured 2nd position in the intra-faculty English Debate at Dayalbagh Educational Institute.",
-      "deliverables": ["Debate Finals"],
-      "accentColor": "sunshine",
-      "image": "./assets/images/education-01.svg",
-      "conversationId": "conv-comp-01"
+      "summary": "Placed 2nd in the intra-faculty English debate at D.E.I.",
+      "image": "",
+      "color": "#6A3FC4",
+      "conversationId": "conv-awards"
     }
   ]
 }

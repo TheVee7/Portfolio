@@ -1,208 +1,192 @@
 # Varun Dev Sharma | Product & Analytics
 
-## Contact & Profile
+> I turn messy problems into products.
 
+## Profile
 - Name: Varun Dev Sharma
-- Handle: `@varundevsharma`
+- Handle: @varundevsharma
 - Location: Greater Agra Area, India
 - Email: varundevsharma.work@gmail.com
 - LinkedIn: https://www.linkedin.com/in/varun-dev-sharma-b88260259
 - GitHub: https://github.com/TheVee7
 
-Bio:
-- Product Intern at GradRight, working on Graddie
-- MBA at DEI, class of 2027
-- I solve problems with AI, data and hardware
-- Winner, IIT Delhi TRYST '26 · Director's Medal
+- I turn messy problems into products
+- Product Intern at GradRight, building its UG decision layer
+- 21 · ~20 months of experience · MBA at DEI '27
+- IIT Delhi TRYST '26 winner · Director's Medal, B.Voc
 
 ## Experience
 
-1. **GradRight Inc. — Product Intern** (`Jun 2026 – Present`, Gurugram · Internship · Higher Education)
-   - Problem: Class 11–12 students rely heavily on YouTube and static web information, and feel influenced more than in charge of their college decision.
-   - Building / Solution: Building Graddie, an AI decision layer that gives qualitative and factual college data and matches colleges to the student's personality.
-   - Link: https://www.linkedin.com/company/gradright/
-2. **CuriousPi — Project Initiator | Team Lead** (`Sep 2025 – Present`, D.E.I. Agra · Self-employed · EdTech Project)
-   - Problem: Content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity (our thesis).
-   - Building / Solution: 5-week one-on-one sessions to spark creativity and curiosity; launched a tutor-finding platform first to reach households through tutors who can also sell the program.
-   - Leading a team of 8 to turn the thesis into a functional EdTech platform.
-   - Designed 5-week one-on-one sessions focused on sparking creativity and curiosity.
-   - Go-to-market: launched a tutor-finding platform first to reach households through tutors who can also sell the program.
-   - Planned (not yet built): AI tracking of how curiosity changes.
-   - Link: https://www.linkedin.com/company/curiouspi/
-3. **Plantables® — Research & Development Intern** (`Aug 2024 – Aug 2025`, Agra, Uttar Pradesh, India · Internship · Sustainability Startup)
-   - Worked across R&D, operations, and analytics at a sustainability-focused startup, handling multiple projects end-to-end in an unstructured environment.
-   - Led 10+ end-to-end R&D initiatives involving material innovation, process optimization, and sustainability analysis.
-   - Conducted carbon emission accounting quantifying 8,188 kg CO2e for a large-scale event; authored SOPs, workflow systems, and digital tracking.
-   - Built MVP eco-product prototypes (recycled paper, eco-incense, 3D-printed moulds) evaluating scalability and ROI under resource constraints.
-   - Link: https://www.linkedin.com/company/plantables/
-4. **Samvedna Development Society — Project Intern** (`Jun 2024 – Aug 2024`, Agra · Internship · Swachh Survekshan 2024)
-   - Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024, supporting social media, digital communication, and field operations.
-   - Handled Bulk Waste Generator (BWG) monitoring and compliance, including field data collection, stakeholder coordination, and tracking implementation.
-   - Contributed to awareness campaigns, digital communication, and social media outreach for large-scale civic execution.
-5. **Self-Initiated | Remote — Initiator – The Helping App** (`Aug 2023 – May 2024`, Dayal Bagh · Peer-to-Peer Academic Support Platform)
-   - Built and launched a student-focused platform (app + website) connecting students needing help with projects and other needs with peers willing to help.
-   - Onboarded 20+ student providers and supported 150+ students seeking academic and college-related assistance.
-   - Identified student pain points, defined core use cases, and led execution from concept to launch.
-6. **Internshala — Campus Ambassador** (`Oct 2023 – Dec 2023`, Agra, Uttar Pradesh, India · Internship)
-   - Promoted Internshala on campus through targeted student promotional activities.
-   - Drove campus awareness and student outreach for Internshala programs.
-7. **National Service Scheme (NSS) · Muskurahat · Rekart — Student Volunteer** (`Dec 2022 – Present`, Agra, India · Volunteering · Social Services)
-   - Active contributor across social services, education, and sustainability volunteering initiatives.
-   - Student Volunteer with National Service Scheme (NSS) since Dec 2022 alongside Muskurahat Foundation and Rekart Waste Campaigns.
+### GradRight Inc. — Product Intern (Jun 2026 – Present)
+- Type: Internship · Higher Education
+- Problem: Class 11–12 students rely heavily on YouTube and static web information. They feel influenced more than in charge of their college decision.
+- What I built / did: Building the UG decision layer — research, community, and Graddie (its AI part), which gives qualitative and factual college data and matches colleges to a student's personality.
+- Research, community, and Graddie (the AI part of the UG decision layer).
+- Link: https://www.linkedin.com/company/gradright/
 
-## Projects (Grid Order After Pinned GradRight)
+### CuriousPi — Project Initiator · Team Lead (Sep 2025 – Present)
+- Type: Startup · Not counted in 20 months
+- Problem: Content like Cocomelon, consumed at a high-neuroplasticity age, was dulling students' curiosity (our thesis).
+- What I built / did: 5-week one-on-one sessions to spark creativity and curiosity. Launched a tutor-finding platform first to reach households through tutors who can also sell the program.
+- Leading an 8-member team.
+- AI tracking of how curiosity changes is planned, not built yet.
+- Link: https://www.linkedin.com/company/curiouspi/
 
-### 1. Compost360 — Smart Compost Monitoring System (`2024–2025` · 3rd Prize · ₹10K)
-- Page: `projects/compost360/`
-- Summary: An on-site ESP32 and Python device that tracks composting and alerts urban local bodies on improper treatment.
-- Problem: Bulk Waste Generators (BWGs) must legally treat their organic waste, but often don't, and urban local bodies lack an effective way to check.
-- My role: Hardware and software builder, and mentor to two school students who co-presented the project at Anveshna Regional Event.
-- What I did:
-  - Built a small on-site monitoring device using ESP32 and Python to track composting conditions over time.
-  - Designed the system so it can alert the urban local body when composting isn't being done properly.
-  - Mentored two school students on the engineering project to co-present it at Anveshna Regional Event (Agastya International Foundation & Synopsys).
-- Result:
-  - Built a working hardware + software prototype tracking composting conditions in real time with ESP32 & Python.
-  - Won 3rd Prize (₹10,000) at Anveshna Regional Event — Agastya International Foundation & Synopsys (30 Jan 2025).
-- Skills: ESP32, Python, Hardware + Software Prototyping, Civic Compliance, Mentoring, Sustainability
-- Proof link: Compost360 on GitHub — https://github.com/TheVee7/Compost360
-- Media (photo): Prototype photograph of the Compost360 on-site hardware device held in hand. The white enclosure is labeled "Compost360 — Revolutionizing waste management" with icons for Cloud storage, Powered by Python, and Wifi Connectivity, plus USB power and sensor jumper leads.
-- Media (photo): Award ceremony photograph from Anveshna Regional Event (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows Varun, teammates, and two mentored school students holding a cheque made out to "Compost 360: Revolutionizing Waste Management" for 3rd Prize, ₹10,000/-.
-- Media (photo): Media interview photograph from Anveshna 2025 showing Varun speaking into microphones from GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN in front of the Anveshna "Bridges to Innovation" backdrop.
+### Plantables® — Research & Development Intern (Aug 2024 – Aug 2025)
+- Type: Internship · Sustainability Startup
+- Problem: Early sustainability ideas needed fast testing, SOPs, and tracking under tight resources.
+- What I built / did: Ran 10+ R&D initiatives, built MVP eco-product prototypes (recycled paper, eco-incense, 3D-printed moulds), wrote SOPs, and accounted carbon emissions.
+- Led 10+ R&D projects in material innovation and process improvement.
+- Carbon accounting: 8,188 kg CO2e quantified for one large event.
+- Wrote SOPs, workflow systems, and digital tracking.
+- Link: https://www.linkedin.com/company/plantables/
 
-### 2. Chess Lens — AI Chess Game Analyser (`Oct 2026` · Open Source)
-- Page: `projects/chess-lens/`
-- Summary: A free, open-source Android app combining offline Stockfish with Gemini coaching for unlimited game reviews.
-- Problem: Free Chess.com users get only one game review a day, and raw engine numbers are hard for new to intermediate players to understand.
-- My role: Creator and solo builder (open source under GPL-3.0).
-- What I did:
-  - Built an open-source Flutter/Android app integrating the offline Stockfish 16 engine for unlimited local game analysis.
-  - Added a Google Gemini API coaching layer to explain missed moves and improvements in a plain human tone.
-  - Supported PGN import/sharing, move-by-move replay, accuracy summaries, and momentum charts.
-- Result:
-  - Unlimited free game reviews with on-device Stockfish analysis and no account required.
-  - Open-sourced on GitHub under GPL-3.0 with Android APK release workflow.
-- Skills: Product Design, Stockfish, Gemini API, Flutter / Dart, Android Development, Open Source
-- Proof link: Chess-lens on GitHub — https://github.com/TheVee7/Chess-lens
-- Proof link: Releases (APK) — https://github.com/TheVee7/Chess-lens/releases
-- Media (illustration): Chess Lens project icon artwork: a 3D white chess pawn wearing black glasses on a dark green background (brand icon, not an in-app screenshot).
+### Samvedna Development Society (with Agra Nagar Nigam) — Project Intern (Jun 2024 – Aug 2024)
+- Type: Internship · Swachh Survekshan 2024
+- Problem: City bodies had to track whether bulk waste generators were actually complying with waste rules.
+- What I built / did: Handled field data collection, stakeholder coordination, compliance tracking, and digital communication.
+- Tracked bulk waste generator compliance in the field.
+- Supported awareness campaigns and digital communication for Swachh Survekshan 2024.
+- Note: Here I tracked bulk waste generators. Compost360 tackles the same gap.
 
-### 3. CuriousPi — EdTech Startup (`2025–Present` · MBA Project)
-- Page: `projects/curiouspi/`
-- Summary: An 8-member MBA EdTech project exploring 5-week 1-on-1 sessions to spark curiosity instead of memorization.
-- Problem: Content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity (our thesis).
-- My role: Project Initiator and Team Lead, leading an 8-member team.
-- What I did:
-  - Designed an offering centered on 5-week one-on-one sessions to spark creativity and curiosity.
-  - Chose a tutor-first go-to-market: launched a tutor-finding platform first to reach households through tutors who can also sell the program.
-  - Shaped the tutor discovery experience to prioritize student–tutor alignment over random selection.
-  - Applied MBA frameworks across product decisions, competitive positioning, market research, website development, and team execution.
-- Result:
-  - Leading an 8-member team turning the thesis into a functional EdTech platform.
-  - Continuously testing visibility, usability, and early user engagement.
-- Planned (not yet built):
-  - Planned (not yet built): AI tracking of how a student's curiosity changes over time.
-- Skills: Product Management, Go-to-Market Strategy, Market Research, Team Leadership, EdTech, Website Dev
-- Proof link: CuriousPi on LinkedIn — https://www.linkedin.com/company/curiouspi/
+### The Helping App — Initiator (Aug 2023 – May 2024)
+- Type: Self-initiated · Peer Support Platform
+- Summary: Built and launched an app and website where students find peer help. 150+ supported, 20+ providers.
 
-### 4. Pakistan E-Commerce Analytics (Practice Project) (`2026` · Practice Project)
-- Page: `projects/data-analytics/`
-- Summary: A practice analysis of 585K Kaggle e-commerce orders across SQL, Excel, Python, and Power BI.
-- Problem: Despite 585K orders, overall completion rate is only 53.28% — leaving ~47% of orders uncompleted (~₨3.39B in Pakistani Rupees).
+### Internshala — Campus Ambassador (Oct 2023 – Dec 2023)
+- Type: Internship
+- Summary: Promoted Internshala on campus through student outreach activities.
+
+### National Service Scheme (NSS) · Muskurahat · Rekart — Student Volunteer (Dec 2022 – Present)
+- Type: Volunteering
+- Summary: Community engagement and environmental awareness drives.
+
+## Projects
+
+### Compost360 — Smart Compost Monitoring System (2024–2025 · 3rd Prize, Anveshna regional)
+- URL: projects/compost360/
+- Summary: An on-site ESP32 and Python device that tracks composting and can alert the city body when it isn't done properly.
+- Problem: Bulk waste generators must legally treat their organic waste, but often don't. City bodies lack an effective way to check.
+- My role: Hardware and software builder. I mentored two school students who co-presented the project at Anveshna regional.
+- Did: Built a small on-site device using ESP32 and Python to track composting over time.
+- Did: Designed it so it can alert the urban local body when composting isn't done properly.
+- Did: Mentored two school students to co-present the project at Anveshna regional (Agastya International Foundation & Synopsys).
+- Result: Built a working hardware and software prototype.
+- Result: 3rd Prize at Anveshna regional (Jan 2025).
+- Link: Compost360 on GitHub — https://github.com/TheVee7/Compost360
+- Media (photo): Compost360 hardware device prototype held in hand. The white enclosure is labeled Cloud storage, Powered by Python, and Wifi Connectivity, with USB power and sensor jumper leads.
+- Media (photo): Award ceremony photo from Anveshna regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred).
+- Media (photo): Media interview photo from Anveshna 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones.
+
+### CuriousPi — EdTech Startup (Sep 2025–Present · Testing 5-week sessions)
+- URL: projects/curiouspi/
+- Summary: An MBA EdTech startup testing 5-week one-on-one sessions to keep children curious. Not counted in my ~20 months of experience.
+- Problem: Content like Cocomelon, consumed at a high-neuroplasticity age, was dulling curiosity (our thesis).
+- My role: Project Initiator and Team Lead of an 8-member team.
+- Did: Designed 5-week one-on-one sessions to spark creativity and curiosity.
+- Did: Launched a tutor-finding platform first to reach households through tutors who can also sell the program.
+- Did: Worked on student–tutor alignment, market research, website development, and team execution.
+- Result: Leading an 8-member team testing early visibility, usability, and engagement.
+- Planned: Planned, not built: AI tracking of how a student's curiosity changes over time.
+- Link: CuriousPi on LinkedIn — https://www.linkedin.com/company/curiouspi/
+
+### Chess Lens — AI Chess Game Analyser (Oct 2026 · Open source)
+- URL: projects/chess-lens/
+- Summary: A free, open-source Android app for unlimited chess game reviews using Stockfish and Gemini.
+- Problem: Free Chess.com users get only one game review a day, and raw engine numbers are hard for new to intermediate players to read.
+- My role: Creator and solo builder (GPL-3.0).
+- Did: Built a Flutter/Android app integrating the offline Stockfish 16 engine for unlimited local analysis.
+- Did: Added a Gemini API layer to explain missed moves in plain English.
+- Did: Added PGN import/share, move-by-move replay, accuracy summaries, and momentum charts.
+- Result: Unlimited free game reviews on-device with no account needed.
+- Result: Open-sourced on GitHub under GPL-3.0.
+- Link: Chess-lens on GitHub — https://github.com/TheVee7/Chess-lens
+- Link: Releases (APK) — https://github.com/TheVee7/Chess-lens/releases
+- Media (illustration): Chess Lens brand icon (not an in-app screenshot).
+
+### E-commerce Analysis (Practice Project) (2026 · Practice project)
+- URL: projects/data-analytics/
+- Summary: Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.
+- Problem: On this Kaggle dataset from Pakistan, only 53.28% of 585K orders completed, leaving ~PKR 3.39B in uncompleted order value.
 - My role: Solo analyst (practice project).
-- What I did:
-  - Cleaned the Kaggle dataset in Excel (missing values and price/discount/total inconsistencies).
-  - Queried completion rates, order status revenue, category conversion, repeat vs. one-time buyers, discount buckets, and payment methods in MySQL (SQL CODE.sql).
-  - Built supporting analysis in Python (Pandas, Matplotlib) and interactive visuals in Power BI.
-  - Summarized findings and business recommendations in a 12-slide presentation deck on GitHub.
-- Result:
-  - Verified from deck & charts: 585K orders, 115,327 customers, 15 categories, 18 payment methods, ₨1.64B completed revenue (Complete ₨1.19B + Received ₨446.2M + Closed ₨3.8M), and 53.28% overall completion rate.
-  - Order status breakdown (deck pie chart): Complete 233.7K (39.98%), Canceled 201.25K (34.43%), Received 77.29K (13.22%), Refunded 67.58K (11.56%), other small statuses 2.86K (0.49%).
-  - Revenue leakage (non-completed orders): ~₨3.39B total (Canceled ₨2.91B, Refunded ₨453.1M, plus smaller pending/hold/fraud statuses).
-  - Discount buckets vs. completion rate: 0% → 54.12% | 1–10% → 45.79% | 10–20% → 54.25% | 20%+ → 56.53%.
-  - Mobiles & Tablets: highest completed revenue (₨624.5M) with 43% completion rate (~8 pts below ~51% category average; deck estimates ~₨115M–₨120M unlock if lifted to average).
-  - Payment methods: methods below 50% completion rate (incl. Jazz Wallet 48%, Internet Banking 34%, Easypay 33%, Payaxis 32%, Bank Alfalah 25%, UBL Credit Card 22%, APG 19%, My Gateway 2%) account for ₨3.34B in uncompleted orders; COD is 71%.
-- Skills: SQL (MySQL), Python (Pandas, Matplotlib), Power BI, Excel, Business Analysis, Data Visualisation
-- Proof link: GitHub Repo (PPTX + SQL + README) — https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project
-- Proof link: Power BI Dashboard (from repo README) — https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK
+- Did: Cleaned the Kaggle dataset in Excel (missing values and price, discount, and total checks).
+- Did: Queried completion rates, order status totals, categories, repeat buyers, discount buckets, and payment methods in MySQL.
+- Did: Used Python (Pandas, Matplotlib) and Power BI to build charts and a 12-slide presentation on GitHub.
+- Result: 585K orders, 115,327 customers, 15 categories, 18 payment methods, PKR 1.64B completed order value, 53.28% completion rate.
+- Result: Uncompleted order value: ~PKR 3.39B (Canceled PKR 2.91B, Refunded PKR 453.1M, plus smaller statuses).
+- Result: Status counts (deck chart): Complete 233.7K (39.98%), Canceled 201.25K (34.43%), Received 77.29K (13.22%), Refunded 67.58K (11.56%), other 2.86K (0.49%).
+- Result: Discount buckets vs completion rate: 0% → 54.12% | 1–10% → 45.79% | 10–20% → 54.25% | 20%+ → 56.53%.
+- Result: Mobiles & Tablets: PKR 624.5M completed order value at 43% completion (~8 pts below ~51% category average; deck estimates PKR 115M–120M upside if lifted to average).
+- Result: Payment methods below 50% completion (incl. Jazz Wallet 48%, Internet Banking 34%, Easypay 33%, Payaxis 32%, Bank Alfalah 25%, UBL Credit Card 22%, APG 19%, My Gateway 2%) account for PKR 3.34B in uncompleted order value. COD is 71%.
+- Link: GitHub Repo (PPTX + SQL + README) — https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project
+- Link: Power BI Dashboard — https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK
 
-### 5. MotionAI — Python Task Assistant (`2024` · Hobby Project)
-- Page: `projects/motion-ai/`
-- Summary: A hobby Python assistant automating everyday search, note-taking, and music tasks.
+### The Helping App — Peer Support Platform (2023–2024 · Launched)
+- URL: projects/the-helping-app/
+- Summary: App and website where students find peer help with projects and college needs. 150+ supported, 20+ providers.
+- Problem: Students needed a trusted place to find help with projects and other college needs.
+- My role: Initiator — ideation, core use cases, and launch.
+- Did: Identified student needs and defined core use cases.
+- Did: Built and launched an app and website matching students with peers who could help.
+- Did: Onboarded student providers.
+- Result: 150+ students supported.
+- Result: 20+ student providers onboarded.
+- Link: web-app- on GitHub — https://github.com/TheVee7/web-app-
+
+### Second Chance — Awareness Programme (2023–2024 · Ended)
+- URL: projects/second-chance/
+- Summary: First-year B.Voc campaign against campus littering: bottle deposits for café coupons, 3 cafés, 500+ combined reach.
+- Problem: Littering, low waste awareness, and gaps in waste management on campus.
+- My role: Campaign initiator and lead, with teammates Anushka and Chandra Kant (faculty co-ordinator: Prof Soami P. Satsangee).
+- Did: Ran online awareness campaigns and built the campaign website.
+- Did: Ran Punar Nirman (पुनर्निर्माण): deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and get a discount coupon by phone.
+- Did: Partnered with 3 cafés for the discounts.
+- Result: 500+ combined reach across blog views and platforms (not 500 students).
+- Result: 3 partner cafés.
+- Result: Ended after the college fully banned mobile phones and reach dropped.
+- Link: Second Chance Website — https://secondchancedei.wixsite.com/secondchance
+- Media (photo): Printed campus poster for Second Chance showing News and Updates, Blogs and Articles, Video and Media, Interactive Campaigns, Online Store, the Punar Nirman flow (5 bottles within 10 days for discount coupons), Instagram @secondchance.dei, email secondchance.dei@gmail.com, team (Varun, Anushka, Chandrakant), and co-ordinator Prof Soami P. Satsangee.
+
+## Other projects
+
+### BamBeats — Sustainable E-Waste Speakers (Aug–Dec 2024 · Completed)
+- URL: projects/bambeats/
+- Summary: Eco-friendly speakers made from recycled speakers and locally sourced bamboo.
+- Problem: Many repairable speakers end up as waste.
+- My role: Product and operations: testing, procurement, and vendor communication.
+- Did: Built eco-friendly speakers using recycled speakers and locally sourced bamboo without virgin materials.
+- Did: Handled testing, procurement, and vendor communication.
+- Result: Built working speakers without virgin materials.
+- Link: BamBeat on GitHub — https://github.com/TheVee7/BamBeat
+
+### MotionAI — Python Task Assistant (2024 · Hobby project)
+- URL: projects/motion-ai/
+- Summary: Hobby Python assistant automating daily search, notes, and music tasks.
 - Problem: Switching between everyday tools for quick searches, notes, and music adds small daily friction.
 - My role: Solo builder (hobby project).
-- What I did:
-  - Built a personalized Python AI assistant with custom features to automate search, notes, and music tasks.
-- Result:
-  - Automated daily search, note-taking, and music workflows in Python.
-- Skills: Python, AI Automation, Custom Workflows
-- Proof link: AI-assistant-Motion-AI- on GitHub — https://github.com/TheVee7/AI-assistant-Motion-AI-
+- Did: Built a personalized Python AI assistant to automate search, notes, and music tasks.
+- Result: Automated daily search, note-taking, and music workflows in Python.
+- Link: AI-assistant-Motion-AI- on GitHub — https://github.com/TheVee7/AI-assistant-Motion-AI-
 
-### 6. The Helping App — Peer Support Platform (`2023–2024` · Launched)
-- Page: `projects/the-helping-app/`
-- Summary: A self-initiated app and website connecting students needing project help with peer providers.
-- Problem: Students needed a trusted, easy way to get help with projects and other academic or college-related needs from peers.
-- My role: Initiator — handled ideation, core use cases, and execution from concept to launch.
-- What I did:
-  - Identified student pain points and defined core use cases for peer-to-peer help.
-  - Built and launched an app and website connecting students seeking help with peer providers.
-  - Onboarded student providers and supported early adoption.
-- Result:
-  - Onboarded 20+ student providers.
-  - Supported 150+ students seeking help with projects and other academic or college needs.
-- Skills: Product Ideation, User Research, App + Web Launch, Execution
-- Proof link: web-app- on GitHub — https://github.com/TheVee7/web-app-
+## Education
 
-### 7. BamBeats — Sustainable E-Waste Speakers (`Aug–Dec 2024` · Completed)
-- Page: `projects/bambeats/`
-- Summary: Eco-friendly speakers built using recycled speakers and locally sourced bamboo without virgin materials.
-- Problem: Many repairable speakers end up as waste.
-- My role: Product and operations — handled testing, procurement, and vendor communication.
-- What I did:
-  - Built eco-friendly speakers using recycled speakers and locally sourced bamboo without virgin materials.
-  - Managed component testing, procurement, and vendor communication.
-- Result:
-  - Produced functional eco-friendly speaker systems using recycled speakers and locally sourced bamboo without virgin materials.
-- Skills: Circular Design, Testing, Procurement, Vendor Ops, Sustainability
-- Proof link: BamBeat on GitHub — https://github.com/TheVee7/BamBeat
+- MBA — General Management, Dayalbagh Educational Institute (D.E.I.), Agra (Aug 2025 – May 2027) · 8.9/10 GPA (Module-1) · Top 5 in batch
+- B.Voc - Waste Management & Water Sanitation, Dayalbagh Educational Institute (D.E.I.), Agra (Jul 2022 – May 2025) · 8.6/10 CGPA · Director's Medal
+- Advance Excel Modular Course, Dayalbagh Educational Institute (D.E.I.) (Apr 2026 – Completed) · Certificate
 
-### 8. Second Chance — Awareness Programme (`2023–2024 (B.Voc Yr 1)` · Ended)
-- Page: `projects/second-chance/`
-- Summary: A first-year B.Voc awareness programme tackling campus littering with Punar Nirman QR bottle rewards.
-- Problem: Littering, low waste awareness, and gaps in waste management among students.
-- My role: Campaign initiator and lead (with teammates Anushka and Chandra Kant; faculty co-ordinator: Prof Soami P. Satsangee).
-- What I did:
-  - Ran online awareness campaigns and built the campaign website (News & Updates, Blogs & Articles, Video & Media, Interactive Campaigns, and an online recycled-products store).
-  - Ran Punar Nirman (पुनर्निर्माण): deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and receive a discount coupon by phone.
-  - Partnered with 3 cafés to offer discounts on those coupons.
-- Result:
-  - 500+ reach, combining blog views and audiences across platforms.
-  - Partnered with 3 cafés for discount coupons.
-  - Ended after the college fully banned mobile phones and reach dropped.
-- Skills: Campaign Strategy, Digital Outreach, Partnerships, Sustainability
-- Proof link: Second Chance Website (Wix) — https://secondchancedei.wixsite.com/secondchance
-- Media (photo): Photograph of the printed Second Chance poster displayed at D.E.I. Shows five initiative pillars (News and Updates, Blogs and Articles, Video and Media featuring DEI EM Solutions, Waste Bottle Collection Campaign, and an Online Store selling recycled planters), the Punar Nirman (पुनर्निर्माण) QR-code flow (scan QR on dustbins, provide 5 bottles within 10 days, receive discount coupons), Instagram handle @secondchance.dei, email secondchance.dei@gmail.com, team (Varun, Anushka, Chandrakant — B.Voc Waste Management and Water Sanitation), and co-ordinator Prof Soami P. Satsangee.
+## Awards and competitions
 
-## Education & Certifications
-
-1. **Dayalbagh Educational Institute (D.E.I.), Agra** — MBA – General Management (`Aug 2025 – May 2027`) | CGPA: 8.9/10 (Module-1) · Top 5 in Batch
-2. **Dayalbagh Educational Institute (D.E.I.), Agra** — B.Voc – Waste Management & Water Sanitation (`Jul 2022 – May 2025`) | CGPA: 8.6/10 · Director's Medalist
-3. **Dayalbagh Educational Institute (D.E.I.)** — Advance Excel Modular Course (`Apr 2026 – Completed`) | Certificate
-
-## Awards & Competitions
-
-- **Director's Medal** — Dayalbagh Educational Institute (D.E.I.), Agra (`Apr 2026 (B.Voc '25)`): Awarded the Director's Medal for securing the highest grade points in Bachelor's (B.Voc – Waste Management & Water Sanitation, CGPA 8.6/10).
-- **Top 5 in Batch — MBA General Management** — Dayalbagh Educational Institute (D.E.I.), Agra (`2025–2027`): Ranked among the Top 5 students in the MBA – General Management batch with an 8.9/10 GPA (up to Module-1).
-- **Winner · Rank 1** — SimXStrat Case Study Competition, IIT Delhi (TRYST '26) (`Mar 2026`): Secured Rank 1 in SimXStrat, a case study competition hosted at IIT Delhi challenging participants to develop and present strategic solutions to real-world business scenarios.
-- **National Finalist** — Shri Ram Crisis Maina, History & Political Science Society, SRCC (`Mar 2026`): Analysed the LPG crisis in a national crisis management competition at SRCC, exploring government decision-making and policy formation during critical situations.
-- **2nd Rank** — Poster Presentation — Dialogue on Entrepreneurship, AWE & Dayalbagh Educational Institute (`Nov 2025`): Presented a business concept in poster format, earning second place and receiving the Director Sir's distinguished attention.
-- **3rd Prize · ₹10,000** — Anveshna Regional Event, Agastya International Foundation & Synopsys (`30 Jan 2025`): Ranked 3rd (₹10,000 prize) for "Compost 360: Revolutionizing Waste Management" — mentored two school students to present the engineering project alongside us.
-- **Qualified** — Cause 2025, CMR University (`Apr 2025`): Qualified for Cause 2025 among 8,000+ students from 13 countries.
-- **2nd Position** — English Debate (Intra-faculty), Dayalbagh Educational Institute (D.E.I.) (`Mar 2025`): Secured 2nd position in the intra-faculty English Debate at Dayalbagh Educational Institute.
+- Director's Medal — Dayalbagh Educational Institute (D.E.I.), Agra (Apr 2026): Awarded for securing the highest grade points in B.Voc - Waste Management & Water Sanitation (CGPA 8.6/10).
+- Top 5 in batch — MBA — Dayalbagh Educational Institute (D.E.I.), Agra (2025–2027): Top 5 in MBA General Management (8.9/10 GPA up to Module-1).
+- Winner — SimXStrat case competition, IIT Delhi (TRYST '26) (Mar 2026): Rank 1 in SimXStrat at IIT Delhi, solving a real business case and presenting strategy.
+- National Finalist — Shri Ram Crisis Maina, SRCC (Mar 2026): Analysed the LPG crisis and government policy decisions in a crisis management competition at SRCC.
+- 2nd — Poster presentation on entrepreneurship, AWE & Dayalbagh Educational Institute (Nov 2025): Presented a business concept in poster format and placed 2nd.
+- 3rd Prize — Anveshna regional, Agastya International Foundation & Synopsys (30 Jan 2025): 3rd Prize for Compost360. I mentored two school students who co-presented the project with us.
+- Qualified — Cause 2025, CMR University (Apr 2025): Qualified among 8,000+ students from 13 countries.
+- 2nd — Intra-faculty English debate, Dayalbagh Educational Institute (D.E.I.) (Mar 2025): Placed 2nd in the intra-faculty English debate at D.E.I.
 
 ## Skills
 
-- **Product & Strategy**: Product Management, Product Incubation, User Research, Qualitative Research, Market Research, Strategic Planning, Operations Management, Process Optimisation, Sustainability
-- **Programming, AI & Tools**: Python (Pandas, NumPy, Matplotlib), Artificial Intelligence (AI), Vibe Coding, Android Development, MySQL / SQL, Power BI, Advanced Excel & Google Sheets, Jupyter & Flask, Git / GitHub, MS Office Suite & Canva
-- **Analytics & Growth**: Data Analysis & Business Analysis, EDA & Statistical Analysis, Data Visualisation & Dashboarding, RFM Segmentation, A/B Testing, Marketing & Meta Ads, Social Media
-- **Core Competencies**: Analytical Thinking, Structured Problem-Solving, Stakeholder Communication, Team Leadership & Mentoring
+- Product: Product Management, User Research, Market Research, Go-to-Market, SOPs & Operations, Stakeholder Coordination
+- Data: SQL (MySQL), Python (Pandas, Matplotlib), Power BI, Advanced Excel, Carbon Accounting, Business Analysis
+- Build: AI & Gemini API, Stockfish, ESP32 & Hardware Prototyping, Flutter / Android, Git / GitHub, Web Prototyping

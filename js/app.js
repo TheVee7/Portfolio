@@ -95,19 +95,18 @@
     } else {
       imgEl.hidden = true;
       solidEl.hidden = false;
-      solidEl.classList.toggle("is-accent", post.coverKind === "accent");
-      document.getElementById("post-modal-solid-title").textContent = post.shortTitle;
-      document.getElementById("post-modal-solid-problem").textContent = post.problemShort;
+      solidEl.style.background = post.color || "#1F4FD8";
+      document.getElementById("post-modal-solid-title").textContent = post.title;
+      document.getElementById("post-modal-solid-problem").textContent = post.problemLine;
     }
 
     document.getElementById("post-modal-subtitle").textContent = post.subtitle || "";
-    document.getElementById("post-modal-title").textContent = post.title || post.shortTitle;
+    document.getElementById("post-modal-title").textContent = post.title;
 
-    // Caption order: one-line summary, Problem, My role, What I did, Result, links. No boxes or pills.
+    // Caption order: one-line summary, Problem, What I did, Result, allowed story link, links.
     const parts = [];
     if (post.summary) parts.push("<p>" + esc(post.summary) + "</p>");
     if (post.problem) parts.push("<p><strong>Problem</strong><br>" + esc(post.problem) + "</p>");
-    if (post.role) parts.push("<p><strong>My role</strong><br>" + esc(post.role) + "</p>");
     if (Array.isArray(post.whatIDid) && post.whatIDid.length) {
       parts.push("<p><strong>What I did</strong></p>");
       if (post.whatIDid.length === 1) {
@@ -125,11 +124,14 @@
       }
     }
     if (Array.isArray(post.planned) && post.planned.length) {
-      parts.push("<p><strong>Planned (not yet built)</strong><br>" + esc(post.planned.join(" ")) + "</p>");
+      parts.push("<p><strong>Planned (not built)</strong><br>" + esc(post.planned.join(" ")) + "</p>");
+    }
+    if (post.storyNote) {
+      parts.push("<p>" + esc(post.storyNote) + "</p>");
     }
 
     const links = [];
-    (Array.isArray(post.proofLinks) ? post.proofLinks : []).forEach((pl) => {
+    (Array.isArray(post.links) ? post.links : []).forEach((pl) => {
       const url = window.PortfolioData.safeUrl(pl.url);
       if (url) {
         links.push('<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(pl.label) + "</a>");
@@ -149,7 +151,7 @@
       csLink.hidden = true;
     }
 
-    document.getElementById("post-message-btn").dataset.conv = post.conversationId || "conv-intro";
+    document.getElementById("post-message-btn").dataset.conv = post.conversationId || "conv-about";
   }
 
   function openPostModal(index, pushHistory = true) {
@@ -224,9 +226,9 @@
     const index = [];
     state.data.posts.forEach((p, idx) => {
       index.push({
-        title: p.shortTitle,
-        sub: p.problemShort || p.subtitle,
-        keys: [p.title, p.shortTitle, p.problemShort, p.summary, p.problem].join(" ").toLowerCase(),
+        title: p.title,
+        sub: p.problemLine || p.subtitle,
+        keys: [p.title, p.problemLine, p.summary, p.problem].join(" ").toLowerCase(),
         run: () => openPostModal(idx, true)
       });
     });
@@ -238,12 +240,12 @@
         run: () => switchTab("experience")
       });
     });
-    (state.data.skills.categories || []).forEach((cat) => {
-      (cat.items || []).forEach((sk) => {
+    (state.data.skills.groups || []).forEach((g) => {
+      (g.items || []).forEach((sk) => {
         index.push({
-          title: sk.name,
-          sub: "Skill · " + cat.name,
-          keys: (sk.name + " " + cat.name).toLowerCase(),
+          title: sk,
+          sub: "Skill · " + g.name,
+          keys: (sk + " " + g.name).toLowerCase(),
           run: () => switchTab("about")
         });
       });
@@ -353,6 +355,9 @@
           const btn = document.querySelector('.highlight-btn[data-deck-id="' + deckId + '"]');
           if (btn) btn.classList.add("is-seen");
         },
+        onOpenDm: (dmId) => {
+          window.PortfolioMessages.openThread(dmId);
+        },
         onCloseHash: restoreTabHash
       });
 
@@ -392,7 +397,7 @@
       });
 
       document.getElementById("post-message-btn").addEventListener("click", (e) => {
-        const convId = e.currentTarget.dataset.conv || "conv-intro";
+        const convId = e.currentTarget.dataset.conv || "conv-about";
         closePostModal(true);
         window.PortfolioMessages.openThread(convId);
       });

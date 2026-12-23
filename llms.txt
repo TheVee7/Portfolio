@@ -1,49 +1,25 @@
-# Varun Dev Sharma — Portfolio
+# Varun Dev Sharma | Product & Analytics
 
-> Varun Dev Sharma | Product & Analytics. Built as an Instagram-inspired portfolio for humans with complete raw HTML, per-project static pages, JSON source of truth, and plain-text context for AI agents.
+> I turn messy problems into products. Story arc: campus waste -> city waste -> sustainability startup -> MBA and products -> helping students choose colleges.
 
 No JavaScript is required to read any page on this site.
 
-## Recommended Agent Read Order
+## Primary Projects
 
-1. Read [llms-full.txt](llms-full.txt) for a complete, single-file plain-text summary.
-2. Open individual static case studies under [projects/](projects/).
-3. Fetch `data/*.json` for structured fields, dates, IDs, and cross-references.
+- [Compost360 — Smart Compost Monitoring System](projects/compost360/): An on-site ESP32 and Python device that tracks composting and can alert the city body when it isn't done properly.
+- [CuriousPi — EdTech Startup](projects/curiouspi/): An MBA EdTech startup testing 5-week one-on-one sessions to keep children curious. Not counted in my ~20 months of experience.
+- [Chess Lens — AI Chess Game Analyser](projects/chess-lens/): A free, open-source Android app for unlimited chess game reviews using Stockfish and Gemini.
+- [E-commerce Analysis (Practice Project)](projects/data-analytics/): Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.
+- [The Helping App — Peer Support Platform](projects/the-helping-app/): App and website where students find peer help with projects and college needs. 150+ supported, 20+ providers.
+- [Second Chance — Awareness Programme](projects/second-chance/): First-year B.Voc campaign against campus littering: bottle deposits for café coupons, 3 cafés, 500+ combined reach.
 
-## Project Case Studies (Grid Order)
+## Other projects
 
-1. GradRight (Graddie) — current role, summarized in [experience.json](data/experience.json).
-- [Compost360 — Smart Compost Monitoring System](projects/compost360/): An on-site ESP32 and Python device that tracks composting and alerts urban local bodies on improper treatment.
-- [Chess Lens — AI Chess Game Analyser](projects/chess-lens/): A free, open-source Android app combining offline Stockfish with Gemini coaching for unlimited game reviews.
-- [CuriousPi — EdTech Startup](projects/curiouspi/): An 8-member MBA EdTech project exploring 5-week 1-on-1 sessions to spark curiosity instead of memorization.
-- [Pakistan E-Commerce Analytics (Practice Project)](projects/data-analytics/): A practice analysis of 585K Kaggle e-commerce orders across SQL, Excel, Python, and Power BI.
-- [MotionAI — Python Task Assistant](projects/motion-ai/): A hobby Python assistant automating everyday search, note-taking, and music tasks.
-- [The Helping App — Peer Support Platform](projects/the-helping-app/): A self-initiated app and website connecting students needing project help with peer providers.
-- [BamBeats — Sustainable E-Waste Speakers](projects/bambeats/): Eco-friendly speakers built using recycled speakers and locally sourced bamboo without virgin materials.
-- [Second Chance — Awareness Programme](projects/second-chance/): A first-year B.Voc awareness programme tackling campus littering with Punar Nirman QR bottle rewards.
+- [BamBeats — Sustainable E-Waste Speakers](projects/bambeats/): Eco-friendly speakers made from recycled speakers and locally sourced bamboo.
+- [MotionAI — Python Task Assistant](projects/motion-ai/): Hobby Python assistant automating daily search, notes, and music tasks.
 
-## Structured Data (Single Source of Truth)
+## Files
 
-- [Profile](data/profile.json): Identity, bio, email (`varundevsharma.work@gmail.com`), LinkedIn, GitHub (`https://github.com/TheVee7`).
-- [Experience](data/experience.json): 7 roles — GradRight Inc. (Graddie), CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering.
-- [Projects](data/projects.json): 8 projects matching the 9-post grid order.
-- [Education](data/education.json): MBA & B.Voc at D.E.I., Agra, plus Advance Excel Modular Course.
-- [Achievements](data/achievements.json): Director's Medal, MBA Top 5 in Batch, and volunteering.
-- [Competitions](data/competitions.json): IIT Delhi SimXStrat Winner, SRCC National Finalist, AWE & DEI Poster Presentation (2nd Rank), Anveshna Regional Event (3rd Prize, ₹10,000), Cause 2025, and English Debate.
-- [Skills](data/skills.json): Skills across 4 categories.
-- [Conversations](data/conversations.json): Pre-written Q&A threads (not AI).
-
-## Key Visual Assets
-
-- [Profile portrait](assets/images/profile-photo.jpg)
-- [Director's Medal — 44th Convocation](assets/images/directors-medal-2026.jpg)
-- [Compost360 hardware prototype](assets/images/projects/compost360/compost360-device.jpg)
-- [Anveshna Regional Event award photo](assets/images/anveshna-2025.jpg)
-- [Anveshna 2025 press interview](assets/images/projects/compost360/anveshna-2025-interview.jpg)
-- [Chess Lens icon](assets/images/projects/chess-lens/chess-lens-icon.jpg)
-- [Second Chance initiative poster](assets/images/projects/second-chance/second-chance-poster.jpg)
-
-## Crawler Metadata
-
-- [sitemap.xml](sitemap.xml)
-- [robots.txt](robots.txt)
+- [llms-full.txt](llms-full.txt): Full plain-text context.
+- [sitemap.xml](sitemap.xml): XML sitemap.
+- [data/profile.json](data/profile.json), [experience.json](data/experience.json), [projects.json](data/projects.json), [education.json](data/education.json), [achievements.json](data/achievements.json), [competitions.json](data/competitions.json), [skills.json](data/skills.json), [conversations.json](data/conversations.json).

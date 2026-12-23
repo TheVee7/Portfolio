@@ -8,25 +8,24 @@
       "id": "ach-01",
       "title": "Director's Medal",
       "issuer": "Dayalbagh Educational Institute (D.E.I.), Agra",
-      "date": "Apr 2026 (B.Voc '25)",
+      "date": "Apr 2026",
       "category": "Academic Honor",
-      "summary": "Awarded the Director's Medal for securing the highest grade points in Bachelor's (B.Voc – Waste Management & Water Sanitation, CGPA 8.6/10).",
-      "metric": "Director's Medal",
-      "accentColor": "sunshine",
+      "summary": "Highest grade points in my B.Voc.",
+      "detail": "Awarded for securing the highest grade points in B.Voc - Waste Management & Water Sanitation (CGPA 8.6/10).",
       "image": "./assets/images/directors-medal-2026.jpg",
-      "conversationId": "conv-ach-01"
+      "color": "#C2412D",
+      "conversationId": "conv-awards"
     },
     {
       "id": "ach-02",
-      "title": "Top 5 in Batch — MBA General Management",
+      "title": "Top 5 in batch — MBA",
       "issuer": "Dayalbagh Educational Institute (D.E.I.), Agra",
       "date": "2025–2027",
       "category": "Academic Honor",
-      "summary": "Ranked among the Top 5 students in the MBA – General Management batch with an 8.9/10 GPA (up to Module-1).",
-      "metric": "GPA 8.9/10",
-      "accentColor": "lilac",
-      "image": "./assets/images/education-01.svg",
-      "conversationId": "conv-ach-01"
+      "summary": "Top 5 in MBA General Management (8.9/10 GPA up to Module-1).",
+      "image": "",
+      "color": "#6A3FC4",
+      "conversationId": "conv-awards"
     },
     {
       "id": "ach-03",
@@ -34,11 +33,10 @@
       "issuer": "National Service Scheme & Community Drives",
       "date": "Dec 2022 – Present",
       "category": "Volunteering",
-      "summary": "Social services, community engagement, and environmental awareness outreach through NSS (since Dec 2022), Muskurahat Foundation, and Rekart Waste Campaigns.",
-      "metric": "Social Services",
-      "accentColor": "mint",
-      "image": "./assets/images/project-04.svg",
-      "conversationId": "conv-ach-01"
+      "summary": "Community engagement and environmental awareness drives.",
+      "image": "",
+      "color": "#00796B",
+      "conversationId": "conv-awards"
     }
   ]
 }

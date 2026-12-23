@@ -1,253 +1,121 @@
 {
   "_meta": {
     "schema": "portfolio.conversations.v1",
-    "placeholder": false
+    "placeholder": false,
+    "instructions": "Pre-written answers only. No fake visitor messages. 2-3 tappable questions per topic sourced strictly from data/*.json."
   },
   "threads": [
     {
-      "id": "conv-intro",
-      "title": "Quick Intro",
-      "subtitle": "Builder · PM · Analytics",
-      "category": "Profile",
-      "accentColor": "coral",
-      "avatar": "./assets/images/profile-photo.jpg",
+      "id": "conv-about",
+      "title": "About Varun",
+      "subtitle": "How I work",
       "relatedType": "profile",
-      "relatedId": "profile",
-      "unread": true,
-      "messages": [
+      "qa": [
         {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Hey Varun! Give me the quick intro — what are you building right now?"
+          "q": "What do you do?",
+          "a": "I'm Varun. I turn messy problems into products. Right now I'm a Product Intern at GradRight, building its UG decision layer, and doing my MBA at DEI '27."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Hey! I'm Varun Dev Sharma — currently a Product Intern at GradRight Inc. (Gurugram) building Graddie, an AI decision layer for college selection, and pursuing my MBA at Dayalbagh Educational Institute (D.E.I.), Agra (8.9 GPA, Top 5 in Batch)."
+          "q": "How do you start a project?",
+          "a": "I start with the people: research first, then what to build. My toolkit is user research, data, AI, and hardware when needed."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "I also lead CuriousPi (an 8-member EdTech team), built Compost360 (Anveshna 3rd Prize) and Chess Lens, and bring sustainability R&D & analytics experience from Plantables® and my Director's Medal B.Voc degree."
-        },
-        {
-          "sender": "owner",
-          "type": "chips",
-          "time": "Now",
-          "label": "Focus areas",
-          "items": ["Product Management", "Analytics", "EdTech", "AI & Sustainability"]
-        },
-        {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Best way to reach you?"
-        },
-        {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
-            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259" },
-            { "label": "GitHub (@TheVee7)", "url": "https://github.com/TheVee7" },
-            { "label": "Email Varun", "url": "mailto:varundevsharma.work@gmail.com" }
+          "q": "How can I reach you?",
+          "a": "Email me at varundevsharma.work@gmail.com or connect on LinkedIn.",
+          "links": [
+            { "label": "Email", "url": "mailto:varundevsharma.work@gmail.com" },
+            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259" }
           ]
         }
       ]
     },
     {
-      "id": "conv-exp-00",
-      "title": "GradRight Inc.",
-      "subtitle": "Product Intern · Building Graddie",
-      "category": "Experience",
-      "accentColor": "cobalt",
-      "avatar": "./assets/images/gradright-01.svg",
+      "id": "conv-gradright",
+      "title": "GradRight",
+      "subtitle": "Product Intern · Jun 2026–now",
       "relatedType": "experience",
-      "relatedId": "exp-00",
-      "unread": true,
-      "messages": [
+      "qa": [
         {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "What problem are you solving at GradRight?"
+          "q": "What was the problem?",
+          "a": "Class 11–12 students rely heavily on YouTube and static web information. They feel influenced more than in charge of their college decision."
         },
         {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/gradright-01.svg",
-          "kicker": "JUN 2026 – PRESENT · GURUGRAM",
-          "title": "Product Intern @ GradRight Inc.",
-          "text": "Building Graddie — an AI decision layer for college selection."
+          "q": "What are you building?",
+          "a": "The UG decision layer: research, community, and Graddie, its AI part. Graddie gives qualitative and factual college data and matches colleges to a student's personality."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Problem: Class 11–12 students rely heavily on YouTube and static web information, and feel influenced more than in charge of their college decision."
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Building Graddie, an AI decision layer that gives qualitative and factual college data and matches colleges to the student's personality."
-        },
-        {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
+          "q": "Is there a link?",
+          "a": "Here is GradRight on LinkedIn.",
+          "links": [
             { "label": "GradRight on LinkedIn", "url": "https://www.linkedin.com/company/gradright/" }
           ]
         }
       ]
     },
     {
-      "id": "conv-proj-01",
-      "title": "CuriousPi",
-      "subtitle": "Team Lead · 8-member EdTech team",
-      "category": "PM / Startup",
-      "accentColor": "lilac",
-      "avatar": "./assets/images/project-01.svg",
-      "relatedType": "project",
-      "relatedId": "proj-01",
-      "unread": false,
-      "messages": [
-        {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Tell me more about CuriousPi!"
-        },
-        {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/project-01.svg",
-          "kicker": "SEP 2025 – PRESENT · EDTECH PROJECT",
-          "title": "CuriousPi — Project Initiator & Team Lead",
-          "text": "5-week 1-on-1 curiosity sessions with a tutor-first go-to-market."
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Our thesis: content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity. We offer 5-week one-on-one sessions to spark creativity and curiosity."
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Go-to-market: we launched a tutor-finding platform first to reach households through tutors who can also sell the program. Planned (not yet built): AI tracking of how curiosity changes."
-        },
-        {
-          "sender": "owner",
-          "type": "metrics",
-          "time": "Now",
-          "items": [
-            { "value": "8", "label": "Team Members" },
-            { "value": "5-Week", "label": "1-on-1 Sessions" }
-          ]
-        },
-        {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
-            { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "conv-proj-03",
+      "id": "conv-compost360",
       "title": "Compost360",
-      "subtitle": "Hardware + Software · Anveshna 3rd Prize",
-      "category": "Hardware + Software",
-      "accentColor": "tangerine",
-      "avatar": "./assets/images/projects/compost360/compost360-device.jpg",
+      "subtitle": "Hardware + software",
       "relatedType": "project",
-      "relatedId": "proj-04",
-      "unread": false,
-      "messages": [
+      "qa": [
         {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "How does Compost360 work?"
+          "q": "What was the problem?",
+          "a": "Bulk waste generators must legally treat their organic waste, but often don't. City bodies lack an effective way to check."
         },
         {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/projects/compost360/compost360-device.jpg",
-          "kicker": "FEATURED · HARDWARE + SOFTWARE",
-          "title": "Compost360 — Smart Compost Monitoring System",
-          "text": "On-site ESP32 + Python device tracking composting for urban local bodies."
+          "q": "What did you do?",
+          "a": "I built a small on-site device with ESP32 and Python that tracks composting and can alert the urban local body when it isn't done properly. I also mentored two school students to co-present it."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Problem: Bulk Waste Generators must legally treat their organic waste, but often don't, and urban local bodies lack an effective way to check."
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Solution: a small on-site device (ESP32 & Python) that tracks composting and can alert the urban local body when it isn't done properly."
-        },
-        {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
+          "q": "What happened?",
+          "a": "We built a working prototype and won 3rd Prize at Anveshna regional (Jan 2025).",
+          "links": [
             { "label": "Compost360 on GitHub", "url": "https://github.com/TheVee7/Compost360" }
           ]
         }
       ]
     },
     {
-      "id": "conv-proj-chess",
-      "title": "Chess Lens",
-      "subtitle": "Stockfish + Gemini API · Open source",
-      "category": "AI / Product",
-      "accentColor": "lilac",
-      "avatar": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
+      "id": "conv-curiouspi",
+      "title": "CuriousPi",
+      "subtitle": "Startup · Team of 8",
       "relatedType": "project",
-      "relatedId": "proj-02",
-      "unread": false,
-      "messages": [
+      "qa": [
         {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Wait — tell me about Chess Lens!"
+          "q": "What was the problem?",
+          "a": "Content like Cocomelon, consumed at a high-neuroplasticity age, was dulling curiosity (our thesis)."
         },
         {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
-          "kicker": "OCT 2026 · FREE & OPEN SOURCE",
-          "title": "Chess Lens — AI Chess Game Analyser",
-          "text": "Unlimited game analysis built on Stockfish and the Gemini API."
+          "q": "What did you do?",
+          "a": "I lead an 8-member team testing 5-week one-on-one sessions. We launched a tutor-finding platform first to reach households through tutors who can also sell the program."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Problem: free Chess.com users get only one game review a day. Chess Lens pairs an offline Stockfish engine with the Gemini API for unlimited game reviews explained in plain human language."
+          "q": "What is planned next?",
+          "a": "AI tracking of how a student's curiosity changes is planned, not built yet.",
+          "links": [
+            { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conv-chess-lens",
+      "title": "Chess Lens",
+      "subtitle": "Open-source Android app",
+      "relatedType": "project",
+      "qa": [
+        {
+          "q": "What was the problem?",
+          "a": "Free Chess.com users get only one game review a day, and raw engine numbers are hard to read."
         },
         {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
+          "q": "What did you do?",
+          "a": "I built a free, open-source Flutter/Android app combining offline Stockfish 16 with the Gemini API for plain-English explanations."
+        },
+        {
+          "q": "Where can I see it?",
+          "a": "It is open-sourced under GPL-3.0 on GitHub.",
+          "links": [
             { "label": "Chess-lens on GitHub", "url": "https://github.com/TheVee7/Chess-lens" },
             { "label": "Releases (APK)", "url": "https://github.com/TheVee7/Chess-lens/releases" }
           ]
@@ -255,369 +123,131 @@
       ]
     },
     {
-      "id": "conv-proj-02",
-      "title": "E-Commerce Analytics",
-      "subtitle": "585K orders · SQL · Power BI",
-      "category": "Analytics",
-      "accentColor": "coral",
-      "avatar": "./assets/images/project-02.svg",
+      "id": "conv-analytics",
+      "title": "E-commerce analysis",
+      "subtitle": "Practice project · PKR",
       "relatedType": "project",
-      "relatedId": "proj-03",
-      "unread": false,
-      "messages": [
+      "qa": [
         {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Walk me through the Pakistan E-Commerce Analytics project!"
+          "q": "What was the problem?",
+          "a": "In this practice Kaggle dataset from Pakistan, only 53.28% of 585K orders completed — leaving ~PKR 3.39B in uncompleted order value."
         },
         {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/project-02.svg",
-          "kicker": "2026 · PRACTICE PROJECT",
-          "title": "Pakistan E-Commerce Analytics",
-          "text": "MySQL, Excel, Python, and Power BI analysis on a 585K-order Kaggle dataset."
+          "q": "What did you do?",
+          "a": "Cleaned the data in Excel, ran SQL queries in MySQL, analysed with Python, and built a Power BI dashboard and 12-slide deck."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Overall completion rate is 53.28% (₨1.64B completed revenue vs. ~₨3.39B uncompleted orders, PKR). Mobiles & Tablets brings ₨624.5M at 43% completion, and payment methods below 50% completion account for ₨3.34B."
-        },
-        {
-          "sender": "owner",
-          "type": "metrics",
-          "time": "Now",
-          "items": [
-            { "value": "585K", "label": "Orders" },
-            { "value": "53.28%", "label": "Completed" },
-            { "value": "~₨3.39B", "label": "Uncompleted" }
-          ]
-        },
-        {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
-            { "label": "GitHub Repo (PPTX + SQL)", "url": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project" },
+          "q": "What did you find?",
+          "a": "Mobiles & Tablets had 43% completion with PKR 624.5M completed order value. Payment methods below 50% completion held PKR 3.34B in uncompleted order value. 1–10% discounts completed at 45.79% vs 54.12% at 0% and 56.53% at 20%+.",
+          "links": [
+            { "label": "GitHub Repo", "url": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project" },
             { "label": "Power BI Dashboard", "url": "https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK" }
           ]
         }
       ]
     },
     {
-      "id": "conv-proj-helping",
-      "title": "The Helping App",
-      "subtitle": "Peer support · 150+ students",
-      "category": "Product",
-      "accentColor": "tangerine",
-      "avatar": "./assets/images/helping-app-01.svg",
-      "relatedType": "project",
-      "relatedId": "proj-07",
-      "unread": false,
-      "messages": [
+      "id": "conv-plantables",
+      "title": "Plantables",
+      "subtitle": "R&D Intern · Aug 2024–Aug 2025",
+      "relatedType": "experience",
+      "qa": [
         {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "How did The Helping App start?"
+          "q": "What was the problem?",
+          "a": "Early sustainability ideas needed fast testing, SOPs, and tracking under tight resources."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Between Aug 2023 and May 2024, I built and launched an app + website that helped students with projects and other needs — onboarding 20+ student providers and supporting 150+ students."
+          "q": "What did you do?",
+          "a": "I ran 10+ R&D projects, built MVP eco-product prototypes, wrote SOPs, and handled carbon accounting (8,188 kg CO2e for one event)."
         },
         {
-          "sender": "owner",
-          "type": "metrics",
-          "time": "Now",
-          "items": [
-            { "value": "20+", "label": "Providers" },
-            { "value": "150+", "label": "Students Helped" }
+          "q": "Is there a link?",
+          "a": "Here is Plantables on LinkedIn.",
+          "links": [
+            { "label": "Plantables on LinkedIn", "url": "https://www.linkedin.com/company/plantables/" }
           ]
+        }
+      ]
+    },
+    {
+      "id": "conv-nagar-nigam",
+      "title": "Nagar Nigam",
+      "subtitle": "Samvedna · Jun–Aug 2024",
+      "relatedType": "experience",
+      "qa": [
+        {
+          "q": "What was the problem?",
+          "a": "City bodies had to track whether bulk waste generators were actually complying with waste rules."
         },
         {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
+          "q": "What did you do?",
+          "a": "I worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024, tracking bulk waste generator compliance in the field and supporting digital communication."
+        },
+        {
+          "q": "How does it link to Compost360?",
+          "a": "Here I tracked bulk waste generators. Compost360 tackles the same gap."
+        }
+      ]
+    },
+    {
+      "id": "conv-helping-app",
+      "title": "The Helping App",
+      "subtitle": "Peer support · 2023–2024",
+      "relatedType": "project",
+      "qa": [
+        {
+          "q": "What was the problem?",
+          "a": "Students needed a trusted place to find help with projects and other college needs."
+        },
+        {
+          "q": "What did you do?",
+          "a": "I built and launched an app and website connecting students with peers willing to help."
+        },
+        {
+          "q": "What happened?",
+          "a": "150+ students supported and 20+ student providers onboarded.",
+          "links": [
             { "label": "web-app- on GitHub", "url": "https://github.com/TheVee7/web-app-" }
           ]
         }
       ]
     },
     {
-      "id": "conv-proj-bambeats",
-      "title": "BamBeats",
-      "subtitle": "Recycled speakers & bamboo",
-      "category": "Sustainability",
-      "accentColor": "sunshine",
-      "avatar": "./assets/images/bambeats-01.svg",
-      "relatedType": "project",
-      "relatedId": "proj-06",
-      "unread": false,
-      "messages": [
-        {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Speakers from e-waste? Tell me about BamBeats!"
-        },
-        {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/bambeats-01.svg",
-          "kicker": "AUG – DEC 2024 · CIRCULAR DESIGN",
-          "title": "BamBeats",
-          "text": "Eco-friendly speakers using recycled speakers and locally sourced bamboo."
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Many repairable speakers end up as waste. We built eco-friendly speakers using recycled speakers and locally sourced bamboo — I handled testing, procurement, and vendor communication."
-        },
-        {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
-            { "label": "BamBeat on GitHub", "url": "https://github.com/TheVee7/BamBeat" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "conv-proj-04",
+      "id": "conv-second-chance",
       "title": "Second Chance",
-      "subtitle": "B.Voc Yr 1 · 500+ reach",
-      "category": "Campaign",
-      "accentColor": "mint",
-      "avatar": "./assets/images/project-04.svg",
+      "subtitle": "First campaign · 2023–2024",
       "relatedType": "project",
-      "relatedId": "proj-05",
-      "unread": false,
-      "messages": [
+      "qa": [
         {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Tell me about Second Chance!"
+          "q": "What was the problem?",
+          "a": "Littering, low waste awareness, and gaps in waste management on campus."
         },
         {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/projects/second-chance/second-chance-poster.jpg",
-          "kicker": "2023–2024 · FIRST YEAR OF B.VOC",
-          "title": "Second Chance — Awareness Programme",
-          "text": "Online awareness campaigns + Punar Nirman QR bottle rewards (5 bottles in 10 days)."
+          "q": "What did you do?",
+          "a": "Ran online campaigns and Punar Nirman: deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and get a coupon for 3 partner cafés."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Tackled littering, low waste awareness, and waste management gaps among students. Punar Nirman rewarded bottle deposits via dustbin & bottle QR scans with discount coupons from 3 partner cafés. Reached 500+ (blog views and audiences across platforms) before ending when the college fully banned mobile phones and reach dropped."
-        },
-        {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
-            { "label": "Visit Second Chance site", "url": "https://secondchancedei.wixsite.com/secondchance" }
+          "q": "What happened?",
+          "a": "500+ combined reach across blog views and platforms (not 500 students). It ended after the college fully banned mobile phones and reach dropped.",
+          "links": [
+            { "label": "Second Chance Website", "url": "https://secondchancedei.wixsite.com/secondchance" }
           ]
         }
       ]
     },
     {
-      "id": "conv-proj-motionai",
-      "title": "MotionAI",
-      "subtitle": "Python AI task assistant",
-      "category": "AI / Product",
-      "accentColor": "cobalt",
-      "avatar": "./assets/images/motion-ai-01.svg",
-      "relatedType": "project",
-      "relatedId": "proj-08",
-      "unread": false,
-      "messages": [
+      "id": "conv-awards",
+      "title": "Awards",
+      "subtitle": "Competitions & honors",
+      "relatedType": "award",
+      "qa": [
         {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "What does MotionAI do?"
+          "q": "What competitions did you win or place in?",
+          "a": "Winner at SimXStrat, IIT Delhi (Mar 2026); 3rd Prize at Anveshna regional for Compost360 (Jan 2025); 2nd in poster presentation on entrepreneurship (Nov 2025); 2nd in intra-faculty English debate (Mar 2025); National Finalist at SRCC (Mar 2026); qualified in Cause 2025."
         },
         {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "A personalized Python-based AI assistant hobby project (2024) built to automate daily tasks — search, notes, and music — with custom features for a smoother workflow."
-        },
-        {
-          "sender": "owner",
-          "type": "links",
-          "time": "Now",
-          "items": [
-            { "label": "AI-assistant-Motion-AI- on GitHub", "url": "https://github.com/TheVee7/AI-assistant-Motion-AI-" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "conv-exp-01",
-      "title": "Plantables®",
-      "subtitle": "R&D Intern · Aug 2024 – Aug 2025",
-      "category": "Experience",
-      "accentColor": "mint",
-      "avatar": "./assets/images/experience-01.svg",
-      "relatedType": "experience",
-      "relatedId": "exp-01",
-      "unread": false,
-      "messages": [
-        {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "What did you work on at Plantables®?"
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "I worked across R&D, operations, and analytics at Plantables® (Aug 2024 – Aug 2025, Agra) — leading 10+ initiatives in material innovation, process optimization, and sustainability analysis."
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Highlights included carbon emission accounting for a large-scale event (8,188 kg CO2e quantified), SOPs & digital tracking workflows, and MVP eco-product prototypes (recycled paper, eco-incense, 3D-printed moulds)."
-        },
-        {
-          "sender": "owner",
-          "type": "metrics",
-          "time": "Now",
-          "items": [
-            { "value": "10+", "label": "Initiatives" },
-            { "value": "8,188 kg", "label": "CO2e Accounted" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "conv-exp-02",
-      "title": "Samvedna / Swachh '24",
-      "subtitle": "Project Intern · Jun – Aug 2024",
-      "category": "Experience",
-      "accentColor": "tangerine",
-      "avatar": "./assets/images/project-05.svg",
-      "relatedType": "experience",
-      "relatedId": "exp-02",
-      "unread": false,
-      "messages": [
-        {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Tell me about your Swachh Survekshan 2024 internship!"
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024 (Jun–Aug 2024) — handling Bulk Waste Generator (BWG) monitoring and compliance, field data collection, stakeholder coordination, social media, and digital communication."
-        }
-      ]
-    },
-    {
-      "id": "conv-ach-01",
-      "title": "Honors & Volunteering",
-      "subtitle": "Director's Medal · Top 5 MBA · NSS",
-      "category": "Awards",
-      "accentColor": "sunshine",
-      "avatar": "./assets/images/directors-medal-2026.jpg",
-      "relatedType": "achievement",
-      "relatedId": "ach-01",
-      "unread": false,
-      "messages": [
-        {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Share a recap of your academic honors and volunteering!"
-        },
-        {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/directors-medal-2026.jpg",
-          "kicker": "04 APR 2026 · DEI 44TH CONVOCATION",
-          "title": "Director's Medal & Top 5 in Batch",
-          "text": "Highest grade points in Bachelor's (Director's Medal) and Top 5 in MBA General Management (8.9 GPA)."
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Also Student Volunteer with National Service Scheme (NSS) since Dec 2022, plus Muskurahat Foundation and Rekart Waste Campaigns."
-        }
-      ]
-    },
-    {
-      "id": "conv-comp-01",
-      "title": "Competitions",
-      "subtitle": "IIT Delhi #1 · SRCC · Anveshna",
-      "category": "Compete",
-      "accentColor": "cobalt",
-      "avatar": "./assets/images/competition-01.svg",
-      "relatedType": "competition",
-      "relatedId": "comp-01",
-      "unread": false,
-      "messages": [
-        {
-          "sender": "visitor",
-          "type": "text",
-          "time": "Now",
-          "text": "Which competitions have you placed in?"
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "Winner (Rank 1) — SimXStrat Case Study Competition, IIT Delhi (Mar 2026)."
-        },
-        {
-          "sender": "owner",
-          "type": "text",
-          "time": "Now",
-          "text": "National Finalist — Shri Ram Crisis Maina, SRCC (Mar 2026), analysing the LPG crisis and government policy formation."
-        },
-        {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/anveshna-2025.jpg",
-          "kicker": "30 JAN 2025 · AGASTYA × SYNOPSYS",
-          "title": "Anveshna Regional Event — 3rd Prize (₹10,000)",
-          "text": "Mentored two school students to present \"Compost 360: Revolutionizing Waste Management\"."
-        },
-        {
-          "sender": "owner",
-          "type": "card",
-          "time": "Now",
-          "image": "./assets/images/projects/compost360/anveshna-2025-interview.jpg",
-          "kicker": "MEDIA COVERAGE · ANVESHNA 2025",
-          "title": "Press Interview at Anveshna",
-          "text": "Speaking with regional news channels (GNS News, Vidhan Kesari, UP Super Fast News 24, AIN) about Compost360."
-        },
-        {
-          "sender": "owner",
-          "type": "chips",
-          "time": "Now",
-          "label": "Other honors",
-          "items": ["2nd Rank · Poster Presentation (AWE & DEI, Nov '25)", "2nd Position · English Debate (DEI, Mar '25)", "Qualified · Cause 2025 (CMR Univ., 8,000+ / 13 countries)"]
+          "q": "What academic honors do you have?",
+          "a": "Director's Medal for highest grade points in my B.Voc, and Top 5 in my MBA batch (8.9/10 GPA up to Module-1)."
         }
       ]
     }

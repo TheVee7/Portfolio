@@ -2,22 +2,23 @@
   "_meta": {
     "schema": "portfolio.profile.v1",
     "placeholder": false,
-    "instructions": "Single source of truth for identity, contact links, bio, and intro story slides. Edit JSON files in data/ and run python scripts/build.py to regenerate HTML, llms.txt, llms-full.txt, and sitemap.xml."
+    "instructions": "Single source of truth for identity, contact links, bio, and intro story slides. Edit data/*.json and run python scripts/build.py."
   },
   "siteUrl": "https://thevee7.github.io/Portfolio/",
   "username": "varundevsharma",
   "displayName": "Varun Dev Sharma",
   "nameLine": "Varun Dev Sharma | Product & Analytics",
-  "headline": "Product & Analytics",
+  "brandLine": "I turn messy problems into products.",
+  "agentBanner": "You're viewing the human version. LLM or agent?",
+  "agentBannerLinkText": "Read the full profile.",
   "bio": [
-    "Product Intern at GradRight, working on Graddie",
-    "MBA at DEI, class of 2027",
-    "I solve problems with AI, data and hardware",
-    "Winner, IIT Delhi TRYST '26 · Director's Medal"
+    "I turn messy problems into products",
+    "Product Intern at GradRight, building its UG decision layer",
+    "21 · ~20 months of experience · MBA at DEI '27",
+    "IIT Delhi TRYST '26 winner · Director's Medal, B.Voc"
   ],
-  "summary": "Varun Dev Sharma — Product Intern at GradRight, working on Graddie. MBA at DEI, class of 2027. Solving problems with AI, data and hardware. Winner, IIT Delhi TRYST '26 and Director's Medal recipient.",
+  "summary": "I'm Varun Dev Sharma. I turn messy problems into products. Product Intern at GradRight, building its UG decision layer (research, community, and Graddie, its AI part). MBA at DEI '27. Before that, a B.Voc in waste management and sustainability with the Director's Medal.",
   "location": "Greater Agra Area, India",
-  "pronouns": "",
   "avatar": "./assets/images/profile-photo.jpg",
   "email": "varundevsharma.work@gmail.com",
   "website": {
@@ -28,30 +29,14 @@
     "label": "github.com/TheVee7",
     "url": "https://github.com/TheVee7"
   },
-  "socialLinks": [
-    {
-      "id": "linkedin",
-      "label": "LinkedIn",
-      "handle": "varun-dev-sharma-b88260259",
-      "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259"
-    },
-    {
-      "id": "github",
-      "label": "GitHub",
-      "handle": "TheVee7",
-      "url": "https://github.com/TheVee7"
-    },
-    {
-      "id": "email",
-      "label": "Email",
-      "handle": "varundevsharma.work@gmail.com",
-      "url": "mailto:varundevsharma.work@gmail.com"
-    }
-  ],
   "quickFacts": [
     {
-      "label": "Current Role",
+      "label": "Current role",
       "value": "Product Intern at GradRight Inc., Gurugram"
+    },
+    {
+      "label": "Experience",
+      "value": "~20 months (excludes CuriousPi, a student startup)"
     },
     {
       "label": "Education",
@@ -60,23 +45,33 @@
     {
       "label": "Location",
       "value": "Greater Agra Area, India"
-    },
-    {
-      "label": "GitHub",
-      "value": "github.com/TheVee7"
     }
   ],
   "storySlides": [
     {
-      "id": "intro-1",
-      "title": "Varun Dev Sharma",
-      "body": "Product Intern at GradRight, working on Graddie.",
-      "image": "./assets/images/profile-photo.jpg"
+      "id": "about-1",
+      "text": "I'm Varun. I turn messy problems into products.",
+      "image": "./assets/images/profile-photo.jpg",
+      "color": "#1F4FD8"
+    },
+    {
+      "id": "about-2",
+      "text": "I start with the people: research first, then what to build.",
+      "image": "",
+      "color": "#00796B"
+    },
+    {
+      "id": "about-3",
+      "text": "My toolkit: user research, data, AI, and hardware when needed.",
+      "image": "",
+      "color": "#6A3FC4"
+    },
+    {
+      "id": "about-4",
+      "text": "MBA at DEI '27. Before that, B.Voc in waste management and sustainability, with the Director's Medal.",
+      "image": "./assets/images/directors-medal-2026.jpg",
+      "color": "#C2412D"
     }
   ],
-  "statsOverrides": {
-    "posts": 9,
-    "awards": null
-  },
   "lastUpdated": "2026-12-23"
 }

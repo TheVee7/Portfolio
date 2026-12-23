@@ -45,7 +45,7 @@ body {
   font-family: var(--font);
   font-size: 14px;
   line-height: 1.45;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -295,7 +295,23 @@ body.search-open .snav-btn {
 .page-shell {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 20px 24px 28px;
+  padding: 12px 24px 24px;
+}
+
+.agent-banner {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.agent-banner a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.agent-banner a:hover {
+  text-decoration: underline;
 }
 
 .status-banner {
@@ -350,7 +366,7 @@ body.search-open .snav-btn {
   grid-template-columns: 160px minmax(0, 1fr);
   column-gap: 36px;
   align-items: start;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .avatar-col {
@@ -462,7 +478,7 @@ body.search-open .snav-btn {
    Highlights (4 only, real photo covers, generous vertical breathing room)
    ========================================================================== */
 .highlights-section {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .highlights-track {
@@ -507,21 +523,20 @@ body.search-open .snav-btn {
 }
 
 .highlight-cover {
-  display: block;
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
-  padding: 2px;
-  background: var(--bg);
+  border: 2px solid var(--bg);
   border-radius: 50%;
+  color: #ffffff;
   overflow: hidden;
 }
 
-.highlight-cover img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 22%;
+.highlight-cover svg {
+  width: 24px;
+  height: 24px;
+  display: block;
 }
 
 .highlight-label {
@@ -582,7 +597,8 @@ html:not(.js) .tab-panel {
   display: block !important;
 }
 html:not(.js) .tabs-bar,
-html:not(.js) .profile-actions {
+html:not(.js) #btn-open-dm,
+html:not(.js) #btn-open-dm-mobile {
   display: none !important;
 }
 html.js .panel-heading {
@@ -606,12 +622,12 @@ html.js .tab-panel:not(.is-active) {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   padding: 16px;
   text-decoration: none;
   color: #ffffff;
-  background: var(--solid-tile);
+  background: #1F4FD8;
 }
 
 .post-tile.is-accent {
@@ -1175,7 +1191,7 @@ html.js .tab-panel:not(.is-active) {
   position: relative;
   width: min(400px, 100%);
   height: min(710px, 92vh);
-  background: #000000;
+  background: #1F4FD8;
   border-radius: 8px;
   overflow: hidden;
   display: flex;
@@ -1195,7 +1211,7 @@ html.js .tab-panel:not(.is-active) {
 .story-progress-seg {
   flex: 1;
   height: 2px;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.38);
   overflow: hidden;
 }
 
@@ -1214,23 +1230,22 @@ html.js .tab-panel:not(.is-active) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 14px 10px;
+  padding: 22px 14px 10px;
   color: #ffffff;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent);
 }
 
 .story-deck-info {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
-.story-deck-avatar {
-  width: 30px;
-  height: 30px;
+.story-deck-icon {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
 }
 
 .story-ctrl-btn {
@@ -1251,7 +1266,7 @@ html.js .tab-panel:not(.is-active) {
 .story-tap {
   position: absolute;
   top: 64px;
-  bottom: 0;
+  bottom: 72px;
   z-index: 3;
   border: none;
   background: transparent;
@@ -1267,6 +1282,18 @@ html.js .tab-panel:not(.is-active) {
   width: 65%;
 }
 
+.story-body-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 0 22px 16px;
+  min-height: 0;
+  position: relative;
+  z-index: 2;
+}
+
 .story-media-wrap {
   flex: 1;
   display: flex;
@@ -1278,18 +1305,48 @@ html.js .tab-panel:not(.is-active) {
 .story-media-wrap img {
   width: 100%;
   height: 100%;
+  max-height: 410px;
   object-fit: contain;
+  border-radius: 6px;
+}
+
+.story-text-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-accent-line {
+  width: 36px;
+  height: 3px;
+  background: #ffffff;
 }
 
 .story-caption {
-  position: relative;
-  z-index: 4;
   margin: 0;
-  padding: 16px 18px 22px;
   color: #ffffff;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.story-footer {
+  position: relative;
+  z-index: 5;
+  padding: 12px 18px 20px;
+}
+
+.story-reply-btn {
+  width: 100%;
+  height: 42px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
 }
 
 /* ==========================================================================
@@ -1456,6 +1513,22 @@ html.js .tab-panel:not(.is-active) {
   color: #ffffff;
 }
 
+.dm-empty-note {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+}
+
+.dm-links {
+  margin-top: 6px;
+}
+
+.entry-note {
+  margin: 4px 0 6px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
 .dm-bubble a {
   color: var(--blue);
   text-decoration: none;
@@ -1546,19 +1619,26 @@ html.js .tab-panel:not(.is-active) {
   }
 
   .page-shell {
-    padding: 16px 0 24px;
+    padding: 12px 0 24px;
+  }
+
+  .agent-banner {
+    padding: 0 16px;
+    margin-bottom: 14px;
   }
 
   .profile-header {
     grid-template-columns: 88px minmax(0, 1fr);
-    column-gap: 18px;
-    row-gap: 14px;
+    column-gap: 16px;
+    row-gap: 4px;
     padding: 0 16px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
+    align-items: center;
   }
 
   .avatar-col {
-    padding-top: 2px;
+    padding-top: 0;
+    margin-bottom: 6px;
     justify-content: flex-start;
   }
 
@@ -1568,8 +1648,13 @@ html.js .tab-panel:not(.is-active) {
     padding: 2.5px;
   }
 
+  .profile-info,
+  .bio-block {
+    display: contents;
+  }
+
   .profile-top-row {
-    margin-bottom: 6px;
+    display: none;
   }
 
   .profile-handle {
@@ -1587,19 +1672,33 @@ html.js .tab-panel:not(.is-active) {
   }
 
   .display-name {
-    font-size: 0.88rem;
+    grid-column: 2;
+    align-self: center;
+    margin: 0 0 6px;
+    font-size: 0.94rem;
+    line-height: 1.28;
+  }
+
+  .bio-lines {
+    grid-column: 1 / -1;
+  }
+
+  .bio-link-row {
+    grid-column: 1 / -1;
+    margin: 2px 0 0;
   }
 
   .bio-lines p,
   .bio-link-row {
     font-size: 0.82rem;
-    line-height: 1.36;
+    line-height: 1.38;
   }
 
   .mobile-actions {
     grid-column: 1 / -1;
     display: flex;
     gap: 8px;
+    margin-top: 10px;
   }
 
   .mobile-actions .btn {
@@ -1608,7 +1707,7 @@ html.js .tab-panel:not(.is-active) {
   }
 
   .highlights-section {
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
 
   .highlights-track {
@@ -1641,7 +1740,7 @@ html.js .tab-panel:not(.is-active) {
   }
 
   .post-tile {
-    padding: 8px;
+    padding: 10px 8px 11px;
   }
 
   .tile-pin {
@@ -1655,17 +1754,17 @@ html.js .tab-panel:not(.is-active) {
   }
 
   .tile-title {
-    font-size: 0.74rem;
-    line-height: 1.14;
+    font-size: 0.78rem;
+    line-height: 1.16;
   }
 
   .tile-problem {
-    font-size: 0.59rem;
-    line-height: 1.2;
+    font-size: 0.625rem;
+    line-height: 1.24;
   }
 
   .tile-copy {
-    gap: 2px;
+    gap: 3px;
   }
 
   .plain-list,

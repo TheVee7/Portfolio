@@ -1,11 +1,12 @@
 /* ==========================================================================
-   stories.js — Minimal Story Viewer (one real image + short line)
+   stories.js — Stories with image or solid colour, text below, progress bars,
+   tap left/right, close, and "Reply to know more" opening the matching DM.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const SLIDE_MS = 5500;
+  const SLIDE_MS = 6000;
   const state = {
     decks: [],
     deckIndex: 0,
@@ -13,6 +14,7 @@
     isOpen: false,
     timerId: null,
     onSeenDeck: null,
+    onOpenDm: null,
     onCloseHash: null
   };
 
@@ -21,11 +23,15 @@
   function cacheElements() {
     els = {
       overlay: document.getElementById("story-viewer"),
+      stage: document.getElementById("story-stage"),
       progress: document.getElementById("story-progress"),
-      deckAvatar: document.getElementById("story-deck-avatar"),
       deckTitle: document.getElementById("story-deck-title"),
+      deckIcon: document.getElementById("story-deck-icon"),
+      mediaWrap: document.getElementById("story-media-wrap"),
       image: document.getElementById("story-image"),
+      accentLine: document.getElementById("story-accent-line"),
       caption: document.getElementById("story-caption"),
+      replyBtn: document.getElementById("story-reply-btn"),
       closeBtn: document.getElementById("story-close-btn"),
       tapPrev: document.getElementById("story-tap-prev"),
       tapNext: document.getElementById("story-tap-next")
@@ -46,14 +52,24 @@
       return;
     }
     const slide = deck.slides[state.slideIndex];
-
     if (typeof state.onSeenDeck === "function") state.onSeenDeck(deck.id);
 
-    els.deckAvatar.src = deck.cover;
+    els.stage.style.background = slide.color || deck.color || "#1F4FD8";
     els.deckTitle.textContent = deck.label;
-    els.image.src = slide.image;
-    els.image.alt = slide.caption || deck.label;
-    els.caption.textContent = slide.caption || "";
+    if (els.deckIcon) {
+      els.deckIcon.style.background = deck.color || "#1F4FD8";
+    }
+
+    if (slide.image) {
+      els.mediaWrap.hidden = false;
+      els.image.src = slide.image;
+      els.image.alt = slide.text || deck.label;
+    } else {
+      els.mediaWrap.hidden = true;
+    }
+
+    els.caption.textContent = slide.text || "";
+    els.replyBtn.dataset.dm = slide.dm || "conv-about";
 
     els.progress.innerHTML = "";
     deck.slides.forEach((_, idx) => {
@@ -116,24 +132,27 @@
     clearTimer();
     els.overlay.hidden = true;
     document.body.classList.remove("modal-open");
-    if (!fromPopState && typeof state.onCloseHash === "function") {
-      state.onCloseHash();
-    }
+    if (!fromPopState && typeof state.onCloseHash === "function") state.onCloseHash();
   }
 
   function init(options) {
     cacheElements();
     state.decks = Array.isArray(options.decks) ? options.decks : [];
     state.onSeenDeck = options.onSeenDeck || null;
+    state.onOpenDm = options.onOpenDm || null;
     state.onCloseHash = options.onCloseHash || null;
 
     els.closeBtn.addEventListener("click", () => close());
     els.tapNext.addEventListener("click", next);
     els.tapPrev.addEventListener("click", prev);
+    els.replyBtn.addEventListener("click", () => {
+      const dmId = els.replyBtn.dataset.dm || "conv-about";
+      close(true);
+      if (typeof state.onOpenDm === "function") state.onOpenDm(dmId);
+    });
     els.overlay.addEventListener("click", (e) => {
       if (e.target === els.overlay) close();
     });
-
     document.addEventListener("keydown", (e) => {
       if (!state.isOpen) return;
       if (e.key === "Escape") close();
@@ -142,10 +161,5 @@
     });
   }
 
-  window.PortfolioStories = {
-    init,
-    open,
-    close,
-    isOpen: () => state.isOpen
-  };
+  window.PortfolioStories = { init, open, close, isOpen: () => state.isOpen };
 })();

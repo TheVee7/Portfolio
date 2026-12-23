@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Generate static HTML pages, llms.txt, llms-full.txt, and sitemap.xml
-from the single source of truth in data/*.json.
+"""Single-source-of-truth static site generator.
+Reads data/*.json and writes:
+  - index.html
+  - projects/index.html + projects/<slug>/index.html
+  - llms.txt, llms-full.txt, sitemap.xml
 
-Standard library only. Run locally before pushing to GitHub Pages:
-    python scripts/build.py
+Standard library only. Never hand-edit generated HTML or llms files.
+Run: python scripts/build.py
 """
 
 from __future__ import annotations
@@ -11,7 +14,6 @@ from __future__ import annotations
 import html
 import json
 import re
-import sys
 from pathlib import Path
 from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
@@ -20,7 +22,15 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 PROJECTS_DIR = ROOT / "projects"
 
-ALLOWED_THEMES = {"coral", "cobalt", "mint", "tangerine", "lilac", "sunshine"}
+# Exact 4 allowed solid tile/story/highlight colours
+PALETTE = ("#1F4FD8", "#00796B", "#6A3FC4", "#C2412D")
+
+LINE_ICONS = {
+    "about": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 19.5c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    "work": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3.5 12h17" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    "projects": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    "awards": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14l-1.5 6.5L12 18l4.5 2.5L15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+}
 
 
 def load_json(name: str) -> dict:
@@ -45,149 +55,179 @@ def root_rel(path: str, prefix: str) -> str:
     clean = path.strip()
     if clean.startswith("./"):
         return prefix + clean[2:]
-    if clean.startswith(("https://", "http://", "mailto:", "#", "../")):
-        return clean
-    return prefix + clean
+    return clean
 
 
-def is_raster_image(src: str | None) -> bool:
+def is_raster(src: str | None) -> bool:
     return bool(src and re.search(r"\.(jpe?g|png|webp)$", src, re.I))
 
 
 def build_posts(data: dict) -> list[dict]:
-    """Build the exact 9-post grid:
-    Pinned: 1 GradRight, 2 Compost360, 3 Chess Lens
-    Then:   4 CuriousPi, 5 Data Analytics, 6 MotionAI, 7 The Helping App,
-            8 BamBeats, 9 Second Chance
-    Awards and education do NOT appear as posts.
+    """Exact 9-post grid order from section 5:
+    Pinned: 1 Who I am, 2 GradRight, 3 Compost360
+    Then:   4 CuriousPi, 5 Chess Lens, 6 Plantables, 7 Nagar Nigam,
+            8 The Helping App, 9 Where it started (Second Chance)
     """
-    posts: list[dict] = []
-    experience = data["experience"].get("items", [])
-    projects = data["projects"].get("items", [])
+    profile = data["profile"]
+    exp_by_id = {e["id"]: e for e in data["experience"].get("items", [])}
+    proj_by_slug = {p["slug"]: p for p in data["projects"].get("items", [])}
 
-    gradright = next((e for e in experience if e.get("id") == "exp-00"), None)
-    if gradright:
-        posts.append(
-            {
-                "id": "gradright",
-                "kind": "role",
-                "pinned": True,
-                "title": "GradRight — Graddie",
-                "shortTitle": gradright.get("shortTitle", "GradRight"),
-                "problemShort": gradright.get("problemShort", "Students feel influenced picking a college"),
-                "subtitle": f"{gradright.get('role', 'Product Intern')} · {gradright.get('startDate', '')} – {gradright.get('endDate', '')}",
-                "summary": "Building Graddie, an AI decision layer that gives qualitative and factual college data and matches colleges to each student's personality.",
-                "problem": gradright.get("problem", ""),
-                "role": f"{gradright.get('role', 'Product Intern')} at {gradright.get('organization', 'GradRight Inc.')} ({gradright.get('location', '')}).",
-                "whatIDid": [gradright["solution"]] if gradright.get("solution") else [],
-                "result": [],
-                "coverImage": "",
-                "coverKind": "accent",
-                "modalImage": "",
-                "proofLinks": [{"label": "GradRight on LinkedIn", "url": gradright.get("link", "https://www.linkedin.com/company/gradright/")}],
-                "href": "#post/gradright",
-                "caseStudy": "",
-                "conversationId": gradright.get("conversationId", "conv-exp-00"),
-            }
-        )
+    gr = exp_by_id["exp-00"]
+    c360 = proj_by_slug["compost360"]
+    cp = proj_by_slug["curiouspi"]
+    cl = proj_by_slug["chess-lens"]
+    pl = exp_by_id["exp-01"]
+    nn = exp_by_id["exp-02"]
+    ha = proj_by_slug["the-helping-app"]
+    sc = proj_by_slug["second-chance"]
 
-    for p in projects:
-        slug = p.get("slug", "")
-        case_study = f"./projects/{slug}/" if slug else ""
-        cover = safe_url(p.get("coverImage")) if is_raster_image(p.get("coverImage")) else ""
-        media = [m for m in p.get("media", []) if is_raster_image(m.get("src"))]
+    def from_proj(p: dict, title: str, problem_line: str, pinned: bool, color: str, note: str = "") -> dict:
+        cover = safe_url(p.get("coverImage")) if is_raster(p.get("coverImage")) else ""
+        media = [m for m in p.get("media", []) if is_raster(m.get("src"))]
         modal_img = safe_url(media[0]["src"]) if media else cover
-        posts.append(
-            {
-                "id": slug or p.get("id", ""),
-                "kind": "project",
-                "pinned": bool(p.get("pinned")),
-                "title": p.get("shortTitle") or p.get("title", ""),
-                "fullTitle": p.get("title", ""),
-                "shortTitle": p.get("shortTitle") or p.get("title", ""),
-                "problemShort": p.get("problemShort", ""),
-                "subtitle": " · ".join(x for x in [p.get("category", ""), p.get("year", "")] if x),
-                "summary": p.get("summary", ""),
-                "problem": p.get("problem", ""),
-                "role": p.get("role", ""),
-                "whatIDid": p.get("whatIDid", []),
-                "result": p.get("result", []),
-                "planned": p.get("planned", []),
-                "coverImage": cover,
-                "coverKind": "photo" if cover else "solid",
-                "modalImage": modal_img,
-                "proofLinks": p.get("proofLinks", []),
-                "href": case_study or f"#post/{slug}",
-                "caseStudy": case_study,
-                "conversationId": p.get("conversationId", "conv-intro"),
-            }
-        )
+        slug = p["slug"]
+        return {
+            "id": slug,
+            "pinned": pinned,
+            "title": title,
+            "problemLine": problem_line,
+            "subtitle": " · ".join(x for x in [p.get("category", ""), p.get("year", "")] if x),
+            "summary": p.get("summary", ""),
+            "problem": p.get("problem", ""),
+            "whatIDid": p.get("whatIDid", []),
+            "result": p.get("result", []),
+            "planned": p.get("planned", []),
+            "storyNote": note,
+            "coverImage": cover,
+            "modalImage": modal_img,
+            "color": p.get("color") or color,
+            "links": p.get("proofLinks", []),
+            "href": f"./projects/{slug}/",
+            "caseStudy": f"./projects/{slug}/",
+            "conversationId": p.get("conversationId", "conv-about"),
+        }
 
-    return posts[:9]
-
-
-def build_highlights(data: dict) -> list[dict]:
-    """Only four highlights: About, Work, Education, Awards — all real photos."""
     return [
         {
-            "id": "about",
-            "label": "About",
-            "cover": "./assets/images/profile-photo.jpg",
-            "href": "#panel-about",
+            "id": "who-i-am",
+            "pinned": True,
+            "title": "Who I am",
+            "problemLine": "From campus waste to college decisions",
+            "subtitle": "About · Varun Dev Sharma",
+            "summary": profile.get("brandLine", "I turn messy problems into products."),
+            "problem": "",
+            "whatIDid": [
+                "Campus waste (Second Chance) -> city waste (Agra Nagar Nigam) -> sustainability startup (Plantables) -> MBA and products (CuriousPi, Compost360, Chess Lens) -> helping students choose colleges (GradRight)."
+            ],
+            "result": [
+                "IIT Delhi TRYST '26 winner · Director's Medal, B.Voc."
+            ],
+            "planned": [],
+            "storyNote": "",
+            "coverImage": "./assets/images/profile-photo.jpg",
+            "modalImage": "./assets/images/profile-photo.jpg",
+            "color": "#1F4FD8",
+            "links": [{"label": "LinkedIn", "url": profile["website"]["url"]}],
+            "href": "#post/who-i-am",
+            "caseStudy": "",
+            "conversationId": "conv-about",
         },
         {
-            "id": "work",
-            "label": "Work",
-            "cover": "./assets/images/projects/compost360/compost360-device.jpg",
-            "href": "#panel-experience",
+            "id": "gradright",
+            "pinned": True,
+            "title": "GradRight",
+            "problemLine": "Students feel influenced, not in charge",
+            "subtitle": f"{gr['role']} · {gr['startDate']} – {gr['endDate']}",
+            "summary": gr["summary"],
+            "problem": gr["problem"],
+            "whatIDid": [gr["solution"]],
+            "result": [],
+            "planned": [],
+            "storyNote": "",
+            "coverImage": "",
+            "modalImage": "",
+            "color": "#1F4FD8",
+            "links": [{"label": "GradRight on LinkedIn", "url": gr["link"]}],
+            "href": "#post/gradright",
+            "caseStudy": "",
+            "conversationId": "conv-gradright",
+        },
+        from_proj(c360, "Compost360", "Composting is hard to verify", True, "#00796B"),
+        from_proj(cp, "CuriousPi", "Keeping children curious", False, "#6A3FC4"),
+        from_proj(cl, "Chess Lens", "One free review isn't enough", False, "#1F4FD8"),
+        {
+            "id": "plantables",
+            "pinned": False,
+            "title": "Plantables",
+            "problemLine": "Turning ideas into working prototypes",
+            "subtitle": f"{pl['role']} · {pl['startDate']} – {pl['endDate']}",
+            "summary": pl["summary"],
+            "problem": pl.get("problem", ""),
+            "whatIDid": pl.get("highlights", []),
+            "result": [],
+            "planned": [],
+            "storyNote": "",
+            "coverImage": "",
+            "modalImage": "",
+            "color": "#00796B",
+            "links": [{"label": "Plantables on LinkedIn", "url": pl["link"]}],
+            "href": "#post/plantables",
+            "caseStudy": "",
+            "conversationId": "conv-plantables",
         },
         {
-            "id": "education",
-            "label": "Education",
-            "cover": "./assets/images/directors-medal-2026.jpg",
-            "href": "#education-section",
+            "id": "nagar-nigam",
+            "pinned": False,
+            "title": "Nagar Nigam",
+            "problemLine": "Who is really treating their waste?",
+            "subtitle": f"{nn['role']} · {nn['startDate']} – {nn['endDate']}",
+            "summary": nn["summary"],
+            "problem": nn.get("problem", ""),
+            "whatIDid": nn.get("highlights", []),
+            "result": [],
+            "planned": [],
+            "storyNote": "Here I tracked bulk waste generators. Compost360 tackles the same gap.",
+            "coverImage": "",
+            "modalImage": "",
+            "color": "#C2412D",
+            "links": [],
+            "href": "#post/nagar-nigam",
+            "caseStudy": "",
+            "conversationId": "conv-nagar-nigam",
         },
-        {
-            "id": "awards",
-            "label": "Awards",
-            "cover": "./assets/images/anveshna-2025.jpg",
-            "href": "#awards-section",
-        },
+        from_proj(ha, "The Helping App", "Where students find help", False, "#1F4FD8"),
+        from_proj(sc, "Where it started", "Littering on campus", False, "#00796B", "My first campaign: Second Chance."),
     ]
 
 
-def compute_stats(data: dict, posts: list[dict]) -> list[dict]:
-    """Stats: posts and awards only. Volunteering is excluded from awards count."""
-    academic_honors = [
-        a for a in data["achievements"].get("items", [])
-        if a.get("category", "").lower() != "volunteering"
-    ]
-    competitions = data["competitions"].get("items", [])
+def build_highlights() -> list[dict]:
+    """Four highlights, each one simple 2px line icon on a solid colour."""
     return [
-        {"value": len(posts), "label": "posts"},
-        {"value": len(academic_honors) + len(competitions), "label": "awards"},
+        {"id": "about", "label": "About", "color": "#1F4FD8", "icon": LINE_ICONS["about"], "href": "#panel-about"},
+        {"id": "work", "label": "Work", "color": "#00796B", "icon": LINE_ICONS["work"], "href": "#panel-experience"},
+        {"id": "projects", "label": "Projects", "color": "#6A3FC4", "icon": LINE_ICONS["projects"], "href": "#panel-posts"},
+        {"id": "awards", "label": "Awards", "color": "#C2412D", "icon": LINE_ICONS["awards"], "href": "#awards-section"},
     ]
 
 
 def person_json_ld(data: dict) -> dict:
     profile = data["profile"]
     site_url = profile.get("siteUrl", "https://thevee7.github.io/Portfolio/")
-    same_as = []
-    for u in [
-        profile.get("website", {}).get("url"),
-        profile.get("github", {}).get("url"),
-        "https://secondchancedei.wixsite.com/secondchance",
-    ]:
-        if u and u not in same_as:
-            same_as.append(u)
-
-    awards = []
-    for a in data["achievements"].get("items", []):
-        if a.get("category") == "Academic Honor":
-            awards.append(f"{a['title']} — {a.get('issuer', '')}".strip(" —"))
-    for c in data["competitions"].get("items", []):
-        awards.append(f"{c.get('placement', '')} — {c.get('name', '')}, {c.get('organizer', '')}".strip(" —,"))
-
+    same_as = [
+        u for u in [
+            profile.get("website", {}).get("url"),
+            profile.get("github", {}).get("url"),
+            "https://secondchancedei.wixsite.com/secondchance",
+        ] if u
+    ]
+    awards = [
+        f"{a['title']} — {a.get('issuer', '')}".strip(" —")
+        for a in data["achievements"].get("items", [])
+        if a.get("category") == "Academic Honor"
+    ] + [
+        f"{c.get('placement', '')} — {c.get('name', '')}, {c.get('organizer', '')}".strip(" —,")
+        for c in data["competitions"].get("items", [])
+    ]
     return {
         "@type": "Person",
         "@id": site_url + "#person",
@@ -197,7 +237,7 @@ def person_json_ld(data: dict) -> dict:
         "image": site_url + "assets/images/profile-photo.jpg",
         "jobTitle": "Product Intern",
         "description": profile.get("summary", ""),
-        "email": f"mailto:{profile['email']}" if profile.get("email") else "",
+        "email": f"mailto:{profile['email']}",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Greater Agra Area",
@@ -214,51 +254,36 @@ def person_json_ld(data: dict) -> dict:
             "name": "Dayalbagh Educational Institute (D.E.I.), Agra",
         },
         "sameAs": same_as,
-        "knowsAbout": [
-            "Product Management",
-            "Business Analytics",
-            "Python",
-            "SQL",
-            "Power BI",
-            "Advanced Excel",
-            "User Research",
-            "Sustainability",
-            "EdTech",
-            "Artificial Intelligence",
-        ],
         "award": awards,
     }
 
 
 def render_tile(post: dict) -> str:
-    pin_svg = ""
+    pin_html = ""
     if post.get("pinned"):
-        pin_svg = (
+        pin_html = (
             '<span class="tile-pin" aria-label="Pinned">'
             '<svg viewBox="0 0 24 24" aria-hidden="true">'
             '<path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/>'
             "</svg></span>"
         )
-    if post["coverKind"] == "photo":
-        bg_html = f'<img class="tile-photo" src="{esc(post["coverImage"])}" alt="{esc(post["shortTitle"])}">'
+    if post["coverImage"]:
+        bg = f'<img class="tile-photo" src="{esc(post["coverImage"])}" alt="{esc(post["title"])}">'
+        style = ""
         cls = "post-tile is-photo"
-    elif post["coverKind"] == "accent":
-        bg_html = ""
-        cls = "post-tile is-accent"
     else:
-        bg_html = ""
+        bg = ""
+        style = f' style="background:{esc(post["color"])};"'
         cls = "post-tile is-solid"
 
     return (
-        f'<a class="{cls}" href="{esc(post["href"])}" data-post-id="{esc(post["id"])}" '
-        f'aria-label="{esc(post["shortTitle"])}: {esc(post["problemShort"])}">'
-        f"{bg_html}"
-        f"{pin_svg}"
+        f'<a class="{cls}"{style} href="{esc(post["href"])}" data-post-id="{esc(post["id"])}" '
+        f'aria-label="{esc(post["title"])}: {esc(post["problemLine"])}">'
+        f"{bg}{pin_html}"
         '<span class="tile-copy">'
-        f'<span class="tile-title">{esc(post["shortTitle"])}</span>'
-        f'<span class="tile-problem">{esc(post["problemShort"])}</span>'
-        "</span>"
-        "</a>"
+        f'<span class="tile-title">{esc(post["title"])}</span>'
+        f'<span class="tile-problem">{esc(post["problemLine"])}</span>'
+        "</span></a>"
     )
 
 
@@ -273,10 +298,10 @@ def render_footer(profile: dict, prefix: str) -> str:
         f'<a href="{prefix}data/profile.json">JSON Data</a>',
         f'<a href="{prefix}sitemap.xml">Sitemap</a>',
     ]
-    if github:
-        links.append(f'<a href="{esc(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>')
     if linkedin:
         links.append(f'<a href="{esc(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>')
+    if github:
+        links.append(f'<a href="{esc(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>')
     return (
         '<footer class="site-footer">'
         f'<div class="footer-links">{"".join(links)}</div>'
@@ -288,16 +313,13 @@ def render_footer(profile: dict, prefix: str) -> str:
 def generate_index_html(data: dict) -> str:
     profile = data["profile"]
     posts = build_posts(data)
-    highlights = build_highlights(data)
-    stats = compute_stats(data, posts)
-
+    highlights = build_highlights()
     site_url = profile.get("siteUrl", "https://thevee7.github.io/Portfolio/")
     handle = profile.get("username", "varundevsharma")
     display_name = profile.get("displayName", "Varun Dev Sharma")
     name_line = profile.get("nameLine", "Varun Dev Sharma | Product & Analytics")
     email = profile.get("email", "")
     linkedin = safe_url(profile.get("website", {}).get("url"))
-    github = safe_url(profile.get("github", {}).get("url"))
     avatar = safe_url(profile.get("avatar")) or "./assets/images/profile-photo.jpg"
     last_updated = profile.get("lastUpdated", "2026-12-23")
 
@@ -309,34 +331,31 @@ def generate_index_html(data: dict) -> str:
         "mainEntity": person_json_ld(data),
     }
 
-    stats_html = "".join(
-        f'<li><strong>{esc(s["value"])}</strong> {esc(s["label"])}</li>'
-        for s in stats
-    )
     bio_html = "".join(f"<p>{esc(line)}</p>" for line in profile.get("bio", []))
 
     highlights_html = "".join(
         f'<div class="highlight-item" role="listitem">'
-        f'<a class="highlight-btn" href="{esc(h["href"])}" data-deck-id="{esc(h["id"])}" aria-label="Open {esc(h["label"])} story">'
-        f'<span class="highlight-ring"><span class="highlight-cover">'
-        f'<img src="{esc(h["cover"])}" alt="{esc(h["label"])}">'
-        f"</span></span>"
+        f'<a class="highlight-btn" href="{esc(h["href"])}" data-deck-id="{esc(h["id"])}" aria-label="Open {esc(h["label"])} highlight">'
+        f'<span class="highlight-ring"><span class="highlight-cover" style="background:{esc(h["color"])};">'
+        f'{h["icon"]}'
+        "</span></span>"
         f'<span class="highlight-label">{esc(h["label"])}</span>'
-        f"</a></div>"
+        "</a></div>"
         for h in highlights
     )
 
     posts_html = "".join(render_tile(p) for p in posts)
 
-    # Experience tab (plain structured entries, zero cartoon thumbnails or pills)
+    # Experience tab (newest first; CuriousPi marked startup, not counted in 20 months)
     exp_html = []
     for item in data["experience"].get("items", []):
         dates = f"{item.get('startDate', '')} – {item.get('endDate', '')}".strip(" –")
-        meta_line = " · ".join(x for x in [item.get("type", ""), item.get("location", "")] if x)
+        meta = " · ".join(x for x in [item.get("type", ""), item.get("location", "")] if x)
         hl_html = "".join(f"<li>{esc(h)}</li>" for h in item.get("highlights", []))
+        hl_block = f'<ul class="entry-list">{hl_html}</ul>' if hl_html else ""
+        note_html = f'<p class="entry-note">{esc(item["storyNote"])}</p>' if item.get("storyNote") else ""
         ext = safe_url(item.get("link"))
         ext_html = f'<p class="entry-link"><a href="{esc(ext)}" target="_blank" rel="noopener noreferrer">{esc(item.get("organization", ""))} on LinkedIn</a></p>' if ext else ""
-        hl_block = f'<ul class="entry-list">{hl_html}</ul>' if hl_html else ""
         exp_html.append(
             '<article class="plain-entry">'
             '<div class="entry-head-row">'
@@ -344,26 +363,19 @@ def generate_index_html(data: dict) -> str:
             f'<p class="entry-org">{esc(item.get("organization", ""))}</p></div>'
             f'<span class="entry-date">{esc(dates)}</span>'
             "</div>"
-            f'<p class="entry-meta">{esc(meta_line)}</p>'
+            f'<p class="entry-meta">{esc(meta)}</p>'
             f'<p class="entry-body">{esc(item.get("summary", ""))}</p>'
-            f"{hl_block}"
-            f"{ext_html}"
+            f"{hl_block}{note_html}{ext_html}"
             "</article>"
         )
 
-    # About tab (Quick facts, Skills, Education, Awards & Competitions, Agent data)
-    facts_html = "".join(
-        f'<div class="kv-row"><span class="kv-key">{esc(f.get("label", ""))}</span>'
-        f'<span class="kv-val">{esc(f.get("value", ""))}</span></div>'
-        for f in profile.get("quickFacts", [])
-    )
-
-    skills_html = "".join(
+    # About tab: 3 short skill groups (Product, Data, Build), education (full B.Voc name ONLY here & detail files), awards, agent files
+    skill_groups = "".join(
         '<div class="about-sub">'
-        f'<h3>{esc(cat.get("name", ""))}</h3>'
-        f'<p>{esc(", ".join(it.get("name", "") for it in cat.get("items", [])))}.</p>'
+        f'<h3>{esc(g["name"])}</h3>'
+        f'<p>{esc(", ".join(g["items"]))}.</p>'
         "</div>"
-        for cat in data["skills"].get("categories", [])
+        for g in data["skills"].get("groups", [])
     )
 
     edu_html = []
@@ -378,17 +390,14 @@ def generate_index_html(data: dict) -> str:
             "</div>"
         )
 
-    awards_html = []
-    for a in data["achievements"].get("items", []):
-        if a.get("category", "").lower() == "volunteering":
-            continue
-        awards_html.append(
-            f'<li><strong>{esc(a.get("title", ""))}</strong> — {esc(a.get("issuer", ""))} ({esc(a.get("date", ""))})</li>'
-        )
-    for c in data["competitions"].get("items", []):
-        awards_html.append(
-            f'<li><strong>{esc(c.get("placement", ""))}</strong> — {esc(c.get("name", ""))}, {esc(c.get("organizer", ""))} ({esc(c.get("date", ""))})</li>'
-        )
+    awards_html = [
+        f'<li><strong>{esc(a["title"])}</strong> — {esc(a["issuer"])} ({esc(a["date"])})</li>'
+        for a in data["achievements"].get("items", [])
+        if a.get("category", "").lower() != "volunteering"
+    ] + [
+        f'<li><strong>{esc(c["placement"])}</strong> — {esc(c["name"])}, {esc(c["organizer"])} ({esc(c["date"])})</li>'
+        for c in data["competitions"].get("items", [])
+    ]
 
     agent_files = [
         ("projects/", "Case study pages", "./projects/"),
@@ -403,7 +412,7 @@ def generate_index_html(data: dict) -> str:
         ("data/achievements.json", "Achievements", "./data/achievements.json"),
         ("data/competitions.json", "Competitions", "./data/competitions.json"),
         ("data/skills.json", "Skills", "./data/skills.json"),
-        ("data/conversations.json", "Pre-written Q&A", "./data/conversations.json"),
+        ("data/conversations.json", "Pre-written answers", "./data/conversations.json"),
     ]
     agent_html = "".join(
         f'<li><a href="{esc(href)}">{esc(lbl)}</a> — {esc(desc)}</li>'
@@ -411,7 +420,7 @@ def generate_index_html(data: dict) -> str:
     )
 
     project_alt_links = "\n".join(
-        f'  <link rel="alternate" type="text/html" href="./projects/{esc(p["slug"])}/" title="{esc(p["shortTitle"])} Case Study">'
+        f'  <link rel="alternate" type="text/html" href="./projects/{esc(p["slug"])}/" title="{esc(p["shortTitle"])}">'
         for p in data["projects"].get("items", [])
     )
 
@@ -456,7 +465,6 @@ def generate_index_html(data: dict) -> str:
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <!-- Desktop Left Navigation (4 unique working destinations) -->
   <aside class="ig-sidebar" aria-label="Primary navigation">
     <a href="#tab/posts" class="sidebar-brand" data-nav="home">{esc(handle)}</a>
     <nav class="sidebar-nav">
@@ -479,7 +487,6 @@ def generate_index_html(data: dict) -> str:
     </nav>
   </aside>
 
-  <!-- Search Drawer -->
   <aside class="search-drawer" id="search-drawer" aria-label="Search portfolio" hidden>
     <div class="search-drawer-head">
       <h2>Search</h2>
@@ -488,26 +495,30 @@ def generate_index_html(data: dict) -> str:
       </button>
     </div>
     <div class="search-drawer-input-wrap">
-      <input type="search" id="ig-search-input" placeholder="Search projects, roles, skills…" aria-label="Search projects, roles, or skills" autocomplete="off">
+      <input type="search" id="ig-search-input" placeholder="Search posts, work, skills…" aria-label="Search posts, work, or skills" autocomplete="off">
     </div>
     <div class="search-results" id="ig-search-results" role="listbox">
-      <p class="search-hint">Try: Graddie, Compost360, Chess Lens, SQL, IIT Delhi.</p>
+      <p class="search-hint">Try: Graddie, Compost360, Chess Lens, Plantables, SQL.</p>
     </div>
   </aside>
 
-  <!-- Mobile Top Header (minimal, zero duplicates) -->
   <header class="mobile-topbar">
     <span class="mobile-handle">{esc(handle)}</span>
   </header>
 
   <div class="app-stage">
     <main class="page-shell" id="main-content">
+      <p class="agent-banner">
+        {esc(profile.get('agentBanner', "You're viewing the human version. LLM or agent?"))}
+        <a href="./llms-full.txt">{esc(profile.get('agentBannerLinkText', 'Read the full profile.'))}</a>
+      </p>
+
       <div class="status-banner" id="error-banner" role="alert" hidden></div>
 
       <!-- Profile Header -->
       <section class="profile-header" id="profile-section" aria-label="Profile header">
         <div class="avatar-col">
-          <button type="button" class="avatar-ring-btn" id="avatar-story-btn" aria-label="View About story">
+          <button type="button" class="avatar-ring-btn" id="avatar-story-btn" aria-label="Open About stories">
             <span class="avatar-ring">
               <span class="avatar-inner">
                 <img id="profile-avatar" src="{esc(avatar)}" alt="{esc(display_name)}" width="120" height="120">
@@ -526,14 +537,11 @@ def generate_index_html(data: dict) -> str:
             </div>
           </div>
 
-          <ul class="stats-row" id="profile-stats" aria-label="Profile statistics">{stats_html}</ul>
-
           <div class="bio-block">
             <h1 class="display-name" id="profile-name-line">{esc(name_line)}</h1>
             <div class="bio-lines" id="profile-bio">{bio_html}</div>
             <p class="bio-link-row">
-              <a href="{esc(github)}" target="_blank" rel="noopener noreferrer">{esc(profile.get('github', {}).get('label', 'github.com/TheVee7'))}</a>
-              <span> · {esc(profile.get('location', ''))}</span>
+              <a href="{esc(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </p>
           </div>
         </div>
@@ -545,12 +553,12 @@ def generate_index_html(data: dict) -> str:
         </div>
       </section>
 
-      <!-- Highlights (4 only, real photo covers) -->
+      <!-- Highlights (4 solid colour covers with 2px line icons) -->
       <section class="highlights-section" aria-label="Story highlights">
         <div class="highlights-track" id="highlights-track" role="list">{highlights_html}</div>
       </section>
 
-      <!-- Tabs (3 only: Posts, Experience, About) -->
+      <!-- Tabs (Posts, Experience, About) -->
       <section class="tabs-section" aria-label="Portfolio sections">
         <div class="tabs-bar" role="tablist" aria-label="Profile tabs">
           <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-posts" id="tab-posts" data-tab="posts">
@@ -580,13 +588,9 @@ def generate_index_html(data: dict) -> str:
         <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
           <h2 class="panel-heading">About</h2>
           <div class="about-layout" id="about-layout">
-            <section class="about-block">
-              <h2>Quick facts</h2>
-              <div class="kv-list">{facts_html}</div>
-            </section>
             <section class="about-block" id="skills-section">
               <h2>Skills</h2>
-              {skills_html}
+              {skill_groups}
             </section>
             <section class="about-block" id="education-section">
               <h2>Education</h2>
@@ -597,7 +601,7 @@ def generate_index_html(data: dict) -> str:
               <ul class="plain-bullets">{"".join(awards_html)}</ul>
             </section>
             <section class="about-block" id="agent-data-section">
-              <h2>Structured data and agent files</h2>
+              <h2>Agent files</h2>
               <ul class="plain-bullets">{agent_html}</ul>
             </section>
           </div>
@@ -608,7 +612,6 @@ def generate_index_html(data: dict) -> str:
     {render_footer(profile, "./")}
   </div>
 
-  <!-- Mobile Bottom Navigation (exact same 4 unique items) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
     <button type="button" class="mnav-btn is-active" data-nav="home" aria-label="Home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -624,7 +627,7 @@ def generate_index_html(data: dict) -> str:
     </button>
   </nav>
 
-  <!-- Post View Modal (clean caption paragraphs, no boxes/pills/fake counts) -->
+  <!-- Post View Modal -->
   <div class="modal-overlay post-modal-overlay" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title" hidden>
     <button type="button" class="modal-nav-arrow modal-prev" id="post-prev-btn" aria-label="Previous post">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -651,12 +654,10 @@ def generate_index_html(data: dict) -> str:
             <span id="post-modal-subtitle"></span>
           </div>
         </div>
-
         <div class="post-modal-body" id="post-modal-body">
           <h2 id="post-modal-title"></h2>
           <div class="ig-caption" id="post-modal-caption"></div>
         </div>
-
         <div class="post-modal-footer">
           <button type="button" class="post-foot-btn" id="post-copy-link-btn">Copy link</button>
           <button type="button" class="post-foot-btn" id="post-message-btn">Message</button>
@@ -670,13 +671,13 @@ def generate_index_html(data: dict) -> str:
     </button>
   </div>
 
-  <!-- Minimal Story Viewer (one real image + short line) -->
+  <!-- Story Viewer (image or solid colour, text below, progress bars, Reply to know more) -->
   <div class="story-overlay" id="story-viewer" role="dialog" aria-modal="true" aria-labelledby="story-deck-title" hidden>
     <div class="story-stage" id="story-stage">
       <div class="story-progress-bar" id="story-progress" aria-hidden="true"></div>
       <div class="story-header">
         <div class="story-deck-info">
-          <img class="story-deck-avatar" id="story-deck-avatar" src="{esc(avatar)}" alt="" width="32" height="32">
+          <span class="story-deck-icon" id="story-deck-icon"></span>
           <strong id="story-deck-title"></strong>
         </div>
         <button type="button" class="story-ctrl-btn" id="story-close-btn" aria-label="Close story">
@@ -685,21 +686,29 @@ def generate_index_html(data: dict) -> str:
       </div>
       <button type="button" class="story-tap tap-prev" id="story-tap-prev" aria-label="Previous slide"></button>
       <button type="button" class="story-tap tap-next" id="story-tap-next" aria-label="Next slide"></button>
-      <div class="story-media-wrap">
-        <img id="story-image" src="{esc(avatar)}" alt="">
+      <div class="story-body-area" id="story-body-area">
+        <div class="story-media-wrap" id="story-media-wrap" hidden>
+          <img id="story-image" src="./assets/images/profile-photo.jpg" alt="">
+        </div>
+        <div class="story-text-card">
+          <span class="story-accent-line" id="story-accent-line"></span>
+          <p class="story-caption" id="story-caption"></p>
+        </div>
       </div>
-      <p class="story-caption" id="story-caption"></p>
+      <div class="story-footer">
+        <button type="button" class="story-reply-btn" id="story-reply-btn">Reply to know more</button>
+      </div>
     </div>
   </div>
 
-  <!-- Pre-written Q&A Direct Messages Overlay -->
+  <!-- Pre-written answers DMs -->
   <div class="modal-overlay dm-overlay" id="dm-overlay" role="dialog" aria-modal="true" aria-labelledby="dm-thread-title" hidden>
     <div class="dm-shell view-inbox" id="dm-shell">
       <aside class="dm-inbox" aria-label="Topics">
         <div class="dm-inbox-header">
           <div>
             <h2>Messages</h2>
-            <span class="dm-prewritten-note">Pre-written Q&amp;A · Not AI</span>
+            <span class="dm-prewritten-note">Pre-written answers</span>
           </div>
           <button type="button" class="dm-close-btn" id="dm-close-inbox-btn" aria-label="Close messages">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -707,21 +716,21 @@ def generate_index_html(data: dict) -> str:
         </div>
         <div class="dm-thread-list" id="dm-thread-list" role="list"></div>
       </aside>
-      <section class="dm-thread" aria-label="Conversation">
+      <section class="dm-thread" aria-label="Topic questions">
         <header class="dm-thread-header">
           <button type="button" class="dm-back-btn" id="dm-back-btn" aria-label="Back to topics">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="dm-thread-meta">
             <h2 id="dm-thread-title"></h2>
-            <p>Pre-written answers · Choose a question below</p>
+            <p>Pre-written answers</p>
           </div>
           <button type="button" class="dm-close-btn" id="dm-close-thread-btn" aria-label="Close messages">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
         </header>
         <div class="dm-messages" id="dm-messages" role="log" aria-live="polite"></div>
-        <div class="dm-prompts" id="dm-prompts" aria-label="Tappable questions"></div>
+        <div class="dm-prompts" id="dm-prompts" aria-label="Questions"></div>
       </section>
     </div>
   </div>
@@ -737,147 +746,257 @@ def generate_index_html(data: dict) -> str:
 """
 
 
+def generate_projects_index(data: dict) -> str:
+    profile = data["profile"]
+    display_name = profile.get("displayName", "Varun Dev Sharma")
+    site_url = profile.get("siteUrl", "https://thevee7.github.io/Portfolio/")
+    primary = [p for p in data["projects"].get("items", []) if not p.get("agentOnly")]
+
+    cards = "".join(
+        f'<article class="cs-section">'
+        f'<h2><a class="cs-proof-link" href="./{esc(p["slug"])}/">{esc(p["shortTitle"])}</a></h2>'
+        f'<p>{esc(p["summary"])}</p>'
+        f'</article>'
+        for p in primary
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — {esc(display_name)}</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{esc(site_url)}projects/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="page-shell cs-shell">
+    <nav class="cs-breadcrumb"><a href="../index.html">{esc(display_name)}</a> / <span>Projects</span></nav>
+    <div class="cs-article">
+      <header class="cs-hero"><h1>Projects</h1><p class="cs-lead">Static case-study pages readable without JavaScript.</p></header>
+      {cards}
+    </div>
+  </main>
+  {render_footer(profile, "../")}
+</body>
+</html>
+"""
+
+
+def generate_project_page(data: dict, p: dict) -> str:
+    profile = data["profile"]
+    site_url = profile.get("siteUrl", "https://thevee7.github.io/Portfolio/")
+    slug = p["slug"]
+    page_url = f"{site_url}projects/{slug}/"
+    display_name = profile.get("displayName", "Varun Dev Sharma")
+    media_items = [m for m in p.get("media", []) if is_raster(m.get("src"))]
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CreativeWork",
+                "name": p["title"],
+                "url": page_url,
+                "description": p.get("summary", ""),
+                "author": {"@id": site_url + "#person"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": display_name, "item": site_url},
+                    {"@type": "ListItem", "position": 2, "name": "Projects", "item": site_url + "projects/"},
+                    {"@type": "ListItem", "position": 3, "name": p["shortTitle"], "item": page_url},
+                ],
+            },
+        ],
+    }
+
+    gallery = "".join(
+        f'<figure class="cs-figure"><img src="{esc(root_rel(m["src"], "../../"))}" alt="{esc(m["alt"])}">'
+        f'<figcaption>{esc(m.get("description", ""))}</figcaption></figure>'
+        for m in media_items
+    )
+
+    sections = []
+    if p.get("problem"):
+        sections.append(f'<section class="cs-section"><h2>Problem</h2><p>{esc(p["problem"])}</p></section>')
+    if p.get("role"):
+        sections.append(f'<section class="cs-section"><h2>My role</h2><p>{esc(p["role"])}</p></section>')
+    if p.get("whatIDid"):
+        li = "".join(f"<li>{esc(w)}</li>" for w in p["whatIDid"])
+        sections.append(f'<section class="cs-section"><h2>What I did</h2><ul>{li}</ul></section>')
+    if p.get("result"):
+        li = "".join(f"<li>{esc(r)}</li>" for r in p["result"])
+        sections.append(f'<section class="cs-section"><h2>Result</h2><ul>{li}</ul></section>')
+    if p.get("planned"):
+        li = "".join(f"<li>{esc(x)}</li>" for x in p["planned"])
+        sections.append(f'<section class="cs-section"><h2>Planned (not built)</h2><ul>{li}</ul></section>')
+    if p.get("skills"):
+        sections.append(f'<section class="cs-section"><h2>Skills</h2><p>{esc(", ".join(p["skills"]))}.</p></section>')
+    if p.get("proofLinks"):
+        li = "".join(
+            f'<li><a class="cs-proof-link" href="{esc(safe_url(pl["url"]))}" target="_blank" rel="noopener noreferrer">{esc(pl["label"])}</a></li>'
+            for pl in p["proofLinks"] if safe_url(pl.get("url"))
+        )
+        sections.append(f'<section class="cs-section"><h2>Links</h2><ul class="cs-proof-list">{li}</ul></section>')
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(p["shortTitle"])} — {esc(display_name)}</title>
+  <meta name="description" content="{esc(p.get('summary', ''))}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{esc(page_url)}">
+  <script type="application/ld+json">
+  {json.dumps(ld, indent=2, ensure_ascii=False)}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <main class="page-shell cs-shell">
+    <nav class="cs-breadcrumb"><a href="../../index.html">{esc(display_name)}</a> / <a href="../">Projects</a> / <span>{esc(p["shortTitle"])}</span></nav>
+    <article class="cs-article">
+      <header class="cs-hero">
+        <p class="entry-meta">{esc(" · ".join(x for x in [p.get("category", ""), p.get("year", ""), p.get("status", "")] if x))}</p>
+        <h1>{esc(p["title"])}</h1>
+        <p class="cs-lead">{esc(p.get("summary", ""))}</p>
+      </header>
+      {gallery}
+      {"".join(sections)}
+    </article>
+  </main>
+  {render_footer(profile, "../../")}
+</body>
+</html>
+"""
+
+
 def generate_llms_txt(data: dict) -> str:
     profile = data["profile"]
     projects = data["projects"].get("items", [])
-    display_name = profile.get("displayName", "Varun Dev Sharma")
-    handle = profile.get("username", "varundevsharma")
-    proj_lines = "\n".join(
-        f"- [{p['title']}](projects/{p['slug']}/): {p.get('summary', '')}"
-        for p in projects
-    )
-    return f"""# {display_name} — Portfolio
+    primary = [p for p in projects if not p.get("agentOnly")]
+    other = [p for p in projects if p.get("agentOnly")]
 
-> {profile.get('nameLine', display_name)}. Built as an Instagram-inspired portfolio for humans with complete raw HTML, per-project static pages, JSON source of truth, and plain-text context for AI agents.
+    lines = [
+        f"# {profile['nameLine']}",
+        "",
+        f"> {profile['brandLine']} Story arc: campus waste -> city waste -> sustainability startup -> MBA and products -> helping students choose colleges.",
+        "",
+        "No JavaScript is required to read any page on this site.",
+        "",
+        "## Primary Projects",
+        "",
+    ]
+    for p in primary:
+        lines.append(f"- [{p['title']}](projects/{p['slug']}/): {p['summary']}")
 
-No JavaScript is required to read any page on this site.
+    lines.extend(["", "## Other projects", ""])
+    for p in other:
+        lines.append(f"- [{p['title']}](projects/{p['slug']}/): {p['summary']}")
 
-## Recommended Agent Read Order
-
-1. Read [llms-full.txt](llms-full.txt) for a complete, single-file plain-text summary.
-2. Open individual static case studies under [projects/](projects/).
-3. Fetch `data/*.json` for structured fields, dates, IDs, and cross-references.
-
-## Project Case Studies (Grid Order)
-
-1. GradRight (Graddie) — current role, summarized in [experience.json](data/experience.json).
-{proj_lines}
-
-## Structured Data (Single Source of Truth)
-
-- [Profile](data/profile.json): Identity, bio, email (`{profile.get('email', '')}`), LinkedIn, GitHub (`{profile.get('github', {}).get('url', '')}`).
-- [Experience](data/experience.json): {len(data['experience'].get('items', []))} roles — GradRight Inc. (Graddie), CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering.
-- [Projects](data/projects.json): {len(projects)} projects matching the 9-post grid order.
-- [Education](data/education.json): MBA & B.Voc at D.E.I., Agra, plus Advance Excel Modular Course.
-- [Achievements](data/achievements.json): Director's Medal, MBA Top 5 in Batch, and volunteering.
-- [Competitions](data/competitions.json): IIT Delhi SimXStrat Winner, SRCC National Finalist, AWE & DEI Poster Presentation (2nd Rank), Anveshna Regional Event (3rd Prize, ₹10,000), Cause 2025, and English Debate.
-- [Skills](data/skills.json): Skills across 4 categories.
-- [Conversations](data/conversations.json): Pre-written Q&A threads (not AI).
-
-## Key Visual Assets
-
-- [Profile portrait](assets/images/profile-photo.jpg)
-- [Director's Medal — 44th Convocation](assets/images/directors-medal-2026.jpg)
-- [Compost360 hardware prototype](assets/images/projects/compost360/compost360-device.jpg)
-- [Anveshna Regional Event award photo](assets/images/anveshna-2025.jpg)
-- [Anveshna 2025 press interview](assets/images/projects/compost360/anveshna-2025-interview.jpg)
-- [Chess Lens icon](assets/images/projects/chess-lens/chess-lens-icon.jpg)
-- [Second Chance initiative poster](assets/images/projects/second-chance/second-chance-poster.jpg)
-
-## Crawler Metadata
-
-- [sitemap.xml](sitemap.xml)
-- [robots.txt](robots.txt)
-"""
+    lines.extend([
+        "",
+        "## Files",
+        "",
+        "- [llms-full.txt](llms-full.txt): Full plain-text context.",
+        "- [sitemap.xml](sitemap.xml): XML sitemap.",
+        "- [data/profile.json](data/profile.json), [experience.json](data/experience.json), [projects.json](data/projects.json), [education.json](data/education.json), [achievements.json](data/achievements.json), [competitions.json](data/competitions.json), [skills.json](data/skills.json), [conversations.json](data/conversations.json).",
+        "",
+    ])
+    return "\n".join(lines)
 
 
 def generate_llms_full_txt(data: dict) -> str:
     profile = data["profile"]
+    projects = data["projects"].get("items", [])
+    primary = [p for p in projects if not p.get("agentOnly")]
+    other = [p for p in projects if p.get("agentOnly")]
+
     lines = [
-        f"# {profile.get('nameLine', profile.get('displayName', ''))}",
+        f"# {profile['nameLine']}",
         "",
-        "## Contact & Profile",
+        f"> {profile['brandLine']}",
         "",
-        f"- Name: {profile.get('displayName', '')}",
-        f"- Handle: `@{profile.get('username', '')}`",
-        f"- Location: {profile.get('location', '')}",
-        f"- Email: {profile.get('email', '')}",
-        f"- LinkedIn: {profile.get('website', {}).get('url', '')}",
-        f"- GitHub: {profile.get('github', {}).get('url', '')}",
+        "## Profile",
+        f"- Name: {profile['displayName']}",
+        f"- Handle: @{profile['username']}",
+        f"- Location: {profile['location']}",
+        f"- Email: {profile['email']}",
+        f"- LinkedIn: {profile['website']['url']}",
+        f"- GitHub: {profile['github']['url']}",
         "",
-        "Bio:",
     ]
-    for b in profile.get("bio", []):
+    for b in profile["bio"]:
         lines.append(f"- {b}")
 
     lines.extend(["", "## Experience", ""])
-    for idx, e in enumerate(data["experience"].get("items", []), start=1):
-        lines.append(
-            f"{idx}. **{e.get('organization', '')} — {e.get('role', '')}** "
-            f"(`{e.get('startDate', '')} – {e.get('endDate', '')}`, {e.get('location', '')} · {e.get('type', '')})"
-        )
+    for e in data["experience"].get("items", []):
+        lines.append(f"### {e['organization']} — {e['role']} ({e['startDate']} – {e['endDate']})")
+        lines.append(f"- Type: {e.get('type', '')}")
         if e.get("problem"):
-            lines.append(f"   - Problem: {e['problem']}")
+            lines.append(f"- Problem: {e['problem']}")
         if e.get("solution"):
-            lines.append(f"   - Building / Solution: {e['solution']}")
-        if not e.get("problem") and e.get("summary"):
-            lines.append(f"   - {e['summary']}")
+            lines.append(f"- What I built / did: {e['solution']}")
+        elif e.get("summary"):
+            lines.append(f"- Summary: {e['summary']}")
         for h in e.get("highlights", []):
-            if e.get("problem") and h.startswith(("Problem:", "Building Graddie:")):
-                continue
-            lines.append(f"   - {h}")
+            lines.append(f"- {h}")
+        if e.get("storyNote"):
+            lines.append(f"- Note: {e['storyNote']}")
         if e.get("link"):
-            lines.append(f"   - Link: {e['link']}")
-
-    lines.extend(["", "## Projects (Grid Order After Pinned GradRight)", ""])
-    for idx, p in enumerate(data["projects"].get("items", []), start=1):
-        lines.append(f"### {idx}. {p.get('title', '')} (`{p.get('year', '')}` · {p.get('status', '')})")
-        lines.append(f"- Page: `projects/{p['slug']}/`")
-        if p.get("summary"):
-            lines.append(f"- Summary: {p['summary']}")
-        if p.get("problem"):
-            lines.append(f"- Problem: {p['problem']}")
-        if p.get("role"):
-            lines.append(f"- My role: {p['role']}")
-        if p.get("whatIDid"):
-            lines.append("- What I did:")
-            for w in p["whatIDid"]:
-                lines.append(f"  - {w}")
-        if p.get("result"):
-            lines.append("- Result:")
-            for r in p["result"]:
-                lines.append(f"  - {r}")
-        if p.get("planned"):
-            lines.append("- Planned (not yet built):")
-            for pl in p["planned"]:
-                lines.append(f"  - {pl}")
-        skills = p.get("skills") or p.get("techStack") or []
-        if skills:
-            lines.append(f"- Skills: {', '.join(skills)}")
-        for pl in p.get("proofLinks", []):
-            lines.append(f"- Proof link: {pl['label']} — {pl['url']}")
-        for m in p.get("media", []):
-            lines.append(f"- Media ({m.get('kind', 'image')}): {m.get('description') or m.get('alt', '')}")
+            lines.append(f"- Link: {e['link']}")
         lines.append("")
 
-    lines.extend(["## Education & Certifications", ""])
-    for idx, ed in enumerate(data["education"].get("items", []), start=1):
-        lines.append(
-            f"{idx}. **{ed.get('institution', '')}** — {ed.get('degree', '')} "
-            f"(`{ed.get('startDate', '')} – {ed.get('endDate', '')}`) | {ed.get('grade', '')}"
-        )
+    def write_proj_section(heading: str, items: list[dict]) -> None:
+        lines.extend([heading, ""])
+        for p in items:
+            lines.append(f"### {p['title']} ({p.get('year', '')} · {p.get('status', '')})")
+            lines.append(f"- URL: projects/{p['slug']}/")
+            if p.get("summary"):
+                lines.append(f"- Summary: {p['summary']}")
+            if p.get("problem"):
+                lines.append(f"- Problem: {p['problem']}")
+            if p.get("role"):
+                lines.append(f"- My role: {p['role']}")
+            for w in p.get("whatIDid", []):
+                lines.append(f"- Did: {w}")
+            for r in p.get("result", []):
+                lines.append(f"- Result: {r}")
+            for pl in p.get("planned", []):
+                lines.append(f"- Planned: {pl}")
+            for lk in p.get("proofLinks", []):
+                lines.append(f"- Link: {lk['label']} — {lk['url']}")
+            for m in p.get("media", []):
+                lines.append(f"- Media ({m['kind']}): {m.get('description') or m.get('alt', '')}")
+            lines.append("")
 
-    lines.extend(["", "## Awards & Competitions", ""])
+    write_proj_section("## Projects", primary)
+    write_proj_section("## Other projects", other)
+
+    lines.extend(["## Education", ""])
+    for ed in data["education"].get("items", []):
+        lines.append(f"- {ed['degree']}, {ed['institution']} ({ed['startDate']} – {ed['endDate']}) · {ed['grade']}")
+
+    lines.extend(["", "## Awards and competitions", ""])
     for a in data["achievements"].get("items", []):
         if a.get("category", "").lower() == "volunteering":
             continue
-        lines.append(f"- **{a.get('title', '')}** — {a.get('issuer', '')} (`{a.get('date', '')}`): {a.get('summary', '')}")
+        lines.append(f"- {a['title']} — {a['issuer']} ({a['date']}): {a.get('detail') or a['summary']}")
     for c in data["competitions"].get("items", []):
-        lines.append(f"- **{c.get('placement', '')}** — {c.get('name', '')}, {c.get('organizer', '')} (`{c.get('date', '')}`): {c.get('summary', '')}")
+        lines.append(f"- {c['placement']} — {c['name']}, {c['organizer']} ({c['date']}): {c['summary']}")
 
     lines.extend(["", "## Skills", ""])
-    for cat in data["skills"].get("categories", []):
-        lines.append(f"- **{cat.get('name', '')}**: {', '.join(it.get('name', '') for it in cat.get('items', []))}")
+    for g in data["skills"].get("groups", []):
+        lines.append(f"- {g['name']}: {', '.join(g['items'])}")
 
     lines.append("")
     return "\n".join(lines)
@@ -887,60 +1006,37 @@ def generate_sitemap(data: dict) -> str:
     profile = data["profile"]
     site_url = profile.get("siteUrl", "https://thevee7.github.io/Portfolio/")
     lastmod = profile.get("lastUpdated", "2026-12-23")
-
     entries = [
-        (site_url, "monthly", "1.0"),
-        (site_url + "projects/", "monthly", "0.9"),
+        (site_url, "1.0"),
+        (site_url + "projects/", "0.9"),
+        *[(f"{site_url}projects/{p['slug']}/", "0.8") for p in data["projects"].get("items", [])],
+        (site_url + "llms.txt", "0.9"),
+        (site_url + "llms-full.txt", "0.9"),
+        *[(f"{site_url}data/{n}", "0.6") for n in ("profile.json", "experience.json", "projects.json", "education.json", "achievements.json", "competitions.json", "skills.json", "conversations.json")],
     ]
-    for p in data["projects"].get("items", []):
-        entries.append((f"{site_url}projects/{p['slug']}/", "monthly", "0.8"))
-    entries.extend([
-        (site_url + "llms.txt", "monthly", "0.9"),
-        (site_url + "llms-full.txt", "monthly", "0.9"),
-        (site_url + "data/profile.json", "monthly", "0.7"),
-        (site_url + "data/experience.json", "monthly", "0.7"),
-        (site_url + "data/projects.json", "monthly", "0.7"),
-        (site_url + "data/education.json", "monthly", "0.6"),
-        (site_url + "data/achievements.json", "monthly", "0.6"),
-        (site_url + "data/competitions.json", "monthly", "0.6"),
-        (site_url + "data/skills.json", "monthly", "0.6"),
-        (site_url + "data/conversations.json", "monthly", "0.5"),
-    ])
-
     body = "\n".join(
-        f"""  <url>
-    <loc>{xml_escape(loc)}</loc>
-    <lastmod>{xml_escape(lastmod)}</lastmod>
-    <changefreq>{freq}</changefreq>
-    <priority>{prio}</priority>
-  </url>"""
-        for loc, freq, prio in entries
+        f"  <url>\n    <loc>{xml_escape(u)}</loc>\n    <lastmod>{xml_escape(lastmod)}</lastmod>\n    <priority>{pr}</priority>\n  </url>"
+        for u, pr in entries
     )
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{body}
-</urlset>
-"""
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
 
 def main() -> None:
     data = {
-        "profile": load_json("profile.json"),
-        "experience": load_json("experience.json"),
-        "projects": load_json("projects.json"),
-        "education": load_json("education.json"),
-        "achievements": load_json("achievements.json"),
-        "competitions": load_json("competitions.json"),
-        "skills": load_json("skills.json"),
-        "conversations": load_json("conversations.json"),
+        k: load_json(f"{k}.json")
+        for k in ("profile", "experience", "projects", "education", "achievements", "competitions", "skills", "conversations")
     }
-
     (ROOT / "index.html").write_text(generate_index_html(data), encoding="utf-8")
+    PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
+    (PROJECTS_DIR / "index.html").write_text(generate_projects_index(data), encoding="utf-8")
+    for p in data["projects"].get("items", []):
+        d = PROJECTS_DIR / p["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(generate_project_page(data, p), encoding="utf-8")
     (ROOT / "llms.txt").write_text(generate_llms_txt(data), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(generate_llms_full_txt(data), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(generate_sitemap(data), encoding="utf-8")
-
-    print("Built index.html, llms.txt, llms-full.txt, sitemap.xml.")
+    print("Built index.html, projects/, llms.txt, llms-full.txt, sitemap.xml.")
 
 
 if __name__ == "__main__":
