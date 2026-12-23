@@ -23,6 +23,8 @@
         "Research, community, and Graddie (the AI part of the UG decision layer)."
       ],
       "skills": ["Product Management", "User Research", "Community", "AI Product"],
+      "coverImage": "./assets/images/gradright-desk.jpg",
+      "mugImage": "./assets/images/gradright-mug.jpg",
       "color": "#1F4FD8",
       "link": "https://www.linkedin.com/company/gradright/",
       "conversationId": "conv-gradright"
@@ -71,6 +73,7 @@
         "Wrote SOPs, workflow systems, and digital tracking."
       ],
       "skills": ["R&D", "Carbon Accounting", "SOPs", "Prototyping", "Analytics"],
+      "coverImage": "./assets/images/plantables-logo.jpg",
       "color": "#00796B",
       "link": "https://www.linkedin.com/company/plantables/",
       "conversationId": "conv-plantables"
@@ -96,6 +99,7 @@
       ],
       "storyNote": "Here I tracked bulk waste generators. Compost360 tackles the same gap.",
       "skills": ["Field Research", "Compliance Tracking", "Stakeholder Coordination", "Social Media"],
+      "coverImage": "./assets/images/nagar-nigam-logo.jpg",
       "color": "#C2412D",
       "conversationId": "conv-nagar-nigam"
     },

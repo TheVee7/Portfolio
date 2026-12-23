@@ -89,6 +89,7 @@
 - Result: Leading an 8-member team testing early visibility, usability, and engagement.
 - Planned: Planned, not built: AI tracking of how a student's curiosity changes over time.
 - Link: CuriousPi on LinkedIn — https://www.linkedin.com/company/curiouspi/
+- Media (photo): Photo of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/; site currently closed). Shows navigation (Home, Find a Tutor, Curiosity Sessions, Work With Us, Blog, Shop, About Us) and the waitlist landing section.
 
 ### Chess Lens — AI Chess Game Analyser (Oct 2026 · Open source)
 - URL: projects/chess-lens/
@@ -100,6 +101,7 @@
 - Did: Added PGN import/share, move-by-move replay, accuracy summaries, and momentum charts.
 - Result: Unlimited free game reviews on-device with no account needed.
 - Result: Open-sourced on GitHub under GPL-3.0.
+- Link: Demo video (YouTube) — https://youtu.be/hi1pc6OsTMk
 - Link: Chess-lens on GitHub — https://github.com/TheVee7/Chess-lens
 - Link: Releases (APK) — https://github.com/TheVee7/Chess-lens/releases
 - Media (illustration): Chess Lens brand icon (not an in-app screenshot).
@@ -132,6 +134,7 @@
 - Result: 150+ students supported.
 - Result: 20+ student providers onboarded.
 - Link: web-app- on GitHub — https://github.com/TheVee7/web-app-
+- Media (illustration): The Helping App brand logo: yellow background with black lettering reading THE HELPING APP (HELPING in white inside a black box).
 
 ### Second Chance — Awareness Programme (2023–2024 · Ended)
 - URL: projects/second-chance/

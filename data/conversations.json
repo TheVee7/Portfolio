@@ -116,6 +116,7 @@
           "q": "Where can I see it?",
           "a": "It is open-sourced under GPL-3.0 on GitHub.",
           "links": [
+            { "label": "Demo video (YouTube)", "url": "https://youtu.be/hi1pc6OsTMk" },
             { "label": "Chess-lens on GitHub", "url": "https://github.com/TheVee7/Chess-lens" },
             { "label": "Releases (APK)", "url": "https://github.com/TheVee7/Chess-lens/releases" }
           ]

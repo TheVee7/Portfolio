@@ -142,8 +142,8 @@
         result: [],
         planned: [],
         storyNote: "",
-        coverImage: "",
-        modalImage: "",
+        coverImage: isRaster(gr.coverImage) ? safeUrl(gr.coverImage) : "",
+        modalImage: isRaster(gr.coverImage) ? safeUrl(gr.coverImage) : "",
         color: "#1F4FD8",
         links: gr.link ? [{ label: "GradRight on LinkedIn", url: gr.link }] : [],
         caseStudy: "",
@@ -164,8 +164,8 @@
         result: [],
         planned: [],
         storyNote: "",
-        coverImage: "",
-        modalImage: "",
+        coverImage: isRaster(pl.coverImage) ? safeUrl(pl.coverImage) : "",
+        modalImage: isRaster(pl.coverImage) ? safeUrl(pl.coverImage) : "",
         color: "#00796B",
         links: pl.link ? [{ label: "Plantables on LinkedIn", url: pl.link }] : [],
         caseStudy: "",
@@ -183,8 +183,8 @@
         result: [],
         planned: [],
         storyNote: "Here I tracked bulk waste generators. Compost360 tackles the same gap.",
-        coverImage: "",
-        modalImage: "",
+        coverImage: isRaster(nn.coverImage) ? safeUrl(nn.coverImage) : "",
+        modalImage: isRaster(nn.coverImage) ? safeUrl(nn.coverImage) : "",
         color: "#C2412D",
         links: [],
         caseStudy: "",
@@ -214,9 +214,9 @@
         label: "Work",
         color: "#00796B",
         slides: [
-          { image: "", color: "#C2412D", text: "Jun-Aug 2024 · Samvedna, with Agra Nagar Nigam. Tracked bulk waste generator compliance in the field.", dm: "conv-nagar-nigam" },
-          { image: "", color: "#00796B", text: "Aug 2024-Aug 2025 · Plantables. 10+ R&D projects, SOPs and carbon accounting (8,188 kg CO2e for one event).", dm: "conv-plantables" },
-          { image: "", color: "#1F4FD8", text: "Jun 2026-now · GradRight. Building the UG decision layer: research, community, and Graddie, its AI part.", dm: "conv-gradright" }
+          { image: "./assets/images/nagar-nigam-logo.jpg", color: "#C2412D", text: "Jun-Aug 2024 · Samvedna, with Agra Nagar Nigam. Tracked bulk waste generator compliance in the field.", dm: "conv-nagar-nigam" },
+          { image: "./assets/images/plantables-logo.jpg", color: "#00796B", text: "Aug 2024-Aug 2025 · Plantables. 10+ R&D projects, SOPs and carbon accounting (8,188 kg CO2e for one event).", dm: "conv-plantables" },
+          { image: "./assets/images/gradright-mug.jpg", color: "#1F4FD8", text: "Jun 2026-now · GradRight. Building the UG decision layer: research, community, and Graddie, its AI part.", dm: "conv-gradright" }
         ]
       },
       {
@@ -224,11 +224,11 @@
         label: "Projects",
         color: "#6A3FC4",
         slides: [
-          { image: "", color: "#6A3FC4", text: "CuriousPi: screen content was dulling curiosity (our thesis). We're testing 5-week one-on-one sessions.", dm: "conv-curiouspi" },
+          { image: "./assets/images/projects/curiouspi/curiouspi-website.jpg", color: "#6A3FC4", text: "CuriousPi: screen content was dulling curiosity (our thesis). We're testing 5-week one-on-one sessions.", dm: "conv-curiouspi" },
           { image: "./assets/images/projects/compost360/compost360-device.jpg", color: "#00796B", text: "Compost360: bulk waste generators often skip composting. A device that tracks it and can alert the city body.", dm: "conv-compost360" },
           { image: "./assets/images/projects/chess-lens/chess-lens-icon.jpg", color: "#1F4FD8", text: "Chess Lens: one free game review a day wasn't enough. Unlimited reviews with Stockfish and Gemini.", dm: "conv-chess-lens" },
           { image: "", color: "#1F4FD8", text: "E-commerce analysis (practice): only 53.28% of 585K orders completed.", dm: "conv-analytics" },
-          { image: "", color: "#1F4FD8", text: "The Helping App: students needed help. 150+ supported, 20+ providers.", dm: "conv-helping-app" },
+          { image: "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg", color: "#1F4FD8", text: "The Helping App: students needed help. 150+ supported, 20+ providers.", dm: "conv-helping-app" },
           { image: "./assets/images/projects/second-chance/second-chance-poster.jpg", color: "#00796B", text: "Second Chance: campus littering. Bottle deposits for café coupons, 3 cafés, 500+ reach.", dm: "conv-second-chance" }
         ]
       },
@@ -237,7 +237,7 @@
         label: "Awards",
         color: "#C2412D",
         slides: [
-          { image: "", color: "#1F4FD8", text: "Winner, SimXStrat case competition, IIT Delhi (Mar 2026)", dm: "conv-awards" },
+          { image: "./assets/images/iit-delhi-2026.jpg", color: "#1F4FD8", text: "Winner, SimXStrat case competition, IIT Delhi (Mar 2026)", dm: "conv-awards" },
           { image: "./assets/images/directors-medal-2026.jpg", color: "#C2412D", text: "Director's Medal for highest grade points in my B.Voc", dm: "conv-awards" },
           { image: "./assets/images/anveshna-2025.jpg", color: "#00796B", text: "3rd Prize, Anveshna regional, for Compost360 (Jan 2025)", dm: "conv-awards" },
           { image: "", color: "#6A3FC4", text: "2nd, poster presentation on entrepreneurship (Nov 2025)", dm: "conv-awards" },

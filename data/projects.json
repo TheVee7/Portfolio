@@ -67,7 +67,7 @@
       "status": "Testing 5-week sessions",
       "featured": false,
       "agentOnly": false,
-      "coverImage": "",
+      "coverImage": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
       "color": "#6A3FC4",
       "summary": "An MBA EdTech startup testing 5-week one-on-one sessions to keep children curious. Not counted in my ~20 months of experience.",
       "problem": "Content like Cocomelon, consumed at a high-neuroplasticity age, was dulling curiosity (our thesis).",
@@ -87,7 +87,14 @@
       "proofLinks": [
         { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
       ],
-      "media": [],
+      "media": [
+        {
+          "src": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
+          "kind": "photo",
+          "alt": "Laptop photograph of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/) showing the heading Make Your Kid a Thinker",
+          "description": "Photo of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/; site currently closed). Shows navigation (Home, Find a Tutor, Curiosity Sessions, Work With Us, Blog, Shop, About Us) and the waitlist landing section."
+        }
+      ],
       "conversationId": "conv-curiouspi"
     },
     {
@@ -117,6 +124,7 @@
       ],
       "skills": ["Product Design", "Stockfish", "Gemini API", "Flutter / Dart", "Android"],
       "proofLinks": [
+        { "label": "Demo video (YouTube)", "url": "https://youtu.be/hi1pc6OsTMk" },
         { "label": "Chess-lens on GitHub", "url": "https://github.com/TheVee7/Chess-lens" },
         { "label": "Releases (APK)", "url": "https://github.com/TheVee7/Chess-lens/releases" }
       ],
@@ -178,7 +186,7 @@
       "status": "Launched",
       "featured": false,
       "agentOnly": false,
-      "coverImage": "",
+      "coverImage": "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg",
       "color": "#1F4FD8",
       "summary": "App and website where students find peer help with projects and college needs. 150+ supported, 20+ providers.",
       "problem": "Students needed a trusted place to find help with projects and other college needs.",
@@ -196,7 +204,14 @@
       "proofLinks": [
         { "label": "web-app- on GitHub", "url": "https://github.com/TheVee7/web-app-" }
       ],
-      "media": [],
+      "media": [
+        {
+          "src": "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg",
+          "kind": "illustration",
+          "alt": "The Helping App logo showing bold black lettering on a yellow background",
+          "description": "The Helping App brand logo: yellow background with black lettering reading THE HELPING APP (HELPING in white inside a black box)."
+        }
+      ],
       "conversationId": "conv-helping-app"
     },
     {
