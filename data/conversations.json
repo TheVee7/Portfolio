@@ -25,7 +25,7 @@
           "sender": "owner",
           "type": "text",
           "time": "Now",
-          "text": "Hey! I'm Varun Dev Sharma — currently a Product Intern at GradRight Inc. (Gurugram) building Grady, an AI decision layer for college selection, and pursuing my MBA at Dayalbagh Educational Institute (D.E.I.), Agra (8.9 GPA, Top 5 in Batch)."
+          "text": "Hey! I'm Varun Dev Sharma — currently a Product Intern at GradRight Inc. (Gurugram) building Graddie, an AI decision layer for college selection, and pursuing my MBA at Dayalbagh Educational Institute (D.E.I.), Agra (8.9 GPA, Top 5 in Batch)."
         },
         {
           "sender": "owner",
@@ -61,7 +61,7 @@
     {
       "id": "conv-exp-00",
       "title": "GradRight Inc.",
-      "subtitle": "Product Intern · Building Grady",
+      "subtitle": "Product Intern · Building Graddie",
       "category": "Experience",
       "accentColor": "cobalt",
       "avatar": "./assets/images/gradright-01.svg",
@@ -82,7 +82,7 @@
           "image": "./assets/images/gradright-01.svg",
           "kicker": "JUN 2026 – PRESENT · GURUGRAM",
           "title": "Product Intern @ GradRight Inc.",
-          "text": "Building Grady — an AI decision layer for college selection."
+          "text": "Building Graddie — an AI decision layer for college selection."
         },
         {
           "sender": "owner",
@@ -94,7 +94,7 @@
           "sender": "owner",
           "type": "text",
           "time": "Now",
-          "text": "Building Grady, an AI decision layer that gives qualitative and factual college data and matches colleges to the student's personality."
+          "text": "Building Graddie, an AI decision layer that gives qualitative and factual college data and matches colleges to the student's personality."
         },
         {
           "sender": "owner",

@@ -10,13 +10,13 @@
 - Email: varundevsharma.work@gmail.com
 - LinkedIn: https://www.linkedin.com/in/varun-dev-sharma-b88260259
 - GitHub: https://github.com/TheVee7
-- Summary: MBA candidate at Dayalbagh Educational Institute (D.E.I.), Agra and Product Intern at GradRight Inc., building Grady — an AI decision layer for college selection. Leading CuriousPi, building open-source tools like Chess Lens, and working across product management, analytics, and sustainability.
+- Summary: MBA candidate at Dayalbagh Educational Institute (D.E.I.), Agra and Product Intern at GradRight Inc., building Graddie — an AI decision layer for college selection. Leading CuriousPi, building open-source tools like Chess Lens, and working across product management, analytics, and sustainability.
 
 ## Experience
 
 1. **GradRight Inc. — Product Intern** (`Jun 2026 – Present`, Gurugram · Internship · Higher Education)
    - Problem: Class 11–12 students rely heavily on YouTube and static web information, and feel influenced more than in charge of their college decision.
-   - Building / Solution: Building Grady, an AI decision layer that gives qualitative and factual college data and matches colleges to the student's personality.
+   - Building / Solution: Building Graddie, an AI decision layer that gives qualitative and factual college data and matches colleges to the student's personality.
    - Link: https://www.linkedin.com/company/gradright/
 2. **CuriousPi — Project Initiator | Team Lead** (`Sep 2025 – Present`, D.E.I. Agra · Self-employed · EdTech Project)
    - Problem: Content like Cocomelon, consumed at a high-neuroplasticity age, was damaging students' curiosity (our thesis).

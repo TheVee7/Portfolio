@@ -24,7 +24,7 @@ No JavaScript is required to read any page on this site.
 ## Structured Data (Single Source of Truth)
 
 - [Profile](data/profile.json): Identity, headline, short bio, email (`varundevsharma.work@gmail.com`), LinkedIn, GitHub (`https://github.com/TheVee7`), quick facts, and intro story slides (`portfolio.profile.v1`).
-- [Experience](data/experience.json): 7 roles — GradRight Inc. (Grady), CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering (`portfolio.experience.v1`).
+- [Experience](data/experience.json): 7 roles — GradRight Inc. (Graddie), CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering (`portfolio.experience.v1`).
 - [Projects](data/projects.json): 8 projects ordered by PM & analytics value (`portfolio.projects.v1`).
 - [Education](data/education.json): MBA & B.Voc at D.E.I., Agra, plus Advance Excel Modular Course (`portfolio.education.v1`).
 - [Achievements](data/achievements.json): Director's Medal, MBA Top 5 in Batch, and volunteering (`portfolio.achievements.v1`).

@@ -817,7 +817,7 @@ def generate_index_html(data: dict) -> str:
       <input type="search" id="ig-search-input" placeholder="Search projects, skills, awards…" aria-label="Search projects, skills, roles, or honors" autocomplete="off">
     </div>
     <div class="search-results" id="ig-search-results" role="listbox">
-      <div class="search-quick-hint">Try searching: <strong>Grady</strong>, <strong>CuriousPi</strong>, <strong>Compost360</strong>, <strong>Chess</strong>, or <strong>IIT Delhi</strong>.</div>
+      <div class="search-quick-hint">Try searching: <strong>Graddie</strong>, <strong>CuriousPi</strong>, <strong>Compost360</strong>, <strong>Chess</strong>, or <strong>IIT Delhi</strong>.</div>
     </div>
   </aside>
 
@@ -1604,7 +1604,7 @@ No JavaScript is required to read any page on this site.
 ## Structured Data (Single Source of Truth)
 
 - [Profile](data/profile.json): Identity, headline, short bio, email (`{profile.get('email', '')}`), LinkedIn, GitHub (`{profile.get('github', {}).get('url', '')}`), quick facts, and intro story slides (`portfolio.profile.v1`).
-- [Experience](data/experience.json): {len(data['experience'].get('items', []))} roles — GradRight Inc. (Grady), CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering (`portfolio.experience.v1`).
+- [Experience](data/experience.json): {len(data['experience'].get('items', []))} roles — GradRight Inc. (Graddie), CuriousPi, Plantables®, Samvedna Development Society, The Helping App, Internshala, and NSS volunteering (`portfolio.experience.v1`).
 - [Projects](data/projects.json): {len(projects)} projects ordered by PM & analytics value (`portfolio.projects.v1`).
 - [Education](data/education.json): MBA & B.Voc at D.E.I., Agra, plus Advance Excel Modular Course (`portfolio.education.v1`).
 - [Achievements](data/achievements.json): Director's Medal, MBA Top 5 in Batch, and volunteering (`portfolio.achievements.v1`).
@@ -1662,7 +1662,7 @@ def generate_llms_full_txt(data: dict) -> str:
         if not e.get("problem") and e.get("summary"):
             lines.append(f"   - {e['summary']}")
         for h in e.get("highlights", []):
-            if e.get("problem") and h.startswith(("Problem:", "Building Grady:")):
+            if e.get("problem") and h.startswith(("Problem:", "Building Graddie:")):
                 continue
             lines.append(f"   - {h}")
         if e.get("link"):
