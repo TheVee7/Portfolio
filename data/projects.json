@@ -10,27 +10,37 @@
       "slug": "compost360",
       "title": "Compost360 — Smart Compost Monitoring System",
       "shortTitle": "Compost360",
-      "problemShort": "Composting is hard to verify",
+      "problemShort": "Catching fake composting",
       "category": "Hardware + Software",
       "year": "2024–2025",
-      "status": "3rd Prize, Anveshna regional",
+      "status": "Still a prototype",
       "featured": true,
       "agentOnly": false,
       "coverImage": "./assets/images/projects/compost360/compost360-device.jpg",
       "color": "#00796B",
-      "summary": "An on-site ESP32 and Python device that tracks composting and can alert the city body when it isn't done properly.",
-      "problem": "Bulk waste generators must legally treat their organic waste, but often don't. City bodies lack an effective way to check.",
-      "role": "Hardware and software builder. I mentored two school students who co-presented the project at Anveshna regional.",
+      "headline": "A field problem from Nagar Nigam, built into a working prototype",
+      "summary": "A field problem from Nagar Nigam, built into a working prototype.",
+      "problem": "Some bulk waste generators fake compost piles or hand waste to the city vehicle, and many honest ones don't know how to compost well.",
+      "role": "Mentor: Dr. Yogita Jain.",
       "whatIDid": [
-        "Built a small on-site device using ESP32 and Python to track composting over time.",
-        "Designed it so it can alert the urban local body when composting isn't done properly.",
-        "Mentored two school students to co-present the project at Anveshna regional (Agastya International Foundation & Synopsys)."
+        "Solution: a device that fits existing composters, tracks temperature and moisture, and uses machine learning to check the composting pattern.",
+        "Test: collected data from real compost on the Dayalbagh campus, and the system worked.",
+        "Stakeholders: a few Nagar Nigam officers liked the pitch, but were transferred before a field pilot."
       ],
       "result": [
-        "Built a working hardware and software prototype.",
-        "3rd Prize at Anveshna regional (Jan 2025)."
+        "3rd Prize, Anveshna regional. Still a prototype."
       ],
-      "skills": ["ESP32", "Python", "Hardware + Software Prototyping", "Mentoring", "Sustainability"],
+      "agentDetails": [
+        "2024-2025. Mentor: Dr. Yogita Jain.",
+        "Idea came from the Nagar Nigam internship.",
+        "DS18B20 temperature and capacitive moisture sensors.",
+        "Python/Flask backend; K-Nearest Neighbors to predict decomposition stage and assess compost quality.",
+        "Stages: mesophilic, thermophilic, cooling, maturation.",
+        "Alerts owners to turn the pile or adjust moisture; helps city bodies plan inspections.",
+        "SDGs 11, 12, 13.",
+        "Still a prototype: not field-deployed, no automatic adjustments, and no dashboards or graphs claimed as results."
+      ],
+      "skills": ["DS18B20", "Capacitive Moisture Sensor", "Python / Flask", "K-Nearest Neighbors", "Prototyping"],
       "proofLinks": [
         { "label": "Compost360 on GitHub", "url": "https://github.com/TheVee7/Compost360" }
       ],
@@ -59,31 +69,43 @@
     {
       "id": "proj-01",
       "slug": "curiouspi",
-      "title": "CuriousPi — EdTech Startup",
+      "title": "CuriousPi · Lead, MBA dissertation project (Sep 2025 - paused)",
       "shortTitle": "CuriousPi",
       "problemShort": "Keeping children curious",
-      "category": "Startup",
-      "year": "Sep 2025–Present",
-      "status": "Testing 5-week sessions",
+      "category": "MBA dissertation project",
+      "year": "Sep 2025 - paused",
+      "status": "Paused",
       "featured": false,
       "agentOnly": false,
       "coverImage": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
       "color": "#6A3FC4",
-      "summary": "An MBA EdTech startup testing 5-week one-on-one sessions to keep children curious. Not counted in my ~20 months of experience.",
-      "problem": "Content like Cocomelon, consumed at a high-neuroplasticity age, was dulling curiosity (our thesis).",
-      "role": "Project Initiator and Team Lead of an 8-member team.",
+      "headline": "Tested a curiosity program, then changed how to sell it",
+      "summary": "Tested a curiosity program, then changed how to sell it.",
+      "problem": "Children seemed to be losing curiosity with early phone use.",
+      "role": "Lead, MBA dissertation project (team of 8).",
       "whatIDid": [
-        "Designed 5-week one-on-one sessions to spark creativity and curiosity.",
-        "Launched a tutor-finding platform first to reach households through tutors who can also sell the program.",
-        "Worked on student–tutor alignment, market research, website development, and team execution."
+        "Research: surveyed 75+ parents.",
+        "Test: ran a 5-week program with 3 students; their questions improved after week three (an early signal).",
+        "Pivot: pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors."
       ],
       "result": [
-        "Leading an 8-member team testing early visibility, usability, and engagement."
+        "3 students completed the 5-week program; their questions improved after week three (an early signal).",
+        "Tutor-finding platform peaked at 20+ tutors."
       ],
       "planned": [
-        "Planned, not built: AI tracking of how a student's curiosity changes over time."
+        "An AI bot to track how students' questions deepen."
       ],
-      "skills": ["Product Management", "Go-to-Market", "Market Research", "Team Leadership"],
+      "agentDetails": [
+        "Dissertation run module by module: idea, research, then design.",
+        "Gathered and led 8 like-minded people.",
+        "Google Form survey of 75+ parents. Parent = customer, child = consumer.",
+        "Designed the website and a 5-week Sunday-to-Sunday program, including electronics, with an education faculty professor; took inspiration from other startups.",
+        "Tutor platform model: qualified students pay to be listed, get coaching leads, and could later sell the program.",
+        "Promoted at Dayalbagh Founders' Day and through Instagram pages.",
+        "Paused during the internship; restart planned on return to college.",
+        "Planned, not built: an AI bot, likely on WhatsApp, that answers questions and tracks question depth and curiosity."
+      ],
+      "skills": ["Product Management", "User Research", "Program Design", "Team Leadership"],
       "proofLinks": [
         { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
       ],
@@ -102,31 +124,53 @@
       "slug": "chess-lens",
       "title": "Chess Lens — AI Chess Game Analyser",
       "shortTitle": "Chess Lens",
-      "problemShort": "One free review isn't enough",
-      "category": "AI / Product",
-      "year": "Oct 2026",
-      "status": "Open source",
+      "problemShort": "Why did I lose?",
+      "category": "Solo build · Flutter, Stockfish, Gemini",
+      "year": "v1 live",
+      "status": "Open source · GPL-3.0",
       "featured": true,
       "agentOnly": false,
       "coverImage": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
       "color": "#1F4FD8",
-      "summary": "A free, open-source Android app for unlimited chess game reviews using Stockfish and Gemini.",
-      "problem": "Free Chess.com users get only one game review a day, and raw engine numbers are hard for new to intermediate players to read.",
-      "role": "Creator and solo builder (GPL-3.0).",
+      "headline": "I lost 10 games in a row, so I built an app that explains why",
+      "summary": "I lost 10 games in a row, so I built an app that explains why.",
+      "problem": "I lost 10 games, and the useful review was paywalled. Free tools I tried had weak interfaces and mostly showed numbers like +1.8 — what happened, not why.",
+      "role": "Solo build (Flutter, Stockfish, Gemini · Open source · GPL-3.0).",
       "whatIDid": [
-        "Built a Flutter/Android app integrating the offline Stockfish 16 engine for unlimited local analysis.",
-        "Added a Gemini API layer to explain missed moves in plain English.",
-        "Added PGN import/share, move-by-move replay, accuracy summaries, and momentum charts."
+        "Built moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay.",
+        "Tested with 6-7 testers: without a Gemini key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching."
       ],
       "result": [
-        "Unlimited free game reviews on-device with no account needed.",
-        "Open-sourced on GitHub under GPL-3.0."
+        "v1 live (open source, GPL-3.0). About 140 MB."
       ],
-      "skills": ["Product Design", "Stockfish", "Gemini API", "Flutter / Dart", "Android"],
+      "agentDetails": [
+        "Solo build · Flutter, Stockfish, Gemini · Open source · GPL-3.0 · v1 live.",
+        "Numbers: 6-7 testers · about 140 MB (large because Stockfish's neural network is bundled).",
+        "The trigger: I lost 10 games, and the useful review was paywalled.",
+        "Who it's for: beginners below about 1,000 rating, like me.",
+        "The gap: free tools I tried had weak interfaces and mostly showed numbers like +1.8. That tells you what happened, not why.",
+        "What I built: moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay.",
+        "Technical engine: Stockfish 16 offline engine analysis runs on the phone, with no server for me to run.",
+        "Call: Stockfish calculates; AI only explains, so advice stays grounded.",
+        "Call: Analysis runs on the phone, with no server for me to run.",
+        "Call: Time per move instead of depth — easier to understand, and faster to control.",
+        "Call: Users bring their own Gemini key, so the app stays free.",
+        "What users changed: without a key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching.",
+        "What I gave up: game history, puzzles and iOS, to ship v1. The app is large because Stockfish's neural network is bundled.",
+        "What I learned: an optional feature shouldn't break the core experience when it's missing.",
+        "Next: fixing rough edges over the next one or two releases.",
+        "Data note: engine analysis is offline on the phone, but AI coaching calls the Gemini API (game data is sent to Gemini when using AI coaching)."
+      ],
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "websiteUrl": "https://thevee7.github.io/Chess-lens/",
+      "downloadUrl": "https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk",
+      "codeRepository": "https://github.com/TheVee7/Chess-lens",
+      "skills": ["Flutter", "Stockfish 16", "Offline engine analysis", "Gemini API", "GPL-3.0"],
       "proofLinks": [
-        { "label": "Demo video (YouTube)", "url": "https://youtu.be/hi1pc6OsTMk" },
-        { "label": "Chess-lens on GitHub", "url": "https://github.com/TheVee7/Chess-lens" },
-        { "label": "Releases (APK)", "url": "https://github.com/TheVee7/Chess-lens/releases" }
+        { "label": "Try ChessLens", "url": "https://thevee7.github.io/Chess-lens/" },
+        { "label": "Download for Android (arm64 APK)", "url": "https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk" },
+        { "label": "Demo video", "url": "https://youtu.be/hi1pc6OsTMk" },
+        { "label": "GitHub", "url": "https://github.com/TheVee7/Chess-lens" }
       ],
       "media": [
         {

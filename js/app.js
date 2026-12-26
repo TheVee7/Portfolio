@@ -89,7 +89,7 @@
     const solidEl = document.getElementById("post-modal-solid");
     if (post.modalImage) {
       imgEl.src = post.modalImage;
-      imgEl.alt = post.shortTitle;
+      imgEl.alt = post.title;
       imgEl.hidden = false;
       solidEl.hidden = true;
     } else {
@@ -221,22 +221,22 @@
     const closeBtn = document.getElementById("search-drawer-close");
     if (!input || !resultsEl) return;
     const esc = window.PortfolioData.escapeHtml;
-    const defaultHint = '<p class="search-hint">Try: Graddie, Compost360, Chess Lens, SQL, IIT Delhi.</p>';
+    const defaultHint = '<p class="search-hint">Try: GradRight, CuriousPi, Compost360, Chess Lens, SQL.</p>';
 
     const index = [];
     state.data.posts.forEach((p, idx) => {
       index.push({
         title: p.title,
         sub: p.problemLine || p.subtitle,
-        keys: [p.title, p.problemLine, p.summary, p.problem].join(" ").toLowerCase(),
+        keys: [p.title, p.problemLine, p.summary, p.problem].concat(p.whatIDid || []).join(" ").toLowerCase(),
         run: () => openPostModal(idx, true)
       });
     });
     (state.data.experience.items || []).forEach((e) => {
       index.push({
-        title: e.role + " — " + e.organization,
+        title: e.displayTitle || (e.role + " — " + e.organization),
         sub: "Experience",
-        keys: [e.role, e.organization, e.summary, e.problem || ""].join(" ").toLowerCase(),
+        keys: [e.displayTitle || "", e.role, e.organization, e.headline || "", e.summary, e.problem || ""].concat(e.highlights || []).join(" ").toLowerCase(),
         run: () => switchTab("experience")
       });
     });

@@ -17,7 +17,7 @@
     "21 · ~20 months of experience · MBA at DEI '27",
     "IIT Delhi TRYST '26 winner · Director's Medal, B.Voc"
   ],
-  "summary": "I'm Varun Dev Sharma. I turn messy problems into products. Product Intern at GradRight, building its UG decision layer (research, community, and Graddie, its AI part). MBA at DEI '27. Before that, a B.Voc in waste management and sustainability with the Director's Medal.",
+  "summary": "I'm Varun Dev Sharma. I turn messy problems into products. Product Intern at GradRight, where I worked directly with the founders to turn 25 user interviews into a new product. MBA at DEI '27. Before that, a B.Voc in waste management and sustainability with the Director's Medal.",
   "location": "Greater Agra Area, India",
   "avatar": "./assets/images/profile-photo.jpg",
   "email": "varundevsharma.work@gmail.com",
@@ -36,7 +36,7 @@
     },
     {
       "label": "Experience",
-      "value": "~20 months (excludes CuriousPi, a student startup)"
+      "value": "~20 months (excludes CuriousPi, MBA dissertation project)"
     },
     {
       "label": "Education",
@@ -73,5 +73,5 @@
       "color": "#C2412D"
     }
   ],
-  "lastUpdated": "2026-12-23"
+  "lastUpdated": "2026-12-27"
 }

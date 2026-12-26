@@ -1,20 +1,24 @@
 /* ==========================================================================
-   messages.js — Pre-written answers DMs (2-3 tappable questions per topic).
-   No fake visitor messages. Only typing dots loop.
-   Respects prefers-reduced-motion: shows everything instantly.
+   messages.js — Full pre-written story cards sent on thread open.
+   No questions to tap first. Component order:
+     headline bubble, role/date/status card, number cards,
+     one bubble per section with a bold label, real image if any,
+     link cards, "Next" button.
+   Shows typing dots once, then reveals components 150ms apart.
+   Tap anywhere on the thread body to show all immediately.
+   Starts scrolled to the top. Zero animation with prefers-reduced-motion.
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const OWNER_AVATAR = "./assets/images/profile-photo.jpg";
-  const GREETING_TEXT = "Hi, I'm Varun. Tap a question below.";
-  const TYPING_MS = 600;
+  const TYPING_MS = 480;
+  const STAGGER_MS = 150;
 
   const ICONS = {
     user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 19.5c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     compass: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-    bulb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.8 10.6c.6.5 1.1 1.3 1.2 2.1v.3h5.2v-.3c.1-.8.6-1.6 1.2-2.1A6 6 0 0 0 12 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     pi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h15M9.2 7.5v9.8c0 1.3-.5 2.2-1.4 2.2M15.2 7.5v8.6c0 1.8.6 2.8 2 2.8.8 0 1.4-.3 1.9-.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     chart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h15M7.5 16v-4.5M12 16V7.5M16.5 16v-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0-7.5 5-13 13-13 0 8-5.5 13-13 13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -23,7 +27,6 @@
     medal: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14l-1.5 6.5L12 18l4.5 2.5L15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
   };
 
-  // Real photos where available, else exact tile colour + 2px line icon
   const THREAD_MEDIA = {
     "conv-about": { photo: "./assets/images/profile-photo.jpg", alt: "Varun Dev Sharma", color: "#1F4FD8", icon: "user" },
     "conv-gradright": { photo: "./assets/images/gradright-mug.jpg", alt: "GradRight mug", color: "#1F4FD8", icon: "compass" },
@@ -47,9 +50,8 @@
     activeId: null,
     isOpen: false,
     onCloseHash: null,
-    sessionByThread: new Map(), // threadId -> { messages: [], asked: Set<number> }
-    typingTimer: null,
-    isTyping: false,
+    timers: [],
+    pendingEls: [],
     runToken: 0,
     reduceMotionQuery: null
   };
@@ -75,15 +77,23 @@
     };
   }
 
-  function clearTyping() {
-    if (state.typingTimer !== null) {
-      window.clearTimeout(state.typingTimer);
-      state.typingTimer = null;
-    }
-    state.isTyping = false;
+  function clearPending() {
+    state.timers.forEach((id) => window.clearTimeout(id));
+    state.timers = [];
     state.runToken += 1;
-    const existing = els.messages && els.messages.querySelector(".dm-typing-row");
-    if (existing) existing.remove();
+    state.pendingEls = [];
+    const typing = els.messages && els.messages.querySelector(".dm-typing-row");
+    if (typing) typing.remove();
+  }
+
+  function revealAllPending() {
+    if (!state.pendingEls.length && !(els.messages && els.messages.querySelector(".dm-typing-row"))) return;
+    const queue = state.pendingEls.slice();
+    clearPending();
+    queue.forEach((node) => {
+      node.classList.remove("is-anim");
+      els.messages.appendChild(node);
+    });
   }
 
   function getMedia(threadId) {
@@ -101,11 +111,6 @@
     return '<span class="' + cls + '" style="background:' + esc(m.color) + ';">' + (ICONS[m.icon] || ICONS.user) + "</span>";
   }
 
-  function getFirstPreview(thread) {
-    const first = Array.isArray(thread.qa) && thread.qa.length ? thread.qa[0].a : "";
-    return first || thread.subtitle || "";
-  }
-
   function formatLinkHost(url) {
     if (!url) return "";
     if (url.startsWith("mailto:")) return url.slice(7);
@@ -115,74 +120,6 @@
     } catch (_err) {
       return "";
     }
-  }
-
-  function splitAnswer(text) {
-    const clean = String(text || "").trim();
-    if (!clean) return [];
-    if (clean.length <= 130) return [clean];
-
-    // Prefer sentence boundary closest to midpoint (ignore decimals & acronyms like D.E.I.)
-    const sentenceBreaks = [];
-    const re = /[.!?]\s+(?=[A-Z0-9])/g;
-    let m;
-    while ((m = re.exec(clean)) !== null) {
-      const idx = m.index + 1;
-      const before = clean.slice(Math.max(0, m.index - 2), m.index + 1);
-      if (/^[A-Z]\.[A-Z]$/.test(before) || /\b[A-Z]\.$/.test(before)) continue;
-      sentenceBreaks.push(idx);
-    }
-
-    if (sentenceBreaks.length) {
-      const mid = clean.length / 2;
-      let best = sentenceBreaks[0];
-      let bestDist = Math.abs(best - mid);
-      sentenceBreaks.forEach((pos) => {
-        const d = Math.abs(pos - mid);
-        if (d < bestDist) {
-          best = pos;
-          bestDist = d;
-        }
-      });
-      const a = clean.slice(0, best).replace(/;\s*$/, "").trim();
-      const b = clean.slice(best).trim();
-      if (a && b) return [a, b];
-    }
-
-    // Fallback for single long semicolon-separated sentence (e.g. Awards list)
-    if (clean.length > 160 && clean.includes("; ")) {
-      const mid = clean.length / 2;
-      const semis = [];
-      let pos = clean.indexOf("; ");
-      while (pos !== -1) {
-        semis.push(pos + 1);
-        pos = clean.indexOf("; ", pos + 2);
-      }
-      let best = semis[0];
-      let bestDist = Math.abs(best - mid);
-      semis.forEach((idx) => {
-        const d = Math.abs(idx - mid);
-        if (d < bestDist) {
-          best = idx;
-          bestDist = d;
-        }
-      });
-      const a = clean.slice(0, best).replace(/;\s*$/, "").trim();
-      const b = clean.slice(best).trim();
-      if (a && b) return [a, b];
-    }
-
-    return [clean];
-  }
-
-  function getOrCreateSession(thread) {
-    if (!state.sessionByThread.has(thread.id)) {
-      state.sessionByThread.set(thread.id, {
-        messages: [{ role: "owner", text: GREETING_TEXT, showAvatar: true }],
-        asked: new Set()
-      });
-    }
-    return state.sessionByThread.get(thread.id);
   }
 
   function getNextThread(currentId) {
@@ -203,38 +140,11 @@
     slot.innerHTML = renderAvatarHtml(threadId, "is-header");
   }
 
-  function scrollMessagesToBottom(smooth) {
-    if (!els.messages) return;
-    const go = () => {
-      if (smooth && !prefersReducedMotion()) {
-        els.messages.scrollTo({ top: els.messages.scrollHeight, behavior: "smooth" });
-      } else {
-        els.messages.scrollTop = els.messages.scrollHeight;
-      }
-    };
-    window.requestAnimationFrame(go);
-  }
-
-  function buildMessageEl(msg, animate) {
+  function buildOwnerRow(innerEl, showAvatar, grouped) {
     const esc = window.PortfolioData.escapeHtml;
-
-    if (msg.role === "question") {
-      const wrap = document.createElement("div");
-      wrap.className = "dm-row is-question" + (animate ? " is-anim" : "");
-      const bubble = document.createElement("div");
-      bubble.className = "dm-bubble is-question";
-      bubble.textContent = msg.text;
-      wrap.appendChild(bubble);
-      return wrap;
-    }
-
-    const group = document.createElement("div");
-    group.className = "dm-owner-block" + (animate ? " is-anim" : "");
-
     const row = document.createElement("div");
-    row.className = "dm-row is-owner" + (msg.compactTop ? " is-grouped" : "");
-
-    if (msg.showAvatar) {
+    row.className = "dm-row is-owner dm-card-item" + (grouped ? " is-grouped" : "");
+    if (showAvatar) {
       const av = document.createElement("span");
       av.className = "dm-msg-avatar";
       av.innerHTML = '<img src="' + esc(OWNER_AVATAR) + '" alt="Varun Dev Sharma">';
@@ -245,17 +155,116 @@
       spacer.setAttribute("aria-hidden", "true");
       row.appendChild(spacer);
     }
+    row.appendChild(innerEl);
+    return row;
+  }
 
-    const bubble = document.createElement("div");
-    bubble.className = "dm-bubble is-owner";
-    bubble.textContent = msg.text;
-    row.appendChild(bubble);
-    group.appendChild(row);
+  function buildThreadComponents(thread) {
+    const esc = window.PortfolioData.escapeHtml;
+    const components = [];
+    const sections = Array.isArray(thread.sections) ? thread.sections : [];
 
-    if (Array.isArray(msg.links) && msg.links.length) {
+    // 1. Headline bubble
+    if (thread.headline) {
+      const bubble = document.createElement("div");
+      bubble.className = "dm-bubble is-owner dm-headline-bubble";
+      bubble.textContent = thread.headline;
+      components.push(buildOwnerRow(bubble, true, false));
+    }
+
+    // 2. Role / date / status card (supports single-line summary or Role/Dates/Status grid)
+    if (thread.meta && thread.meta.summary) {
+      const card = document.createElement("div");
+      card.className = "dm-meta-card dm-meta-summary dm-card-item";
+      card.textContent = thread.meta.summary;
+      components.push(card);
+    } else if (thread.meta && (thread.meta.role || thread.meta.dates || thread.meta.status)) {
+      const card = document.createElement("div");
+      card.className = "dm-meta-card dm-card-item";
+      const items = [
+        ["Role", thread.meta.role],
+        ["Dates", thread.meta.dates],
+        ["Status", thread.meta.status]
+      ].filter((pair) => pair[1]);
+      card.innerHTML = items
+        .map(([k, v]) => '<div class="dm-meta-cell"><span class="dm-meta-key">' + esc(k) + '</span><strong>' + esc(v) + "</strong></div>")
+        .join("");
+      components.push(card);
+    }
+
+    // 3. Number cards
+    if (Array.isArray(thread.numbers) && thread.numbers.length) {
+      const row = document.createElement("div");
+      row.className = "dm-numbers-row dm-card-item";
+      row.innerHTML = thread.numbers
+        .map(
+          (n) =>
+            '<div class="dm-number-card"><span class="dm-number-val">' +
+            esc(n.value) +
+            '</span><span class="dm-number-lbl">' +
+            esc(n.label) +
+            "</span></div>"
+        )
+        .join("");
+      components.push(row);
+    }
+
+    // 4. One bubble per section with a bold label (or bold label + small cards list)
+    sections.forEach((sec, idx) => {
+      if (Array.isArray(sec.cards) && sec.cards.length) {
+        const lbl = document.createElement("div");
+        lbl.className = "dm-calls-label dm-card-item";
+        lbl.textContent = sec.label;
+        components.push(lbl);
+
+        sec.cards.forEach((cardText) => {
+          const card = document.createElement("div");
+          card.className = "dm-mini-card dm-card-item";
+          card.textContent = cardText;
+          components.push(card);
+        });
+        return;
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "dm-bubble is-owner dm-section-bubble";
+      const lbl = document.createElement("strong");
+      lbl.className = "dm-section-label";
+      lbl.textContent = sec.label;
+      bubble.appendChild(lbl);
+      const body = document.createElement("span");
+      body.textContent = sec.text;
+      bubble.appendChild(body);
+      const nextIsCards = sections[idx + 1] && Array.isArray(sections[idx + 1].cards);
+      const prevIsCards = idx > 0 && Array.isArray(sections[idx - 1].cards);
+      const isLast = idx === sections.length - 1 || nextIsCards;
+      components.push(buildOwnerRow(bubble, isLast, idx > 0 && !prevIsCards));
+    });
+
+    // 5. Real image if any
+    if (thread.image && thread.image.src) {
+      const imgUrl = window.PortfolioData.safeUrl(thread.image.src);
+      if (imgUrl) {
+        const fig = document.createElement("figure");
+        fig.className = "dm-image-card dm-card-item";
+        fig.innerHTML = '<img src="' + esc(imgUrl) + '" alt="' + esc(thread.image.alt || thread.title) + '">';
+        components.push(fig);
+      }
+    }
+
+    // 5b. Optional intro bubble before link cards
+    if (thread.preLinksText) {
+      const preBubble = document.createElement("div");
+      preBubble.className = "dm-bubble is-owner dm-prelinks-bubble";
+      preBubble.textContent = thread.preLinksText;
+      components.push(buildOwnerRow(preBubble, true, false));
+    }
+
+    // 6. Link cards
+    if (Array.isArray(thread.links) && thread.links.length) {
       const cards = document.createElement("div");
-      cards.className = "dm-link-cards";
-      msg.links.forEach((l) => {
+      cards.className = "dm-link-cards dm-card-item";
+      thread.links.forEach((l) => {
         const url = window.PortfolioData.safeUrl(l.url);
         if (!url) return;
         const a = document.createElement("a");
@@ -275,123 +284,38 @@
           EXTERNAL_ICON;
         cards.appendChild(a);
       });
-      if (cards.children.length) group.appendChild(cards);
+      if (cards.children.length) components.push(cards);
     }
 
-    return group;
-  }
-
-  function appendTypingIndicator() {
-    const esc = window.PortfolioData.escapeHtml;
-    const row = document.createElement("div");
-    row.className = "dm-row is-owner dm-typing-row is-anim";
-    row.setAttribute("aria-label", "Varun is typing");
-    row.innerHTML =
-      '<span class="dm-msg-avatar"><img src="' + esc(OWNER_AVATAR) + '" alt=""></span>' +
-      '<div class="dm-bubble is-owner dm-typing-bubble"><span></span><span></span><span></span></div>';
-    els.messages.appendChild(row);
-    scrollMessagesToBottom(true);
-    return row;
-  }
-
-  function renderMessages(session) {
-    els.messages.innerHTML = "";
-    session.messages.forEach((msg) => {
-      els.messages.appendChild(buildMessageEl(msg, false));
-    });
-    scrollMessagesToBottom(false);
-  }
-
-  function renderPrompts(thread, session) {
-    els.prompts.innerHTML = "";
-    const qaList = Array.isArray(thread.qa) ? thread.qa : [];
-    const remaining = qaList
-      .map((item, idx) => ({ item, idx }))
-      .filter(({ idx }) => !session.asked.has(idx));
-
-    if (remaining.length) {
-      remaining.forEach(({ item, idx }) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "dm-prompt-btn";
-        btn.textContent = item.q;
-        btn.disabled = state.isTyping;
-        btn.addEventListener("click", () => handleAskQuestion(thread, session, item, idx, btn));
-        els.prompts.appendChild(btn);
-      });
-      return;
-    }
-
-    if (state.isTyping) return;
-
+    // 7. "Next" button
     const next = getNextThread(thread.id);
     if (next) {
+      const wrap = document.createElement("div");
+      wrap.className = "dm-next-wrap dm-card-item";
       const nextBtn = document.createElement("button");
       nextBtn.type = "button";
       nextBtn.className = "dm-next-btn";
-      nextBtn.innerHTML = "<span>Next: " + window.PortfolioData.escapeHtml(next.title) + "</span>" + NEXT_ICON;
-      nextBtn.addEventListener("click", () => {
+      nextBtn.innerHTML = "<span>Next: " + esc(next.title) + "</span>" + NEXT_ICON;
+      nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
         selectThread(next.id, { pushHash: true });
       });
-      els.prompts.appendChild(nextBtn);
-    }
-  }
-
-  function setPromptsDisabled(disabled) {
-    els.prompts.querySelectorAll(".dm-prompt-btn").forEach((btn) => {
-      btn.disabled = disabled;
-    });
-  }
-
-  function handleAskQuestion(thread, session, item, idx, btnEl) {
-    if (state.isTyping || session.asked.has(idx)) return;
-    session.asked.add(idx);
-
-    const qMsg = { role: "question", text: item.q };
-    session.messages.push(qMsg);
-    els.messages.appendChild(buildMessageEl(qMsg, true));
-
-    // Remove the asked chip immediately
-    if (btnEl && btnEl.parentElement) btnEl.remove();
-    scrollMessagesToBottom(true);
-
-    const chunks = splitAnswer(item.a);
-    const answerMsgs = chunks.map((text, i) => ({
-      role: "owner",
-      text,
-      compactTop: i > 0,
-      showAvatar: i === chunks.length - 1,
-      links: i === chunks.length - 1 ? item.links : undefined
-    }));
-
-    const finishAnswer = () => {
-      state.isTyping = false;
-      state.typingTimer = null;
-      const typingRow = els.messages.querySelector(".dm-typing-row");
-      if (typingRow) typingRow.remove();
-
-      answerMsgs.forEach((msg) => {
-        session.messages.push(msg);
-        els.messages.appendChild(buildMessageEl(msg, true));
-      });
-      scrollMessagesToBottom(true);
-      setPromptsDisabled(false);
-      renderPrompts(thread, session);
-    };
-
-    if (prefersReducedMotion()) {
-      finishAnswer();
-      return;
+      wrap.appendChild(nextBtn);
+      components.push(wrap);
     }
 
-    state.isTyping = true;
-    setPromptsDisabled(true);
-    const token = state.runToken;
-    appendTypingIndicator();
-    state.typingTimer = window.setTimeout(() => {
-      if (!state.isOpen || state.activeId !== thread.id || state.runToken !== token) return;
-      finishAnswer();
-    }, TYPING_MS);
+    return components;
+  }
+
+  function createTypingIndicator() {
+    const esc = window.PortfolioData.escapeHtml;
+    const row = document.createElement("div");
+    row.className = "dm-row is-owner dm-typing-row";
+    row.setAttribute("aria-label", "Loading story");
+    row.innerHTML =
+      '<span class="dm-msg-avatar"><img src="' + esc(OWNER_AVATAR) + '" alt=""></span>' +
+      '<div class="dm-bubble is-owner dm-typing-bubble"><span></span><span></span><span></span></div>';
+    return row;
   }
 
   function renderInbox(animateRows) {
@@ -404,7 +328,7 @@
       btn.type = "button";
       btn.className = "dm-thread-item" + (t.id === state.activeId ? " is-active" : "");
       btn.style.setProperty("--i", String(i));
-      const preview = getFirstPreview(t);
+      const preview = t.headline || t.subtitle || "";
       btn.innerHTML =
         renderAvatarHtml(t.id, "is-row") +
         '<span class="dm-row-text">' +
@@ -417,7 +341,7 @@
   }
 
   function selectThread(threadId, opts = {}) {
-    clearTyping();
+    clearPending();
     const thread = state.threadsById.get(threadId) || state.threads[0];
     if (!thread) return;
     state.activeId = thread.id;
@@ -427,16 +351,47 @@
     els.threadTitle.textContent = thread.title;
     updateThreadHeaderAvatar(thread.id);
 
-    // Update active highlight without replaying stagger animation
+    // Update active row highlight without replaying stagger animation
     els.threadList.classList.remove("is-entering");
     els.threadList.querySelectorAll(".dm-thread-item").forEach((el, i) => {
       const t = state.threads[i];
       el.classList.toggle("is-active", Boolean(t && t.id === thread.id));
     });
 
-    const session = getOrCreateSession(thread);
-    renderMessages(session);
-    renderPrompts(thread, session);
+    if (els.prompts) els.prompts.innerHTML = "";
+    els.messages.innerHTML = "";
+    els.messages.scrollTop = 0;
+
+    const components = buildThreadComponents(thread);
+
+    if (prefersReducedMotion()) {
+      components.forEach((el) => els.messages.appendChild(el));
+      els.messages.scrollTop = 0;
+      return;
+    }
+
+    const token = state.runToken;
+    state.pendingEls = components.slice();
+    const typing = createTypingIndicator();
+    els.messages.appendChild(typing);
+
+    const startTimer = window.setTimeout(() => {
+      if (!state.isOpen || state.activeId !== thread.id || state.runToken !== token) return;
+      if (typing.parentElement) typing.remove();
+
+      components.forEach((node, idx) => {
+        const t = window.setTimeout(() => {
+          if (!state.isOpen || state.activeId !== thread.id || state.runToken !== token) return;
+          node.classList.add("is-anim");
+          els.messages.appendChild(node);
+          const pos = state.pendingEls.indexOf(node);
+          if (pos !== -1) state.pendingEls.splice(pos, 1);
+        }, idx * STAGGER_MS);
+        state.timers.push(t);
+      });
+    }, TYPING_MS);
+
+    state.timers.push(startTimer);
 
     if (opts.pushHash && history.replaceState) {
       history.replaceState({ modal: "dm", id: thread.id }, "", "#dm/" + encodeURIComponent(thread.id));
@@ -444,7 +399,7 @@
   }
 
   function showInbox(animateRows = false) {
-    clearTyping();
+    clearPending();
     els.shell.classList.remove("view-thread");
     els.shell.classList.add("view-inbox");
     if (!els.threadList.children.length || animateRows) {
@@ -492,7 +447,7 @@
 
   function close(fromPopState = false) {
     if (!state.isOpen) return;
-    clearTyping();
+    clearPending();
     state.isOpen = false;
     els.overlay.hidden = true;
     els.overlay.classList.remove("is-entering");
@@ -509,6 +464,12 @@
     if (window.matchMedia) {
       state.reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     }
+
+    // Tap anywhere inside the message area (except links/buttons) reveals all remaining components immediately
+    els.messages.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      revealAllPending();
+    });
 
     els.closeInboxBtn.addEventListener("click", () => close());
     els.closeThreadBtn.addEventListener("click", () => close());

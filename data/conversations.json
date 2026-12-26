@@ -1,126 +1,170 @@
 {
   "_meta": {
-    "schema": "portfolio.conversations.v1",
+    "schema": "portfolio.conversations.v2",
     "placeholder": false,
-    "instructions": "Pre-written answers only. No fake visitor messages. 2-3 tappable questions per topic sourced strictly from data/*.json."
+    "instructions": "Full pre-written story cards sent on open (no questions to tap first). Component order: headline, meta card, number cards, section bubbles, optional real image, link cards, Next button."
   },
   "threads": [
     {
       "id": "conv-about",
       "title": "About Varun",
-      "subtitle": "How I work",
+      "subtitle": "Product & Analytics",
       "relatedType": "profile",
-      "qa": [
-        {
-          "q": "What do you do?",
-          "a": "I'm Varun. I turn messy problems into products. Right now I'm a Product Intern at GradRight, building its UG decision layer, and doing my MBA at DEI '27."
-        },
-        {
-          "q": "How do you start a project?",
-          "a": "I start with the people: research first, then what to build. My toolkit is user research, data, AI, and hardware when needed."
-        },
-        {
-          "q": "How can I reach you?",
-          "a": "Email me at varundevsharma.work@gmail.com or connect on LinkedIn.",
-          "links": [
-            { "label": "Email", "url": "mailto:varundevsharma.work@gmail.com" },
-            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259" }
-          ]
-        }
+      "headline": "I turn messy problems into products.",
+      "meta": {
+        "role": "Product & Analytics",
+        "dates": "MBA at DEI '27",
+        "status": "Active"
+      },
+      "numbers": [
+        { "value": "~20 mo", "label": "experience" }
+      ],
+      "sections": [
+        { "label": "How I work", "text": "I start with the people: research first, then what to build." },
+        { "label": "Toolkit", "text": "User research, data, AI, and hardware when needed." },
+        { "label": "Education", "text": "MBA at DEI '27. Before that, B.Voc with the Director's Medal." },
+        { "label": "Contact", "text": "Email me at varundevsharma.work@gmail.com or connect on LinkedIn." }
+      ],
+      "image": {
+        "src": "./assets/images/profile-photo.jpg",
+        "alt": "Varun Dev Sharma"
+      },
+      "links": [
+        { "label": "Email", "url": "mailto:varundevsharma.work@gmail.com" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259" }
       ]
     },
     {
       "id": "conv-gradright",
       "title": "GradRight",
-      "subtitle": "Product Intern · Jun 2026–now",
+      "subtitle": "Product Intern · Jun 2026 - present",
       "relatedType": "experience",
-      "qa": [
-        {
-          "q": "What was the problem?",
-          "a": "Class 11–12 students rely heavily on YouTube and static web information. They feel influenced more than in charge of their college decision."
-        },
-        {
-          "q": "What are you building?",
-          "a": "The UG decision layer: research, community, and Graddie, its AI part. Graddie gives qualitative and factual college data and matches colleges to a student's personality."
-        },
-        {
-          "q": "Is there a link?",
-          "a": "Here is GradRight on LinkedIn.",
-          "links": [
-            { "label": "GradRight on LinkedIn", "url": "https://www.linkedin.com/company/gradright/" }
-          ]
-        }
+      "headline": "Worked directly with the founders to turn 25 user interviews into a new product",
+      "meta": {
+        "role": "Product Intern",
+        "dates": "Jun 2026 - present",
+        "status": "Current"
+      },
+      "numbers": [
+        { "value": "~25", "label": "interviews" }
+      ],
+      "sections": [
+        { "label": "Research", "text": "interviewed around 25 students and parents; wrote the research document used across the company." },
+        { "label": "Design", "text": "defined how parents and counsellors move through the product." },
+        { "label": "Launch (16 September)", "text": "built the user journeys and notifications, and fixed critical bugs with developers." },
+        { "label": "Feedback loop", "text": "called users after launch and improved notifications and retention from what they said." }
+      ],
+      "image": {
+        "src": "./assets/images/gradright-desk.jpg",
+        "alt": "Varun Dev Sharma at his desk at GradRight"
+      },
+      "links": [
+        { "label": "GradRight on LinkedIn", "url": "https://www.linkedin.com/company/gradright/" }
       ]
     },
     {
       "id": "conv-compost360",
       "title": "Compost360",
-      "subtitle": "Hardware + software",
+      "subtitle": "Prototype · 2024–2025",
       "relatedType": "project",
-      "qa": [
-        {
-          "q": "What was the problem?",
-          "a": "Bulk waste generators must legally treat their organic waste, but often don't. City bodies lack an effective way to check."
-        },
-        {
-          "q": "What did you do?",
-          "a": "I built a small on-site device with ESP32 and Python that tracks composting and can alert the urban local body when it isn't done properly. I also mentored two school students to co-present it."
-        },
-        {
-          "q": "What happened?",
-          "a": "We built a working prototype and won 3rd Prize at Anveshna regional (Jan 2025).",
-          "links": [
-            { "label": "Compost360 on GitHub", "url": "https://github.com/TheVee7/Compost360" }
-          ]
-        }
+      "headline": "A field problem from Nagar Nigam, built into a working prototype",
+      "meta": {
+        "role": "Mentor: Dr. Yogita Jain",
+        "dates": "2024–2025",
+        "status": "Still a prototype"
+      },
+      "numbers": [
+        { "value": "3rd", "label": "Anveshna regional" }
+      ],
+      "sections": [
+        { "label": "Problem", "text": "some bulk waste generators fake compost piles or hand waste to the city vehicle, and many honest ones don't know how to compost well." },
+        { "label": "Solution", "text": "a device that fits existing composters, tracks temperature and moisture, and uses machine learning to check the composting pattern." },
+        { "label": "Test", "text": "collected data from real compost on the Dayalbagh campus, and the system worked." },
+        { "label": "Stakeholders", "text": "a few Nagar Nigam officers liked the pitch, but were transferred before a field pilot." },
+        { "label": "Result", "text": "3rd Prize, Anveshna regional. Still a prototype." }
+      ],
+      "image": {
+        "src": "./assets/images/projects/compost360/compost360-device.jpg",
+        "alt": "Compost360 hardware device prototype"
+      },
+      "links": [
+        { "label": "Compost360 on GitHub", "url": "https://github.com/TheVee7/Compost360" }
       ]
     },
     {
       "id": "conv-curiouspi",
       "title": "CuriousPi",
-      "subtitle": "Startup · Team of 8",
+      "subtitle": "Lead, MBA dissertation · Sep 2025 - paused",
       "relatedType": "project",
-      "qa": [
-        {
-          "q": "What was the problem?",
-          "a": "Content like Cocomelon, consumed at a high-neuroplasticity age, was dulling curiosity (our thesis)."
-        },
-        {
-          "q": "What did you do?",
-          "a": "I lead an 8-member team testing 5-week one-on-one sessions. We launched a tutor-finding platform first to reach households through tutors who can also sell the program."
-        },
-        {
-          "q": "What is planned next?",
-          "a": "AI tracking of how a student's curiosity changes is planned, not built yet.",
-          "links": [
-            { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
-          ]
-        }
+      "headline": "Tested a curiosity program, then changed how to sell it",
+      "meta": {
+        "role": "Lead, MBA dissertation project",
+        "dates": "Sep 2025 - paused",
+        "status": "Paused"
+      },
+      "numbers": [
+        { "value": "75+", "label": "parents" },
+        { "value": "8", "label": "team" },
+        { "value": "3", "label": "students" },
+        { "value": "20+", "label": "tutors" }
+      ],
+      "sections": [
+        { "label": "Problem", "text": "children seemed to be losing curiosity with early phone use." },
+        { "label": "Research", "text": "surveyed 75+ parents." },
+        { "label": "Test", "text": "ran a 5-week program with 3 students; their questions improved after week three (an early signal)." },
+        { "label": "Pivot", "text": "pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors." },
+        { "label": "Next (planned)", "text": "an AI bot to track how students' questions deepen." }
+      ],
+      "image": {
+        "src": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
+        "alt": "CuriousPi Curiosity Sessions webpage (site currently closed)"
+      },
+      "links": [
+        { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
       ]
     },
     {
       "id": "conv-chess-lens",
       "title": "Chess Lens",
-      "subtitle": "Open-source Android app",
+      "subtitle": "Solo build · Open source · v1 live",
       "relatedType": "project",
-      "qa": [
+      "headline": "I lost 10 games in a row, so I built an app that explains why",
+      "meta": {
+        "summary": "Solo build · Flutter, Stockfish, Gemini · Open source · v1 live"
+      },
+      "numbers": [
+        { "value": "6-7", "label": "testers" },
+        { "value": "about 140 MB", "label": "app size" }
+      ],
+      "sections": [
+        { "label": "The trigger", "text": "I lost 10 games, and the useful review was paywalled." },
+        { "label": "Who it's for", "text": "Beginners below about 1,000 rating, like me." },
+        { "label": "The gap", "text": "Free tools I tried had weak interfaces and mostly showed numbers like +1.8. That tells you what happened, not why." },
+        { "label": "What I built", "text": "Moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay." },
         {
-          "q": "What was the problem?",
-          "a": "Free Chess.com users get only one game review a day, and raw engine numbers are hard to read."
-        },
-        {
-          "q": "What did you do?",
-          "a": "I built a free, open-source Flutter/Android app combining offline Stockfish 16 with the Gemini API for plain-English explanations."
-        },
-        {
-          "q": "Where can I see it?",
-          "a": "It is open-sourced under GPL-3.0 on GitHub.",
-          "links": [
-            { "label": "Demo video (YouTube)", "url": "https://youtu.be/hi1pc6OsTMk" },
-            { "label": "Chess-lens on GitHub", "url": "https://github.com/TheVee7/Chess-lens" },
-            { "label": "Releases (APK)", "url": "https://github.com/TheVee7/Chess-lens/releases" }
+          "label": "Calls I made",
+          "cards": [
+            "Stockfish calculates; AI only explains, so advice stays grounded.",
+            "Analysis runs on the phone, with no server for me to run.",
+            "Time per move instead of depth: easier to understand, and faster to control.",
+            "Users bring their own Gemini key, so the app stays free."
           ]
-        }
+        },
+        { "label": "What users changed", "text": "Without a key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching." },
+        { "label": "What I gave up", "text": "Game history, puzzles and iOS, to ship v1. The app is large because Stockfish's neural network is bundled." },
+        { "label": "What I learned", "text": "An optional feature shouldn't break the core experience when it's missing." },
+        { "label": "Next", "text": "Fixing rough edges over the next one or two releases." }
+      ],
+      "image": {
+        "src": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
+        "alt": "Chess Lens brand icon"
+      },
+      "preLinksText": "You can also download the app from here.",
+      "links": [
+        { "label": "Try ChessLens", "url": "https://thevee7.github.io/Chess-lens/" },
+        { "label": "Download for Android (arm64 APK)", "url": "https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk" },
+        { "label": "Demo video", "url": "https://youtu.be/hi1pc6OsTMk" },
+        { "label": "GitHub", "url": "https://github.com/TheVee7/Chess-lens" }
       ]
     },
     {
@@ -128,46 +172,55 @@
       "title": "E-commerce analysis",
       "subtitle": "Practice project · PKR",
       "relatedType": "project",
-      "qa": [
-        {
-          "q": "What was the problem?",
-          "a": "In this practice Kaggle dataset from Pakistan, only 53.28% of 585K orders completed — leaving ~PKR 3.39B in uncompleted order value."
-        },
-        {
-          "q": "What did you do?",
-          "a": "Cleaned the data in Excel, ran SQL queries in MySQL, analysed with Python, and built a Power BI dashboard and 12-slide deck."
-        },
-        {
-          "q": "What did you find?",
-          "a": "Mobiles & Tablets had 43% completion with PKR 624.5M completed order value. Payment methods below 50% completion held PKR 3.34B in uncompleted order value. 1–10% discounts completed at 45.79% vs 54.12% at 0% and 56.53% at 20%+.",
-          "links": [
-            { "label": "GitHub Repo", "url": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project" },
-            { "label": "Power BI Dashboard", "url": "https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK" }
-          ]
-        }
+      "headline": "Practice analysis on Kaggle e-commerce data from Pakistan (PKR).",
+      "meta": {
+        "role": "Solo analyst",
+        "dates": "2026",
+        "status": "Practice project"
+      },
+      "numbers": [
+        { "value": "585K", "label": "orders" },
+        { "value": "53.28%", "label": "completed" },
+        { "value": "PKR 3.39B", "label": "uncompleted value" }
+      ],
+      "sections": [
+        { "label": "Problem", "text": "In this practice Kaggle dataset from Pakistan, only 53.28% of 585K orders completed — leaving ~PKR 3.39B in uncompleted order value." },
+        { "label": "What I did", "text": "Cleaned the data in Excel, ran SQL queries in MySQL, analysed with Python, and built a Power BI dashboard and 12-slide deck." },
+        { "label": "Findings", "text": "Mobiles & Tablets had 43% completion with PKR 624.5M completed order value. Payment methods below 50% completion held PKR 3.34B in uncompleted order value. 1–10% discounts completed at 45.79% vs 54.12% at 0% and 56.53% at 20%+." }
+      ],
+      "image": null,
+      "links": [
+        { "label": "GitHub Repo", "url": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project" },
+        { "label": "Power BI Dashboard", "url": "https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK" }
       ]
     },
     {
       "id": "conv-plantables",
       "title": "Plantables",
-      "subtitle": "R&D Intern · Aug 2024–Aug 2025",
+      "subtitle": "R&D Intern · Aug 2024 - Aug 2025",
       "relatedType": "experience",
-      "qa": [
-        {
-          "q": "What was the problem?",
-          "a": "Early sustainability ideas needed fast testing, SOPs, and tracking under tight resources."
-        },
-        {
-          "q": "What did you do?",
-          "a": "I ran 10+ R&D projects, built MVP eco-product prototypes, wrote SOPs, and handled carbon accounting (8,188 kg CO2e for one event)."
-        },
-        {
-          "q": "Is there a link?",
-          "a": "Here is Plantables on LinkedIn.",
-          "links": [
-            { "label": "Plantables on LinkedIn", "url": "https://www.linkedin.com/company/plantables/" }
-          ]
-        }
+      "headline": "A year in an early startup: spotting problems and fixing them",
+      "meta": {
+        "role": "R&D Intern",
+        "dates": "Aug 2024 - Aug 2025",
+        "status": "Completed"
+      },
+      "numbers": [
+        { "value": "10+", "label": "initiatives" },
+        { "value": "8,188", "label": "kg CO2e" }
+      ],
+      "sections": [
+        { "label": "Fairer measurement", "text": "workers were judged on volume, so careful work went unnoticed. I designed a score that weighted each activity by effort, combined with manager and team lead scores." },
+        { "label": "Slow production", "text": "talked to the team, then drafted SOPs, digital attendance and recognition policies." },
+        { "label": "New products", "text": "designed and 3D-printed moulds and built prototypes." },
+        { "label": "Sustainability", "text": "quantified 8,188 kg CO2e for a large event." }
+      ],
+      "image": {
+        "src": "./assets/images/plantables-logo.jpg",
+        "alt": "Plantables official logo"
+      },
+      "links": [
+        { "label": "Plantables on LinkedIn", "url": "https://www.linkedin.com/company/plantables/" }
       ]
     },
     {
@@ -175,42 +228,50 @@
       "title": "Nagar Nigam",
       "subtitle": "Samvedna · Jun–Aug 2024",
       "relatedType": "experience",
-      "qa": [
-        {
-          "q": "What was the problem?",
-          "a": "City bodies had to track whether bulk waste generators were actually complying with waste rules."
-        },
-        {
-          "q": "What did you do?",
-          "a": "I worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024, tracking bulk waste generator compliance in the field and supporting digital communication."
-        },
-        {
-          "q": "How does it link to Compost360?",
-          "a": "Here I tracked bulk waste generators. Compost360 tackles the same gap."
-        }
-      ]
+      "headline": "Tracked bulk waste generator compliance in the field for Swachh Survekshan 2024.",
+      "meta": {
+        "role": "Project Intern",
+        "dates": "Jun – Aug 2024",
+        "status": "Completed"
+      },
+      "numbers": [],
+      "sections": [
+        { "label": "Problem", "text": "City bodies had to track whether bulk waste generators were actually complying with waste rules." },
+        { "label": "What I did", "text": "Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024, tracking bulk waste generator compliance in the field and supporting digital communication." },
+        { "label": "Link to Compost360", "text": "Here I tracked bulk waste generators. Compost360 tackles the same gap." }
+      ],
+      "image": {
+        "src": "./assets/images/nagar-nigam-logo.jpg",
+        "alt": "Agra Nagar Nigam official logo"
+      },
+      "links": []
     },
     {
       "id": "conv-helping-app",
       "title": "The Helping App",
       "subtitle": "Peer support · 2023–2024",
       "relatedType": "project",
-      "qa": [
-        {
-          "q": "What was the problem?",
-          "a": "Students needed a trusted place to find help with projects and other college needs."
-        },
-        {
-          "q": "What did you do?",
-          "a": "I built and launched an app and website connecting students with peers willing to help."
-        },
-        {
-          "q": "What happened?",
-          "a": "150+ students supported and 20+ student providers onboarded.",
-          "links": [
-            { "label": "web-app- on GitHub", "url": "https://github.com/TheVee7/web-app-" }
-          ]
-        }
+      "headline": "App and website where students find peer help with projects and college needs.",
+      "meta": {
+        "role": "Initiator",
+        "dates": "2023–2024",
+        "status": "Launched"
+      },
+      "numbers": [
+        { "value": "150+", "label": "students" },
+        { "value": "20+", "label": "providers" }
+      ],
+      "sections": [
+        { "label": "Problem", "text": "Students needed a trusted place to find help with projects and other college needs." },
+        { "label": "What I did", "text": "Built and launched an app and website connecting students with peers willing to help." },
+        { "label": "Result", "text": "150+ students supported and 20+ student providers onboarded." }
+      ],
+      "image": {
+        "src": "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg",
+        "alt": "The Helping App logo"
+      },
+      "links": [
+        { "label": "web-app- on GitHub", "url": "https://github.com/TheVee7/web-app-" }
       ]
     },
     {
@@ -218,22 +279,27 @@
       "title": "Second Chance",
       "subtitle": "First campaign · 2023–2024",
       "relatedType": "project",
-      "qa": [
-        {
-          "q": "What was the problem?",
-          "a": "Littering, low waste awareness, and gaps in waste management on campus."
-        },
-        {
-          "q": "What did you do?",
-          "a": "Ran online campaigns and Punar Nirman: deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and get a coupon for 3 partner cafés."
-        },
-        {
-          "q": "What happened?",
-          "a": "500+ combined reach across blog views and platforms (not 500 students). It ended after the college fully banned mobile phones and reach dropped.",
-          "links": [
-            { "label": "Second Chance Website", "url": "https://secondchancedei.wixsite.com/secondchance" }
-          ]
-        }
+      "headline": "First-year B.Voc campaign against campus littering: bottle deposits for café coupons.",
+      "meta": {
+        "role": "Campaign initiator & lead",
+        "dates": "2023–2024",
+        "status": "Ended"
+      },
+      "numbers": [
+        { "value": "500+", "label": "reach" },
+        { "value": "3", "label": "cafés" }
+      ],
+      "sections": [
+        { "label": "Problem", "text": "Littering, low waste awareness, and gaps in waste management on campus." },
+        { "label": "What I did", "text": "Ran online campaigns and Punar Nirman: deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and get a coupon for 3 partner cafés." },
+        { "label": "Result", "text": "500+ combined reach across blog views and platforms (not 500 students). Ended after the college fully banned mobile phones and reach dropped." }
+      ],
+      "image": {
+        "src": "./assets/images/projects/second-chance/second-chance-poster.jpg",
+        "alt": "Second Chance printed campus poster"
+      },
+      "links": [
+        { "label": "Second Chance Website", "url": "https://secondchancedei.wixsite.com/secondchance" }
       ]
     },
     {
@@ -241,16 +307,22 @@
       "title": "Awards",
       "subtitle": "Competitions & honors",
       "relatedType": "award",
-      "qa": [
-        {
-          "q": "What competitions did you win or place in?",
-          "a": "Winner at SimXStrat, IIT Delhi (Mar 2026); 3rd Prize at Anveshna regional for Compost360 (Jan 2025); 2nd in poster presentation on entrepreneurship (Nov 2025); 2nd in intra-faculty English debate (Mar 2025); National Finalist at SRCC (Mar 2026); qualified in Cause 2025."
-        },
-        {
-          "q": "What academic honors do you have?",
-          "a": "Director's Medal for highest grade points in my B.Voc, and Top 5 in my MBA batch (8.9/10 GPA up to Module-1)."
-        }
-      ]
+      "headline": "Competitions and academic honors.",
+      "meta": {
+        "role": "Varun Dev Sharma",
+        "dates": "2025–2026",
+        "status": "8 honors & results"
+      },
+      "numbers": [],
+      "sections": [
+        { "label": "Competitions", "text": "Winner at SimXStrat, IIT Delhi (Mar 2026); 3rd Prize at Anveshna regional for Compost360 (Jan 2025); 2nd in poster presentation on entrepreneurship (Nov 2025); 2nd in intra-faculty English debate (Mar 2025); National Finalist at SRCC (Mar 2026); qualified in Cause 2025." },
+        { "label": "Academic honors", "text": "Director's Medal for highest grade points in my B.Voc, and Top 5 in my MBA batch (8.9/10 GPA up to Module-1)." }
+      ],
+      "image": {
+        "src": "./assets/images/iit-delhi-2026.jpg",
+        "alt": "Varun Dev Sharma at IIT Delhi"
+      },
+      "links": []
     }
   ]
 }

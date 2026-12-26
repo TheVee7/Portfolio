@@ -136,11 +136,11 @@ def build_posts(data: dict) -> list[dict]:
             "id": "gradright",
             "pinned": True,
             "title": "GradRight",
-            "problemLine": "Students feel influenced, not in charge",
-            "subtitle": f"{gr['role']} · {gr['startDate']} – {gr['endDate']}",
-            "summary": gr["summary"],
-            "problem": gr["problem"],
-            "whatIDid": [gr["solution"]],
+            "problemLine": gr.get("problemShort", "From 25 interviews to a product"),
+            "subtitle": gr.get("displayTitle", f"{gr['role']} · {gr['startDate']} – {gr['endDate']}"),
+            "summary": gr.get("headline", gr["summary"]),
+            "problem": "",
+            "whatIDid": gr.get("highlights", []),
             "result": [],
             "planned": [],
             "storyNote": "",
@@ -152,17 +152,17 @@ def build_posts(data: dict) -> list[dict]:
             "caseStudy": "",
             "conversationId": "conv-gradright",
         },
-        from_proj(c360, "Compost360", "Composting is hard to verify", True, "#00796B"),
+        from_proj(c360, "Compost360", c360.get("problemShort", "Catching fake composting"), True, "#00796B"),
         from_proj(cp, "CuriousPi", "Keeping children curious", False, "#6A3FC4"),
-        from_proj(cl, "Chess Lens", "One free review isn't enough", False, "#1F4FD8"),
+        from_proj(cl, "Chess Lens", cl.get("problemShort", "Why did I lose?"), False, "#1F4FD8"),
         {
             "id": "plantables",
             "pinned": False,
             "title": "Plantables",
-            "problemLine": "Turning ideas into working prototypes",
-            "subtitle": f"{pl['role']} · {pl['startDate']} – {pl['endDate']}",
-            "summary": pl["summary"],
-            "problem": pl.get("problem", ""),
+            "problemLine": pl.get("problemShort", "Spotting problems, fixing them"),
+            "subtitle": pl.get("displayTitle", f"{pl['role']} · {pl['startDate']} – {pl['endDate']}"),
+            "summary": pl.get("headline", pl["summary"]),
+            "problem": "",
             "whatIDid": pl.get("highlights", []),
             "result": [],
             "planned": [],
@@ -212,6 +212,8 @@ def build_highlights() -> list[dict]:
 
 def person_json_ld(data: dict) -> dict:
     profile = data["profile"]
+    exp_by_id = {e["id"]: e for e in data["experience"].get("items", [])}
+    gr = exp_by_id.get("exp-00", {})
     site_url = profile.get("siteUrl", "https://thevee7.github.io/Portfolio/")
     same_as = [
         u for u in [
@@ -235,7 +237,7 @@ def person_json_ld(data: dict) -> dict:
         "alternateName": profile.get("username", ""),
         "url": site_url,
         "image": site_url + "assets/images/profile-photo.jpg",
-        "jobTitle": "Product Intern",
+        "jobTitle": gr.get("role", "Product Intern"),
         "description": profile.get("summary", ""),
         "email": f"mailto:{profile['email']}",
         "address": {
@@ -248,6 +250,11 @@ def person_json_ld(data: dict) -> dict:
             "@type": "Organization",
             "name": "GradRight Inc.",
             "url": "https://www.linkedin.com/company/gradright/",
+        },
+        "hasOccupation": {
+            "@type": "Occupation",
+            "name": gr.get("role", "Product Intern"),
+            "description": gr.get("headline", ""),
         },
         "alumniOf": {
             "@type": "CollegeOrUniversity",
@@ -346,7 +353,7 @@ def generate_index_html(data: dict) -> str:
 
     posts_html = "".join(render_tile(p) for p in posts)
 
-    # Experience tab (newest first; CuriousPi marked startup, not counted in 20 months)
+    # Experience tab (newest first; CuriousPi marked MBA dissertation project, not counted in 20 months)
     exp_html = []
     for item in data["experience"].get("items", []):
         dates = f"{item.get('startDate', '')} – {item.get('endDate', '')}".strip(" –")
@@ -356,15 +363,18 @@ def generate_index_html(data: dict) -> str:
         note_html = f'<p class="entry-note">{esc(item["storyNote"])}</p>' if item.get("storyNote") else ""
         ext = safe_url(item.get("link"))
         ext_html = f'<p class="entry-link"><a href="{esc(ext)}" target="_blank" rel="noopener noreferrer">{esc(item.get("organization", ""))} on LinkedIn</a></p>' if ext else ""
+        heading = item.get("displayTitle") or item.get("role", "")
+        date_html = "" if item.get("displayTitle") else f'<span class="entry-date">{esc(dates)}</span>'
+        body_text = item.get("headline") or item.get("summary", "")
         exp_html.append(
             '<article class="plain-entry">'
             '<div class="entry-head-row">'
-            f'<div><h3 class="entry-title">{esc(item.get("role", ""))}</h3>'
+            f'<div><h3 class="entry-title">{esc(heading)}</h3>'
             f'<p class="entry-org">{esc(item.get("organization", ""))}</p></div>'
-            f'<span class="entry-date">{esc(dates)}</span>'
+            f"{date_html}"
             "</div>"
             f'<p class="entry-meta">{esc(meta)}</p>'
-            f'<p class="entry-body">{esc(item.get("summary", ""))}</p>'
+            f'<p class="entry-body">{esc(body_text)}</p>'
             f"{hl_block}{note_html}{ext_html}"
             "</article>"
         )
@@ -498,7 +508,7 @@ def generate_index_html(data: dict) -> str:
       <input type="search" id="ig-search-input" placeholder="Search posts, work, skills…" aria-label="Search posts, work, or skills" autocomplete="off">
     </div>
     <div class="search-results" id="ig-search-results" role="listbox">
-      <p class="search-hint">Try: Graddie, Compost360, Chess Lens, Plantables, SQL.</p>
+      <p class="search-hint">Try: GradRight, CuriousPi, Compost360, Chess Lens, SQL.</p>
     </div>
   </aside>
 
@@ -716,7 +726,7 @@ def generate_index_html(data: dict) -> str:
         </div>
         <div class="dm-thread-list" id="dm-thread-list" role="list"></div>
       </aside>
-      <section class="dm-thread" aria-label="Topic questions">
+      <section class="dm-thread" aria-label="Pre-written story">
         <header class="dm-thread-header">
           <button type="button" class="dm-back-btn" id="dm-back-btn" aria-label="Back to topics">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -794,25 +804,50 @@ def generate_project_page(data: dict, p: dict) -> str:
     display_name = profile.get("displayName", "Varun Dev Sharma")
     media_items = [m for m in p.get("media", []) if is_raster(m.get("src"))]
 
+    cw = {
+        "@type": "CreativeWork",
+        "name": p["title"],
+        "url": page_url,
+        "description": p.get("summary", ""),
+        "keywords": ", ".join(p.get("skills", [])),
+        "author": {"@id": site_url + "#person"},
+    }
+    if p.get("license"):
+        cw["license"] = p["license"]
+    same_as = [safe_url(pl.get("url")) for pl in p.get("proofLinks", []) if safe_url(pl.get("url"))]
+    if same_as and (p.get("websiteUrl") or p.get("downloadUrl")):
+        cw["sameAs"] = same_as
+    graph = [cw]
+    if p.get("websiteUrl") or p.get("downloadUrl"):
+        app = {
+            "@type": "SoftwareApplication",
+            "name": p["shortTitle"],
+            "url": p.get("websiteUrl") or page_url,
+            "operatingSystem": "Android, Web",
+            "applicationCategory": "GameApplication",
+            "author": {"@id": site_url + "#person"},
+        }
+        if p.get("downloadUrl"):
+            app["downloadUrl"] = p["downloadUrl"]
+        if p.get("codeRepository"):
+            app["codeRepository"] = p["codeRepository"]
+        if p.get("license"):
+            app["license"] = p["license"]
+        graph.append(app)
+    graph.append(
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": display_name, "item": site_url},
+                {"@type": "ListItem", "position": 2, "name": "Projects", "item": site_url + "projects/"},
+                {"@type": "ListItem", "position": 3, "name": p["shortTitle"], "item": page_url},
+            ],
+        }
+    )
+
     ld = {
         "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "CreativeWork",
-                "name": p["title"],
-                "url": page_url,
-                "description": p.get("summary", ""),
-                "author": {"@id": site_url + "#person"},
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": display_name, "item": site_url},
-                    {"@type": "ListItem", "position": 2, "name": "Projects", "item": site_url + "projects/"},
-                    {"@type": "ListItem", "position": 3, "name": p["shortTitle"], "item": page_url},
-                ],
-            },
-        ],
+        "@graph": graph,
     }
 
     gallery = "".join(
@@ -940,16 +975,25 @@ def generate_llms_full_txt(data: dict) -> str:
 
     lines.extend(["", "## Experience", ""])
     for e in data["experience"].get("items", []):
-        lines.append(f"### {e['organization']} — {e['role']} ({e['startDate']} – {e['endDate']})")
+        exp_heading = e.get("displayTitle") or f"{e['organization']} — {e['role']} ({e['startDate']} – {e['endDate']})"
+        lines.append(f"### {exp_heading}")
+        lines.append(f"- Organization: {e['organization']}")
         lines.append(f"- Type: {e.get('type', '')}")
-        if e.get("problem"):
+        if e.get("headline"):
+            lines.append(f"- Headline: {e['headline']}")
+        has_prob_hl = any(str(h).lower().startswith("problem:") for h in e.get("highlights", []))
+        if e.get("problem") and not has_prob_hl:
             lines.append(f"- Problem: {e['problem']}")
         if e.get("solution"):
             lines.append(f"- What I built / did: {e['solution']}")
-        elif e.get("summary"):
+        elif not e.get("headline") and e.get("summary"):
             lines.append(f"- Summary: {e['summary']}")
         for h in e.get("highlights", []):
             lines.append(f"- {h}")
+        if e.get("agentDetails"):
+            lines.append("- Full detail:")
+            for ad in e["agentDetails"]:
+                lines.append(f"  - {ad}")
         if e.get("storyNote"):
             lines.append(f"- Note: {e['storyNote']}")
         if e.get("link"):
@@ -959,9 +1003,12 @@ def generate_llms_full_txt(data: dict) -> str:
     def write_proj_section(heading: str, items: list[dict]) -> None:
         lines.extend([heading, ""])
         for p in items:
-            lines.append(f"### {p['title']} ({p.get('year', '')} · {p.get('status', '')})")
+            lines.append(f"### {p['title']}")
             lines.append(f"- URL: projects/{p['slug']}/")
-            if p.get("summary"):
+            lines.append(f"- Dates / Status: {p.get('year', '')} · {p.get('status', '')}")
+            if p.get("headline"):
+                lines.append(f"- Headline: {p['headline']}")
+            elif p.get("summary"):
                 lines.append(f"- Summary: {p['summary']}")
             if p.get("problem"):
                 lines.append(f"- Problem: {p['problem']}")
@@ -973,6 +1020,10 @@ def generate_llms_full_txt(data: dict) -> str:
                 lines.append(f"- Result: {r}")
             for pl in p.get("planned", []):
                 lines.append(f"- Planned: {pl}")
+            if p.get("agentDetails"):
+                lines.append("- Full detail:")
+                for ad in p["agentDetails"]:
+                    lines.append(f"  - {ad}")
             for lk in p.get("proofLinks", []):
                 lines.append(f"- Link: {lk['label']} — {lk['url']}")
             for m in p.get("media", []):
