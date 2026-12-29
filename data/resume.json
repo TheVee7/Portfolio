@@ -1,0 +1,489 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "meta": {
+    "canonical": "https://thevee7.github.io/Portfolio/data/resume.json",
+    "lastModified": "2026-12-27",
+    "version": "v1.0.0"
+  },
+  "basics": {
+    "name": "Varun Dev Sharma",
+    "label": "Product & Analytics",
+    "image": "https://thevee7.github.io/Portfolio/assets/images/profile-photo.jpg",
+    "email": "varundevsharma.work@gmail.com",
+    "url": "https://thevee7.github.io/Portfolio/",
+    "summary": "I'm Varun Dev Sharma. I turn messy problems into products. Product Intern at GradRight, where I worked directly with the founders to turn 25 user interviews into a new product. MBA at DEI '27. Before that, a B.Voc in waste management and sustainability with the Director's Medal.",
+    "location": {
+      "city": "Greater Agra Area",
+      "region": "Uttar Pradesh",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "varundevsharma",
+        "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259"
+      },
+      {
+        "network": "GitHub",
+        "username": "TheVee7",
+        "url": "https://github.com/TheVee7"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "GradRight Inc.",
+      "position": "Product Intern",
+      "location": "Gurugram",
+      "description": "Internship · Higher Education",
+      "summary": "Worked directly with the founders to turn 25 user interviews into a new product",
+      "highlights": [
+        "Research: interviewed around 25 students and parents; wrote the research document used across the company.",
+        "Design: defined how parents and counsellors move through the product.",
+        "Launch (16 September): built the user journeys and notifications, and fixed critical bugs with developers.",
+        "Feedback loop: called users after launch and improved notifications and retention from what they said.",
+        "Undergraduate product for India, built from scratch after the research.",
+        "Worked directly with the founders, testing assumptions and refining the product vision with qualitative evidence.",
+        "Researched the India pivot with a founder and a senior team member.",
+        "Around 25 interviews with undergraduate students and parents on college choice, decision patterns and pain points.",
+        "Affinity mapping, thematic coding, user personas and journey maps.",
+        "Managed and drafted the research document: about 60% tech, plus go-to-market and other factors.",
+        "Designed journeys from discovery, research, comparison and shortlisting to application and decision; turned them into workflows, onboarding logic and information architecture.",
+        "Defined parent and counsellor flows (flows, not screen designs).",
+        "Explained what to build and why to engineering and the VP of Engineering.",
+        "Ran design interviews with parents and students and iterated after leadership reviews, including an AI-assisted feature draft.",
+        "Drafted push notifications for UG India and OLRight. Studied the Hook model and how an AI's tone affects attention (only partly used).",
+        "UG launch: CleverTap journeys and notification setup; tested events, deep links and WhatsApp links; fixed bugs with developers.",
+        "After launch: user calls, workflow and notification changes, research on personalised news and discovery notifications.",
+        "Extracted, cleaned and validated data for AI Graddie.",
+        "Growth team: app positioning, multi-channel promotion, events, Mixpanel and Power BI dashboards, data pipelines, Meta Pixel/CAPI attribution fixes, bug tracking and growth strategy input."
+      ],
+      "url": "https://www.linkedin.com/company/gradright/",
+      "startDate": "2026-06"
+    },
+    {
+      "name": "CuriousPi",
+      "position": "Lead, MBA dissertation project",
+      "location": "D.E.I., Agra",
+      "description": "MBA dissertation project · Not counted in 20 months",
+      "summary": "Tested a curiosity program, then changed how to sell it (Status: Paused)",
+      "highlights": [
+        "Problem: children seemed to be losing curiosity with early phone use.",
+        "Research: surveyed 75+ parents.",
+        "Test: ran a 5-week program with 3 students; their questions improved after week three (an early signal).",
+        "Pivot: pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors.",
+        "Next (planned): an AI bot to track how students' questions deepen.",
+        "Dissertation run module by module: idea, research, then design.",
+        "Gathered and led 8 like-minded people.",
+        "Google Form survey of 75+ parents. Parent = customer, child = consumer.",
+        "Designed the website and a 5-week Sunday-to-Sunday program, including electronics, with an education faculty professor; took inspiration from other startups.",
+        "Tutor platform model: qualified students pay to be listed, get coaching leads, and could later sell the program.",
+        "Promoted at Dayalbagh Founders' Day and through Instagram pages.",
+        "Paused during the internship; restart planned on return to college.",
+        "Planned, not built: an AI bot, likely on WhatsApp, that answers questions and tracks question depth and curiosity."
+      ],
+      "url": "https://www.linkedin.com/company/curiouspi/",
+      "startDate": "2025-09"
+    },
+    {
+      "name": "Plantables®",
+      "position": "R&D Intern",
+      "location": "Agra, Uttar Pradesh, India",
+      "description": "Internship · Sustainability Startup",
+      "summary": "A year in an early startup: spotting problems and fixing them",
+      "highlights": [
+        "Fairer measurement: workers were judged on volume, so careful work went unnoticed. I designed a score that weighted each activity by effort, combined with manager and team lead scores.",
+        "Slow production: talked to the team, then drafted SOPs, digital attendance and recognition policies.",
+        "New products: designed and 3D-printed moulds and built prototypes.",
+        "Sustainability: quantified 8,188 kg CO2e for a large event.",
+        "Sustainability startup funded by IIT Kanpur. R&D, operations, analytics.",
+        "10+ initiatives: material innovation, process optimisation, sustainability analysis.",
+        "Example: one worker makes 1,000 paper cuts; another makes 100 precise ones that take more effort.",
+        "Work rules and employee-of-the-month recognition.",
+        "Experiments, scalability and ROI checks; recycled paper, eco-incense and 3D-printed mould prototypes.",
+        "Worked with ambiguity, limited data and tight resources."
+      ],
+      "url": "https://www.linkedin.com/company/plantables/",
+      "startDate": "2024-08",
+      "endDate": "2025-08"
+    },
+    {
+      "name": "Samvedna Development Society (with Agra Nagar Nigam)",
+      "position": "Project Intern",
+      "location": "Agra",
+      "description": "Internship · Swachh Survekshan 2024",
+      "summary": "Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024. Tracked bulk waste generator compliance in the field.",
+      "highlights": [
+        "Tracked bulk waste generator compliance in the field.",
+        "Supported awareness campaigns and digital communication for Swachh Survekshan 2024."
+      ],
+      "startDate": "2024-06",
+      "endDate": "2024-08"
+    },
+    {
+      "name": "The Helping App",
+      "position": "Initiator",
+      "location": "Dayal Bagh",
+      "description": "Self-initiated · Peer Support Platform",
+      "summary": "Built and launched an app and website where students find peer help. 150+ supported, 20+ providers.",
+      "highlights": [],
+      "startDate": "2023-08",
+      "endDate": "2024-05"
+    },
+    {
+      "name": "Internshala",
+      "position": "Campus Ambassador",
+      "location": "Agra",
+      "description": "Internship",
+      "summary": "Promoted Internshala on campus through student outreach activities.",
+      "highlights": [],
+      "startDate": "2023-10",
+      "endDate": "2023-12"
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "National Service Scheme (NSS) · Muskurahat · Rekart",
+      "position": "Student Volunteer",
+      "summary": "Community engagement and environmental awareness drives.",
+      "startDate": "2022-12"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Dayalbagh Educational Institute (D.E.I.), Agra",
+      "studyType": "MBA",
+      "area": "General Management",
+      "score": "8.9/10 GPA (Module-1) · Top 5 in batch",
+      "startDate": "2025-08",
+      "endDate": "2027-05"
+    },
+    {
+      "institution": "Dayalbagh Educational Institute (D.E.I.), Agra",
+      "studyType": "B.Voc",
+      "area": "Waste Management & Water Sanitation",
+      "score": "8.6/10 CGPA · Director's Medal",
+      "startDate": "2022-07",
+      "endDate": "2025-05"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Advance Excel Modular Course",
+      "issuer": "Dayalbagh Educational Institute (D.E.I.)",
+      "date": "2026-04"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Director's Medal",
+      "awarder": "Dayalbagh Educational Institute (D.E.I.), Agra",
+      "summary": "Awarded for securing the highest grade points in B.Voc - Waste Management & Water Sanitation (CGPA 8.6/10).",
+      "date": "2026-04"
+    },
+    {
+      "title": "Top 5 in batch — MBA",
+      "awarder": "Dayalbagh Educational Institute (D.E.I.), Agra",
+      "summary": "Top 5 in MBA General Management (8.9/10 GPA up to Module-1).",
+      "date": "2025"
+    },
+    {
+      "title": "Winner — SimXStrat case competition",
+      "awarder": "IIT Delhi (TRYST '26)",
+      "summary": "Rank 1 in SimXStrat at IIT Delhi, solving a real business case and presenting strategy.",
+      "date": "2026-03"
+    },
+    {
+      "title": "National Finalist — Shri Ram Crisis Maina",
+      "awarder": "SRCC",
+      "summary": "Analysed the LPG crisis and government policy decisions in a crisis management competition at SRCC.",
+      "date": "2026-03"
+    },
+    {
+      "title": "2nd — Poster presentation on entrepreneurship",
+      "awarder": "AWE & Dayalbagh Educational Institute",
+      "summary": "Presented a business concept in poster format and placed 2nd.",
+      "date": "2025-11"
+    },
+    {
+      "title": "3rd Prize — Anveshna regional",
+      "awarder": "Agastya International Foundation & Synopsys",
+      "summary": "3rd Prize for Compost360. I mentored two school students who co-presented the project with us.",
+      "date": "2025-01-30"
+    },
+    {
+      "title": "Qualified — Cause 2025",
+      "awarder": "CMR University",
+      "summary": "Qualified among 8,000+ students from 13 countries.",
+      "date": "2025-04"
+    },
+    {
+      "title": "2nd — Intra-faculty English debate",
+      "awarder": "Dayalbagh Educational Institute (D.E.I.)",
+      "summary": "Placed 2nd in the intra-faculty English debate at D.E.I.",
+      "date": "2025-03"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Product",
+      "keywords": [
+        "Product Management",
+        "Product Incubation",
+        "User Research",
+        "Qualitative Research",
+        "Market Research",
+        "Strategic Planning",
+        "Operations Management",
+        "Process Optimisation",
+        "Sustainability",
+        "Go-to-Market",
+        "SOPs & Operations",
+        "Stakeholder Coordination"
+      ]
+    },
+    {
+      "name": "Data",
+      "keywords": [
+        "SQL / MySQL",
+        "Python (Pandas, NumPy, Matplotlib)",
+        "Power BI",
+        "Advanced Excel & Google Sheets",
+        "Data Analysis & Business Analysis",
+        "EDA & Statistical Analysis",
+        "A/B Testing",
+        "Carbon Accounting"
+      ]
+    },
+    {
+      "name": "Build",
+      "keywords": [
+        "Artificial Intelligence (AI) & Gemini API",
+        "Vibe Coding",
+        "Android Development / Flutter",
+        "Jupyter & Flask",
+        "ESP32 & Hardware Prototyping",
+        "Git / GitHub",
+        "Canva & MS Office",
+        "Stockfish",
+        "Web Prototyping"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Compost360 — Smart Compost Monitoring System",
+      "description": "A field problem from Nagar Nigam, built into a working prototype.",
+      "highlights": [
+        "Solution: a device that fits existing composters, tracks temperature and moisture, and uses machine learning to check the composting pattern.",
+        "Test: collected data from real compost on the Dayalbagh campus, and the system worked.",
+        "Stakeholders: a few Nagar Nigam officers liked the pitch, but were transferred before a field pilot.",
+        "3rd Prize, Anveshna regional. Still a prototype.",
+        "2024-2025. Mentor: Dr. Yogita Jain.",
+        "Idea came from the Nagar Nigam internship.",
+        "DS18B20 temperature and capacitive moisture sensors.",
+        "Python/Flask backend; K-Nearest Neighbors to predict decomposition stage and assess compost quality.",
+        "Stages: mesophilic, thermophilic, cooling, maturation.",
+        "Alerts owners to turn the pile or adjust moisture; helps city bodies plan inspections.",
+        "SDGs 11, 12, 13.",
+        "Still a prototype: not field-deployed, no automatic adjustments, and no dashboards or graphs claimed as results."
+      ],
+      "keywords": [
+        "DS18B20",
+        "Capacitive Moisture Sensor",
+        "Python / Flask",
+        "K-Nearest Neighbors",
+        "Prototyping"
+      ],
+      "url": "https://thevee7.github.io/Portfolio/projects/compost360/",
+      "type": "Hardware + Software",
+      "roles": [
+        "Mentor: Dr. Yogita Jain."
+      ],
+      "startDate": "2024",
+      "endDate": "2025"
+    },
+    {
+      "name": "CuriousPi · Lead, MBA dissertation project (Sep 2025 - paused)",
+      "description": "Tested a curiosity program, then changed how to sell it.",
+      "highlights": [
+        "Research: surveyed 75+ parents.",
+        "Test: ran a 5-week program with 3 students; their questions improved after week three (an early signal).",
+        "Pivot: pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors.",
+        "3 students completed the 5-week program; their questions improved after week three (an early signal).",
+        "Tutor-finding platform peaked at 20+ tutors.",
+        "Dissertation run module by module: idea, research, then design.",
+        "Gathered and led 8 like-minded people.",
+        "Google Form survey of 75+ parents. Parent = customer, child = consumer.",
+        "Designed the website and a 5-week Sunday-to-Sunday program, including electronics, with an education faculty professor; took inspiration from other startups.",
+        "Tutor platform model: qualified students pay to be listed, get coaching leads, and could later sell the program.",
+        "Promoted at Dayalbagh Founders' Day and through Instagram pages.",
+        "Paused during the internship; restart planned on return to college.",
+        "Planned, not built: an AI bot, likely on WhatsApp, that answers questions and tracks question depth and curiosity."
+      ],
+      "keywords": [
+        "Product Management",
+        "User Research",
+        "Program Design",
+        "Team Leadership"
+      ],
+      "url": "https://thevee7.github.io/Portfolio/projects/curiouspi/",
+      "type": "MBA dissertation project",
+      "roles": [
+        "Lead, MBA dissertation project (team of 8)."
+      ],
+      "startDate": "2025-09"
+    },
+    {
+      "name": "Chess Lens — AI Chess Game Analyser",
+      "description": "I lost 10 games in a row, so I built an app that explains why.",
+      "highlights": [
+        "Built moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay.",
+        "Tested with 6-7 testers: without a Gemini key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching.",
+        "v1 live (open source, GPL-3.0). About 140 MB.",
+        "Solo build · Flutter, Stockfish, Gemini · Open source · GPL-3.0 · v1 live.",
+        "Numbers: 6-7 testers · about 140 MB (large because Stockfish's neural network is bundled).",
+        "The trigger: I lost 10 games, and the useful review was paywalled.",
+        "Who it's for: beginners below about 1,000 rating, like me.",
+        "The gap: free tools I tried had weak interfaces and mostly showed numbers like +1.8. That tells you what happened, not why.",
+        "What I built: moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay.",
+        "Technical engine: Stockfish 16 offline engine analysis runs on the phone, with no server for me to run.",
+        "Call: Stockfish calculates; AI only explains, so advice stays grounded.",
+        "Call: Analysis runs on the phone, with no server for me to run.",
+        "Call: Time per move instead of depth — easier to understand, and faster to control.",
+        "Call: Users bring their own Gemini key, so the app stays free.",
+        "What users changed: without a key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching.",
+        "What I gave up: game history, puzzles and iOS, to ship v1. The app is large because Stockfish's neural network is bundled.",
+        "What I learned: an optional feature shouldn't break the core experience when it's missing.",
+        "Next: fixing rough edges over the next one or two releases.",
+        "Data note: engine analysis is offline on the phone, but AI coaching calls the Gemini API (game data is sent to Gemini when using AI coaching)."
+      ],
+      "keywords": [
+        "Flutter",
+        "Stockfish 16",
+        "Offline engine analysis",
+        "Gemini API",
+        "GPL-3.0"
+      ],
+      "url": "https://thevee7.github.io/Portfolio/projects/chess-lens/",
+      "type": "Solo build · Flutter, Stockfish, Gemini",
+      "roles": [
+        "Solo build (Flutter, Stockfish, Gemini · Open source · GPL-3.0)."
+      ]
+    },
+    {
+      "name": "E-commerce Analysis (Practice Project)",
+      "description": "Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.",
+      "highlights": [
+        "Cleaned the Kaggle dataset in Excel (missing values and price, discount, and total checks).",
+        "Queried completion rates, order status totals, categories, repeat buyers, discount buckets, and payment methods in MySQL.",
+        "Used Python (Pandas, Matplotlib) and Power BI to build charts and a 12-slide presentation on GitHub.",
+        "585K orders, 115,327 customers, 15 categories, 18 payment methods, PKR 1.64B completed order value, 53.28% completion rate.",
+        "Uncompleted order value: ~PKR 3.39B (Canceled PKR 2.91B, Refunded PKR 453.1M, plus smaller statuses).",
+        "Status counts (deck chart): Complete 233.7K (39.98%), Canceled 201.25K (34.43%), Received 77.29K (13.22%), Refunded 67.58K (11.56%), other 2.86K (0.49%).",
+        "Discount buckets vs completion rate: 0% → 54.12% | 1–10% → 45.79% | 10–20% → 54.25% | 20%+ → 56.53%.",
+        "Mobiles & Tablets: PKR 624.5M completed order value at 43% completion (~8 pts below ~51% category average; deck estimates PKR 115M–120M upside if lifted to average).",
+        "Payment methods below 50% completion (incl. Jazz Wallet 48%, Internet Banking 34%, Easypay 33%, Payaxis 32%, Bank Alfalah 25%, UBL Credit Card 22%, APG 19%, My Gateway 2%) account for PKR 3.34B in uncompleted order value. COD is 71%."
+      ],
+      "keywords": [
+        "SQL (MySQL)",
+        "Python (Pandas, Matplotlib)",
+        "Power BI",
+        "Excel"
+      ],
+      "url": "https://thevee7.github.io/Portfolio/projects/data-analytics/",
+      "type": "Data / Practice",
+      "roles": [
+        "Solo analyst (practice project)."
+      ],
+      "startDate": "2026"
+    },
+    {
+      "name": "The Helping App — Peer Support Platform",
+      "description": "App and website where students find peer help with projects and college needs. 150+ supported, 20+ providers.",
+      "highlights": [
+        "Identified student needs and defined core use cases.",
+        "Built and launched an app and website matching students with peers who could help.",
+        "Onboarded student providers.",
+        "150+ students supported.",
+        "20+ student providers onboarded."
+      ],
+      "keywords": [
+        "Product Ideation",
+        "User Research",
+        "App + Web Launch"
+      ],
+      "url": "https://thevee7.github.io/Portfolio/projects/the-helping-app/",
+      "type": "Product",
+      "roles": [
+        "Initiator — ideation, core use cases, and launch."
+      ],
+      "startDate": "2023",
+      "endDate": "2024"
+    },
+    {
+      "name": "Second Chance — Awareness Programme",
+      "description": "First-year B.Voc campaign against campus littering: bottle deposits for café coupons, 3 cafés, 500+ combined reach.",
+      "highlights": [
+        "Ran online awareness campaigns and built the campaign website.",
+        "Ran Punar Nirman (पुनर्निर्माण): deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and get a discount coupon by phone.",
+        "Partnered with 3 cafés for the discounts.",
+        "500+ combined reach across blog views and platforms (not 500 students).",
+        "3 partner cafés.",
+        "Ended after the college fully banned mobile phones and reach dropped."
+      ],
+      "keywords": [
+        "Campaigns",
+        "Digital Outreach",
+        "Partnerships"
+      ],
+      "url": "https://thevee7.github.io/Portfolio/projects/second-chance/",
+      "type": "Campaign",
+      "roles": [
+        "Campaign initiator and lead, with teammates Anushka and Chandra Kant (faculty co-ordinator: Prof Soami P. Satsangee)."
+      ],
+      "startDate": "2023",
+      "endDate": "2024"
+    },
+    {
+      "name": "BamBeats — Sustainable E-Waste Speakers",
+      "description": "Eco-friendly speakers made from recycled speakers and locally sourced bamboo.",
+      "highlights": [
+        "Built eco-friendly speakers using recycled speakers and locally sourced bamboo without virgin materials.",
+        "Handled testing, procurement, and vendor communication.",
+        "Built working speakers without virgin materials."
+      ],
+      "keywords": [
+        "Circular Design",
+        "Testing",
+        "Procurement",
+        "Vendor Ops"
+      ],
+      "url": "https://thevee7.github.io/Portfolio/projects/bambeats/",
+      "type": "Other project",
+      "roles": [
+        "Product and operations: testing, procurement, and vendor communication."
+      ],
+      "startDate": "2024-08",
+      "endDate": "2024-12"
+    },
+    {
+      "name": "MotionAI — Python Task Assistant",
+      "description": "Hobby Python assistant automating daily search, notes, and music tasks.",
+      "highlights": [
+        "Built a personalized Python AI assistant to automate search, notes, and music tasks.",
+        "Automated daily search, note-taking, and music workflows in Python."
+      ],
+      "keywords": [
+        "Python",
+        "AI Automation"
+      ],
+      "url": "https://thevee7.github.io/Portfolio/projects/motion-ai/",
+      "type": "Other project",
+      "roles": [
+        "Solo builder (hobby project)."
+      ],
+      "startDate": "2024"
+    }
+  ]
+}

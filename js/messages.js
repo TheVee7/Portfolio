@@ -50,6 +50,8 @@
     activeId: null,
     isOpen: false,
     onCloseHash: null,
+    onOpen: null,
+    onClose: null,
     timers: [],
     pendingEls: [],
     runToken: 0,
@@ -70,7 +72,6 @@
       threadHeader: document.querySelector(".dm-thread-header"),
       threadTitle: document.getElementById("dm-thread-title"),
       messages: document.getElementById("dm-messages"),
-      prompts: document.getElementById("dm-prompts"),
       backBtn: document.getElementById("dm-back-btn"),
       closeInboxBtn: document.getElementById("dm-close-inbox-btn"),
       closeThreadBtn: document.getElementById("dm-close-thread-btn")
@@ -84,6 +85,8 @@
     state.pendingEls = [];
     const typing = els.messages && els.messages.querySelector(".dm-typing-row");
     if (typing) typing.remove();
+    const hint = els.messages && els.messages.querySelector(".dm-skip-hint");
+    if (hint) hint.remove();
   }
 
   function revealAllPending() {
@@ -358,7 +361,6 @@
       el.classList.toggle("is-active", Boolean(t && t.id === thread.id));
     });
 
-    if (els.prompts) els.prompts.innerHTML = "";
     els.messages.innerHTML = "";
     els.messages.scrollTop = 0;
 
@@ -374,6 +376,10 @@
     state.pendingEls = components.slice();
     const typing = createTypingIndicator();
     els.messages.appendChild(typing);
+    const skipHint = document.createElement("p");
+    skipHint.className = "dm-skip-hint";
+    skipHint.textContent = "Tap anywhere to show all";
+    els.messages.appendChild(skipHint);
 
     const startTimer = window.setTimeout(() => {
       if (!state.isOpen || state.activeId !== thread.id || state.runToken !== token) return;
@@ -383,9 +389,11 @@
         const t = window.setTimeout(() => {
           if (!state.isOpen || state.activeId !== thread.id || state.runToken !== token) return;
           node.classList.add("is-anim");
-          els.messages.appendChild(node);
+          if (skipHint.parentElement) els.messages.insertBefore(node, skipHint);
+          else els.messages.appendChild(node);
           const pos = state.pendingEls.indexOf(node);
           if (pos !== -1) state.pendingEls.splice(pos, 1);
+          if (!state.pendingEls.length && skipHint.parentElement) skipHint.remove();
         }, idx * STAGGER_MS);
         state.timers.push(t);
       });
@@ -429,6 +437,7 @@
 
     if (window.innerWidth <= 768) showInbox(!wasOpen);
     else selectThread(state.activeId || state.threads[0].id);
+    if (!wasOpen && typeof state.onOpen === "function") state.onOpen(els.overlay);
   }
 
   function openThread(threadId) {
@@ -443,6 +452,7 @@
     renderInbox(!wasOpen);
     if (!wasOpen) triggerPanelEnter();
     selectThread(threadId);
+    if (!wasOpen && typeof state.onOpen === "function") state.onOpen(els.overlay);
   }
 
   function close(fromPopState = false) {
@@ -453,6 +463,7 @@
     els.overlay.classList.remove("is-entering");
     els.shell.classList.remove("is-entering");
     document.body.classList.remove("modal-open");
+    if (typeof state.onClose === "function") state.onClose();
     if (!fromPopState && typeof state.onCloseHash === "function") state.onCloseHash();
   }
 
@@ -461,6 +472,8 @@
     state.threads = Array.isArray(options.threads) ? options.threads : [];
     state.threadsById = options.threadsById || new Map();
     state.onCloseHash = options.onCloseHash || null;
+    state.onOpen = options.onOpen || null;
+    state.onClose = options.onClose || null;
     if (window.matchMedia) {
       state.reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     }

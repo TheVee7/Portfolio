@@ -1,0 +1,148 @@
+{
+  "_meta": {
+    "schema": "portfolio.stories.v1",
+    "description": "Single source of truth for the 4 highlight story decks and their slides."
+  },
+  "decks": [
+    {
+      "id": "about",
+      "label": "About",
+      "color": "#1F4FD8",
+      "href": "#panel-about",
+      "slides": [
+        {
+          "image": "./assets/images/profile-photo.jpg",
+          "color": "#1F4FD8",
+          "text": "I'm Varun. I turn messy problems into products.",
+          "dm": "conv-about"
+        },
+        {
+          "image": "",
+          "color": "#00796B",
+          "text": "I start with the people: research first, then what to build.",
+          "dm": "conv-about"
+        },
+        {
+          "image": "",
+          "color": "#6A3FC4",
+          "text": "My toolkit: user research, data, AI, and hardware when needed.",
+          "dm": "conv-about"
+        },
+        {
+          "image": "./assets/images/directors-medal-2026.jpg",
+          "color": "#C2412D",
+          "text": "MBA at DEI '27. Before that, B.Voc in waste management and sustainability, with the Director's Medal.",
+          "dm": "conv-about"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "label": "Work",
+      "color": "#00796B",
+      "href": "#panel-experience",
+      "slides": [
+        {
+          "image": "./assets/images/nagar-nigam-logo.jpg",
+          "color": "#C2412D",
+          "text": "Jun-Aug 2024 · Samvedna, with Agra Nagar Nigam. Tracked bulk waste generator compliance in the field.",
+          "dm": "conv-nagar-nigam"
+        },
+        {
+          "image": "./assets/images/plantables-logo.jpg",
+          "color": "#00796B",
+          "text": "Aug 2024 - Aug 2025 · Plantables. A year in an early startup: spotting problems and fixing them. 10+ initiatives and 8,188 kg CO2e quantified for a large event.",
+          "dm": "conv-plantables"
+        },
+        {
+          "image": "./assets/images/gradright-mug.jpg",
+          "color": "#1F4FD8",
+          "text": "Jun 2026 - present · GradRight. Worked directly with the founders to turn 25 user interviews into a new product.",
+          "dm": "conv-gradright"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "color": "#6A3FC4",
+      "href": "#panel-posts",
+      "slides": [
+        {
+          "image": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
+          "color": "#6A3FC4",
+          "text": "CuriousPi (Sep 2025 - paused): Tested a curiosity program, then changed how to sell it. 75+ parents, 3 students, peaked at 20+ tutors.",
+          "dm": "conv-curiouspi"
+        },
+        {
+          "image": "./assets/images/projects/compost360/compost360-device.jpg",
+          "color": "#00796B",
+          "text": "Compost360: A field problem from Nagar Nigam, built into a working prototype. Tracks temperature and moisture with ML. 3rd Prize, Anveshna regional. Still a prototype.",
+          "dm": "conv-compost360"
+        },
+        {
+          "image": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
+          "color": "#1F4FD8",
+          "text": "Chess Lens: I lost 10 games in a row, so I built an app that explains why. 6-7 testers helped add rule-based explanations. v1 live.",
+          "dm": "conv-chess-lens"
+        },
+        {
+          "image": "",
+          "color": "#1F4FD8",
+          "text": "E-commerce analysis (practice): only 53.28% of 585K orders completed.",
+          "dm": "conv-analytics"
+        },
+        {
+          "image": "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg",
+          "color": "#1F4FD8",
+          "text": "The Helping App: students needed help. 150+ supported, 20+ providers.",
+          "dm": "conv-helping-app"
+        },
+        {
+          "image": "./assets/images/projects/second-chance/second-chance-poster.jpg",
+          "color": "#00796B",
+          "text": "Second Chance: campus littering. Bottle deposits for café coupons, 3 cafés, 500+ reach.",
+          "dm": "conv-second-chance"
+        }
+      ]
+    },
+    {
+      "id": "awards",
+      "label": "Awards",
+      "color": "#C2412D",
+      "href": "#awards-section",
+      "slides": [
+        {
+          "image": "./assets/images/iit-delhi-2026.jpg",
+          "color": "#1F4FD8",
+          "text": "Winner, SimXStrat case competition, IIT Delhi (Mar 2026)",
+          "dm": "conv-awards"
+        },
+        {
+          "image": "./assets/images/directors-medal-2026.jpg",
+          "color": "#C2412D",
+          "text": "Director's Medal for highest grade points in my B.Voc",
+          "dm": "conv-awards"
+        },
+        {
+          "image": "./assets/images/anveshna-2025.jpg",
+          "color": "#00796B",
+          "text": "3rd Prize, Anveshna regional, for Compost360 (Jan 2025)",
+          "dm": "conv-awards"
+        },
+        {
+          "image": "",
+          "color": "#6A3FC4",
+          "text": "2nd, poster presentation on entrepreneurship (Nov 2025)",
+          "dm": "conv-awards"
+        },
+        {
+          "image": "",
+          "color": "#C2412D",
+          "text": "2nd, intra-faculty English debate (Mar 2025)",
+          "dm": "conv-awards"
+        }
+      ]
+    }
+  ]
+}

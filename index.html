@@ -11,13 +11,22 @@
   <script>document.documentElement.classList.add("js");</script>
 
   <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Varun Dev Sharma">
   <meta property="og:title" content="Varun Dev Sharma | Product &amp; Analytics">
   <meta property="og:description" content="I&#x27;m Varun Dev Sharma. I turn messy problems into products. Product Intern at GradRight, where I worked directly with the founders to turn 25 user interviews into a new product. MBA at DEI &#x27;27. Before that, a B.Voc in waste management and sustainability with the Director&#x27;s Medal.">
-  <meta property="og:image" content="./assets/images/profile-photo.jpg">
+  <meta property="og:url" content="https://thevee7.github.io/Portfolio/">
+  <meta property="og:image" content="https://thevee7.github.io/Portfolio/assets/images/profile-photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Varun Dev Sharma | Product &amp; Analytics">
+  <meta name="twitter:description" content="I&#x27;m Varun Dev Sharma. I turn messy problems into products. Product Intern at GradRight, where I worked directly with the founders to turn 25 user interviews into a new product. MBA at DEI &#x27;27. Before that, a B.Voc in waste management and sustainability with the Director&#x27;s Medal.">
+  <meta name="twitter:image" content="https://thevee7.github.io/Portfolio/assets/images/profile-photo.jpg">
 
   <link rel="canonical" href="https://thevee7.github.io/Portfolio/">
+  <link rel="alternate" type="text/markdown" href="./index.md" title="Markdown version">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM Discovery Guide">
   <link rel="alternate" type="text/plain" href="./llms-full.txt" title="Full Portfolio Context">
+  <link rel="alternate" type="application/json" href="./data/portfolio.json" title="Unified Portfolio JSON">
+  <link rel="alternate" type="application/json" href="./data/resume.json" title="JSON Resume">
   <link rel="alternate" type="application/json" href="./data/profile.json" title="Profile JSON">
   <link rel="alternate" type="application/json" href="./data/experience.json" title="Experience JSON">
   <link rel="alternate" type="application/json" href="./data/projects.json" title="Projects JSON">
@@ -26,6 +35,8 @@
   <link rel="alternate" type="application/json" href="./data/competitions.json" title="Competitions JSON">
   <link rel="alternate" type="application/json" href="./data/skills.json" title="Skills JSON">
   <link rel="alternate" type="application/json" href="./data/conversations.json" title="Conversations JSON">
+  <link rel="alternate" type="application/json" href="./data/posts.json" title="Posts Config JSON">
+  <link rel="alternate" type="application/json" href="./data/stories.json" title="Stories JSON">
   <link rel="alternate" type="text/html" href="./projects/compost360/" title="Compost360">
   <link rel="alternate" type="text/html" href="./projects/curiouspi/" title="CuriousPi">
   <link rel="alternate" type="text/html" href="./projects/chess-lens/" title="Chess Lens">
@@ -52,6 +63,12 @@
     "jobTitle": "Product Intern",
     "description": "I'm Varun Dev Sharma. I turn messy problems into products. Product Intern at GradRight, where I worked directly with the founders to turn 25 user interviews into a new product. MBA at DEI '27. Before that, a B.Voc in waste management and sustainability with the Director's Medal.",
     "email": "mailto:varundevsharma.work@gmail.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "professional",
+      "email": "varundevsharma.work@gmail.com",
+      "url": "https://www.linkedin.com/in/varun-dev-sharma-b88260259"
+    },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Greater Agra Area",
@@ -72,6 +89,66 @@
       "@type": "CollegeOrUniversity",
       "name": "Dayalbagh Educational Institute (D.E.I.), Agra"
     },
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "MBA — General Management",
+        "credentialCategory": "degree",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Dayalbagh Educational Institute (D.E.I.), Agra"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "B.Voc - Waste Management & Water Sanitation",
+        "credentialCategory": "degree",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Dayalbagh Educational Institute (D.E.I.), Agra"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Advance Excel Modular Course",
+        "credentialCategory": "certificate",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Dayalbagh Educational Institute (D.E.I.)"
+        }
+      }
+    ],
+    "knowsAbout": [
+      "Product Management",
+      "Product Incubation",
+      "User Research",
+      "Qualitative Research",
+      "Market Research",
+      "Strategic Planning",
+      "Operations Management",
+      "Process Optimisation",
+      "Sustainability",
+      "Go-to-Market",
+      "SOPs & Operations",
+      "Stakeholder Coordination",
+      "SQL / MySQL",
+      "Python (Pandas, NumPy, Matplotlib)",
+      "Power BI",
+      "Advanced Excel & Google Sheets",
+      "Data Analysis & Business Analysis",
+      "EDA & Statistical Analysis",
+      "A/B Testing",
+      "Carbon Accounting",
+      "Artificial Intelligence (AI) & Gemini API",
+      "Vibe Coding",
+      "Android Development / Flutter",
+      "Jupyter & Flask",
+      "ESP32 & Hardware Prototyping",
+      "Git / GitHub",
+      "Canva & MS Office",
+      "Stockfish",
+      "Web Prototyping"
+    ],
     "sameAs": [
       "https://www.linkedin.com/in/varun-dev-sharma-b88260259",
       "https://github.com/TheVee7",
@@ -86,6 +163,60 @@
       "3rd Prize — Anveshna regional, Agastya International Foundation & Synopsys",
       "Qualified — Cause 2025, CMR University",
       "2nd — Intra-faculty English debate, Dayalbagh Educational Institute (D.E.I.)"
+    ]
+  },
+  "hasPart": {
+    "@type": "ItemList",
+    "name": "Projects",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Compost360 — Smart Compost Monitoring System",
+        "url": "https://thevee7.github.io/Portfolio/projects/compost360/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "CuriousPi · Lead, MBA dissertation project (Sep 2025 - paused)",
+        "url": "https://thevee7.github.io/Portfolio/projects/curiouspi/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Chess Lens — AI Chess Game Analyser",
+        "url": "https://thevee7.github.io/Portfolio/projects/chess-lens/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "E-commerce Analysis (Practice Project)",
+        "url": "https://thevee7.github.io/Portfolio/projects/data-analytics/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "The Helping App — Peer Support Platform",
+        "url": "https://thevee7.github.io/Portfolio/projects/the-helping-app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Second Chance — Awareness Programme",
+        "url": "https://thevee7.github.io/Portfolio/projects/second-chance/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "BamBeats — Sustainable E-Waste Speakers",
+        "url": "https://thevee7.github.io/Portfolio/projects/bambeats/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "MotionAI — Python Task Assistant",
+        "url": "https://thevee7.github.io/Portfolio/projects/motion-ai/"
+      }
     ]
   }
 }
@@ -127,7 +258,10 @@
       </button>
     </div>
     <div class="search-drawer-input-wrap">
-      <input type="search" id="ig-search-input" placeholder="Search posts, work, skills…" aria-label="Search posts, work, or skills" autocomplete="off">
+      <input type="search" id="ig-search-input" placeholder="Search posts, work, skills…" aria-label="Search posts, work, or skills" autocomplete="off" aria-controls="ig-search-results">
+      <button type="button" class="search-clear-btn" id="ig-search-clear" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
     <div class="search-results" id="ig-search-results" role="listbox">
       <p class="search-hint">Try: GradRight, CuriousPi, Compost360, Chess Lens, SQL.</p>
@@ -209,20 +343,22 @@
 
         <div class="tab-panel is-active" id="panel-posts" role="tabpanel" aria-labelledby="tab-posts">
           <h2 class="panel-heading">Posts</h2>
-          <div class="posts-grid" id="posts-grid"><a class="post-tile is-photo" href="#post/who-i-am" data-post-id="who-i-am" aria-label="Who I am: From campus waste to college decisions"><img class="tile-photo" src="./assets/images/profile-photo.jpg" alt="Who I am"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">Who I am</span><span class="tile-problem">From campus waste to college decisions</span></span></a><a class="post-tile is-photo" href="#post/gradright" data-post-id="gradright" aria-label="GradRight: From 25 interviews to a product"><img class="tile-photo" src="./assets/images/gradright-desk.jpg" alt="GradRight"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">GradRight</span><span class="tile-problem">From 25 interviews to a product</span></span></a><a class="post-tile is-photo" href="./projects/compost360/" data-post-id="compost360" aria-label="Compost360: Catching fake composting"><img class="tile-photo" src="./assets/images/projects/compost360/compost360-device.jpg" alt="Compost360"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">Compost360</span><span class="tile-problem">Catching fake composting</span></span></a><a class="post-tile is-photo" href="./projects/curiouspi/" data-post-id="curiouspi" aria-label="CuriousPi: Keeping children curious"><img class="tile-photo" src="./assets/images/projects/curiouspi/curiouspi-website.jpg" alt="CuriousPi"><span class="tile-copy"><span class="tile-title">CuriousPi</span><span class="tile-problem">Keeping children curious</span></span></a><a class="post-tile is-photo" href="./projects/chess-lens/" data-post-id="chess-lens" aria-label="Chess Lens: Why did I lose?"><img class="tile-photo" src="./assets/images/projects/chess-lens/chess-lens-icon.jpg" alt="Chess Lens"><span class="tile-copy"><span class="tile-title">Chess Lens</span><span class="tile-problem">Why did I lose?</span></span></a><a class="post-tile is-photo" href="#post/plantables" data-post-id="plantables" aria-label="Plantables: Spotting problems, fixing them"><img class="tile-photo" src="./assets/images/plantables-logo.jpg" alt="Plantables"><span class="tile-copy"><span class="tile-title">Plantables</span><span class="tile-problem">Spotting problems, fixing them</span></span></a><a class="post-tile is-photo" href="#post/nagar-nigam" data-post-id="nagar-nigam" aria-label="Nagar Nigam: Who is really treating their waste?"><img class="tile-photo" src="./assets/images/nagar-nigam-logo.jpg" alt="Nagar Nigam"><span class="tile-copy"><span class="tile-title">Nagar Nigam</span><span class="tile-problem">Who is really treating their waste?</span></span></a><a class="post-tile is-photo" href="./projects/the-helping-app/" data-post-id="the-helping-app" aria-label="The Helping App: Where students find help"><img class="tile-photo" src="./assets/images/projects/the-helping-app/the-helping-app-logo.jpg" alt="The Helping App"><span class="tile-copy"><span class="tile-title">The Helping App</span><span class="tile-problem">Where students find help</span></span></a><a class="post-tile is-photo" href="./projects/second-chance/" data-post-id="second-chance" aria-label="Where it started: Littering on campus"><img class="tile-photo" src="./assets/images/projects/second-chance/second-chance-poster.jpg" alt="Where it started"><span class="tile-copy"><span class="tile-title">Where it started</span><span class="tile-problem">Littering on campus</span></span></a></div>
+          <div class="posts-grid" id="posts-grid"><a class="post-tile is-photo" href="#post/who-i-am" data-post-id="who-i-am" aria-label="Who I am: From campus waste to college decisions"><img class="tile-photo" src="./assets/images/profile-photo.jpg" alt="Who I am" width="320" height="400" loading="eager" decoding="async"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">Who I am</span><span class="tile-problem">From campus waste to college decisions</span></span></a><a class="post-tile is-photo" href="#post/gradright" data-post-id="gradright" aria-label="GradRight: From 25 interviews to a product"><img class="tile-photo" src="./assets/images/gradright-desk.jpg" alt="GradRight" width="320" height="400" loading="eager" decoding="async"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">GradRight</span><span class="tile-problem">From 25 interviews to a product</span></span></a><a class="post-tile is-photo" href="./projects/compost360/" data-post-id="compost360" aria-label="Compost360: Catching fake composting"><img class="tile-photo" src="./assets/images/projects/compost360/compost360-device.jpg" alt="Compost360" width="320" height="400" loading="eager" decoding="async"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">Compost360</span><span class="tile-problem">Catching fake composting</span></span></a><a class="post-tile is-photo" href="./projects/curiouspi/" data-post-id="curiouspi" aria-label="CuriousPi: Keeping children curious"><img class="tile-photo" src="./assets/images/projects/curiouspi/curiouspi-website.jpg" alt="CuriousPi" width="320" height="400" loading="lazy" decoding="async"><span class="tile-copy"><span class="tile-title">CuriousPi</span><span class="tile-problem">Keeping children curious</span></span></a><a class="post-tile is-photo" href="./projects/chess-lens/" data-post-id="chess-lens" aria-label="Chess Lens: Why did I lose?"><img class="tile-photo" src="./assets/images/projects/chess-lens/chess-lens-icon.jpg" alt="Chess Lens" width="320" height="400" loading="lazy" decoding="async"><span class="tile-copy"><span class="tile-title">Chess Lens</span><span class="tile-problem">Why did I lose?</span></span></a><a class="post-tile is-photo" href="#post/plantables" data-post-id="plantables" aria-label="Plantables: Spotting problems, fixing them"><img class="tile-photo" src="./assets/images/plantables-logo.jpg" alt="Plantables" width="320" height="400" loading="lazy" decoding="async"><span class="tile-copy"><span class="tile-title">Plantables</span><span class="tile-problem">Spotting problems, fixing them</span></span></a><a class="post-tile is-photo" href="#post/nagar-nigam" data-post-id="nagar-nigam" aria-label="Nagar Nigam: Who is really treating their waste?"><img class="tile-photo" src="./assets/images/nagar-nigam-logo.jpg" alt="Nagar Nigam" width="320" height="400" loading="lazy" decoding="async"><span class="tile-copy"><span class="tile-title">Nagar Nigam</span><span class="tile-problem">Who is really treating their waste?</span></span></a><a class="post-tile is-photo" href="./projects/the-helping-app/" data-post-id="the-helping-app" aria-label="The Helping App: Where students find help"><img class="tile-photo" src="./assets/images/projects/the-helping-app/the-helping-app-logo.jpg" alt="The Helping App" width="320" height="400" loading="lazy" decoding="async"><span class="tile-copy"><span class="tile-title">The Helping App</span><span class="tile-problem">Where students find help</span></span></a><a class="post-tile is-photo" href="./projects/second-chance/" data-post-id="second-chance" aria-label="Where it started: Littering on campus"><img class="tile-photo" src="./assets/images/projects/second-chance/second-chance-poster.jpg" alt="Where it started" width="320" height="400" loading="lazy" decoding="async"><span class="tile-copy"><span class="tile-title">Where it started</span><span class="tile-problem">Littering on campus</span></span></a></div>
+          <p class="grid-more-link"><a href="./projects/">View all 8 case studies →</a></p>
         </div>
 
         <div class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience">
           <h2 class="panel-heading">Experience</h2>
-          <div class="plain-list" id="experience-list"><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">GradRight · Product Intern (Jun 2026 - present)</h3><p class="entry-org">GradRight Inc.</p></div></div><p class="entry-meta">Internship · Higher Education · Gurugram</p><p class="entry-body">Worked directly with the founders to turn 25 user interviews into a new product</p><ul class="entry-list"><li>Research: interviewed around 25 students and parents; wrote the research document used across the company.</li><li>Design: defined how parents and counsellors move through the product.</li><li>Launch (16 September): built the user journeys and notifications, and fixed critical bugs with developers.</li><li>Feedback loop: called users after launch and improved notifications and retention from what they said.</li></ul><p class="entry-link"><a href="https://www.linkedin.com/company/gradright/" target="_blank" rel="noopener noreferrer">GradRight Inc. on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">CuriousPi · Lead, MBA dissertation project (Sep 2025 - paused)</h3><p class="entry-org">CuriousPi</p></div></div><p class="entry-meta">MBA dissertation project · Not counted in 20 months · D.E.I., Agra</p><p class="entry-body">Tested a curiosity program, then changed how to sell it</p><ul class="entry-list"><li>Problem: children seemed to be losing curiosity with early phone use.</li><li>Research: surveyed 75+ parents.</li><li>Test: ran a 5-week program with 3 students; their questions improved after week three (an early signal).</li><li>Pivot: pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors.</li><li>Next (planned): an AI bot to track how students&#x27; questions deepen.</li></ul><p class="entry-link"><a href="https://www.linkedin.com/company/curiouspi/" target="_blank" rel="noopener noreferrer">CuriousPi on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Plantables · R&amp;D Intern (Aug 2024 - Aug 2025)</h3><p class="entry-org">Plantables®</p></div></div><p class="entry-meta">Internship · Sustainability Startup · Agra, Uttar Pradesh, India</p><p class="entry-body">A year in an early startup: spotting problems and fixing them</p><ul class="entry-list"><li>Fairer measurement: workers were judged on volume, so careful work went unnoticed. I designed a score that weighted each activity by effort, combined with manager and team lead scores.</li><li>Slow production: talked to the team, then drafted SOPs, digital attendance and recognition policies.</li><li>New products: designed and 3D-printed moulds and built prototypes.</li><li>Sustainability: quantified 8,188 kg CO2e for a large event.</li></ul><p class="entry-link"><a href="https://www.linkedin.com/company/plantables/" target="_blank" rel="noopener noreferrer">Plantables® on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Project Intern</h3><p class="entry-org">Samvedna Development Society (with Agra Nagar Nigam)</p></div><span class="entry-date">Jun 2024 – Aug 2024</span></div><p class="entry-meta">Internship · Swachh Survekshan 2024 · Agra</p><p class="entry-body">Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024. Tracked bulk waste generator compliance in the field.</p><ul class="entry-list"><li>Tracked bulk waste generator compliance in the field.</li><li>Supported awareness campaigns and digital communication for Swachh Survekshan 2024.</li></ul><p class="entry-note">Here I tracked bulk waste generators. Compost360 tackles the same gap.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Initiator</h3><p class="entry-org">The Helping App</p></div><span class="entry-date">Aug 2023 – May 2024</span></div><p class="entry-meta">Self-initiated · Peer Support Platform · Dayal Bagh</p><p class="entry-body">Built and launched an app and website where students find peer help. 150+ supported, 20+ providers.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Campus Ambassador</h3><p class="entry-org">Internshala</p></div><span class="entry-date">Oct 2023 – Dec 2023</span></div><p class="entry-meta">Internship · Agra</p><p class="entry-body">Promoted Internshala on campus through student outreach activities.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Student Volunteer</h3><p class="entry-org">National Service Scheme (NSS) · Muskurahat · Rekart</p></div><span class="entry-date">Dec 2022 – Present</span></div><p class="entry-meta">Volunteering · Agra</p><p class="entry-body">Community engagement and environmental awareness drives.</p></article></div>
+          <div class="plain-list" id="experience-list"><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">GradRight · Product Intern (Jun 2026 - present)</h3><p class="entry-org">GradRight Inc.</p></div></div><p class="entry-meta">Internship · Higher Education · Gurugram</p><p class="entry-body">Worked directly with the founders to turn 25 user interviews into a new product</p><ul class="entry-list"><li>Research: interviewed around 25 students and parents; wrote the research document used across the company.</li><li>Design: defined how parents and counsellors move through the product.</li><li>Launch (16 September): built the user journeys and notifications, and fixed critical bugs with developers.</li><li>Feedback loop: called users after launch and improved notifications and retention from what they said.</li></ul><details class="entry-details"><summary>More details</summary><ul class="entry-list"><li>Undergraduate product for India, built from scratch after the research.</li><li>Worked directly with the founders, testing assumptions and refining the product vision with qualitative evidence.</li><li>Researched the India pivot with a founder and a senior team member.</li><li>Around 25 interviews with undergraduate students and parents on college choice, decision patterns and pain points.</li><li>Affinity mapping, thematic coding, user personas and journey maps.</li><li>Managed and drafted the research document: about 60% tech, plus go-to-market and other factors.</li><li>Designed journeys from discovery, research, comparison and shortlisting to application and decision; turned them into workflows, onboarding logic and information architecture.</li><li>Defined parent and counsellor flows (flows, not screen designs).</li><li>Explained what to build and why to engineering and the VP of Engineering.</li><li>Ran design interviews with parents and students and iterated after leadership reviews, including an AI-assisted feature draft.</li><li>Drafted push notifications for UG India and OLRight. Studied the Hook model and how an AI&#x27;s tone affects attention (only partly used).</li><li>UG launch: CleverTap journeys and notification setup; tested events, deep links and WhatsApp links; fixed bugs with developers.</li><li>After launch: user calls, workflow and notification changes, research on personalised news and discovery notifications.</li><li>Extracted, cleaned and validated data for AI Graddie.</li><li>Growth team: app positioning, multi-channel promotion, events, Mixpanel and Power BI dashboards, data pipelines, Meta Pixel/CAPI attribution fixes, bug tracking and growth strategy input.</li></ul></details><p class="entry-link"><a href="https://www.linkedin.com/company/gradright/" target="_blank" rel="noopener noreferrer">GradRight Inc. on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">CuriousPi · Lead, MBA dissertation project (Sep 2025 - paused)</h3><p class="entry-org">CuriousPi</p></div></div><p class="entry-meta">MBA dissertation project · Not counted in 20 months · D.E.I., Agra</p><p class="entry-body">Tested a curiosity program, then changed how to sell it</p><ul class="entry-list"><li>Problem: children seemed to be losing curiosity with early phone use.</li><li>Research: surveyed 75+ parents.</li><li>Test: ran a 5-week program with 3 students; their questions improved after week three (an early signal).</li><li>Pivot: pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors.</li><li>Next (planned): an AI bot to track how students&#x27; questions deepen.</li></ul><details class="entry-details"><summary>More details</summary><ul class="entry-list"><li>Dissertation run module by module: idea, research, then design.</li><li>Gathered and led 8 like-minded people.</li><li>Google Form survey of 75+ parents. Parent = customer, child = consumer.</li><li>Designed the website and a 5-week Sunday-to-Sunday program, including electronics, with an education faculty professor; took inspiration from other startups.</li><li>Tutor platform model: qualified students pay to be listed, get coaching leads, and could later sell the program.</li><li>Promoted at Dayalbagh Founders&#x27; Day and through Instagram pages.</li><li>Paused during the internship; restart planned on return to college.</li><li>Planned, not built: an AI bot, likely on WhatsApp, that answers questions and tracks question depth and curiosity.</li></ul></details><p class="entry-link"><a href="https://www.linkedin.com/company/curiouspi/" target="_blank" rel="noopener noreferrer">CuriousPi on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Plantables · R&amp;D Intern (Aug 2024 - Aug 2025)</h3><p class="entry-org">Plantables®</p></div></div><p class="entry-meta">Internship · Sustainability Startup · Agra, Uttar Pradesh, India</p><p class="entry-body">A year in an early startup: spotting problems and fixing them</p><ul class="entry-list"><li>Fairer measurement: workers were judged on volume, so careful work went unnoticed. I designed a score that weighted each activity by effort, combined with manager and team lead scores.</li><li>Slow production: talked to the team, then drafted SOPs, digital attendance and recognition policies.</li><li>New products: designed and 3D-printed moulds and built prototypes.</li><li>Sustainability: quantified 8,188 kg CO2e for a large event.</li></ul><details class="entry-details"><summary>More details</summary><ul class="entry-list"><li>Sustainability startup funded by IIT Kanpur. R&amp;D, operations, analytics.</li><li>10+ initiatives: material innovation, process optimisation, sustainability analysis.</li><li>Example: one worker makes 1,000 paper cuts; another makes 100 precise ones that take more effort.</li><li>Work rules and employee-of-the-month recognition.</li><li>Experiments, scalability and ROI checks; recycled paper, eco-incense and 3D-printed mould prototypes.</li><li>Worked with ambiguity, limited data and tight resources.</li></ul></details><p class="entry-link"><a href="https://www.linkedin.com/company/plantables/" target="_blank" rel="noopener noreferrer">Plantables® on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Project Intern</h3><p class="entry-org">Samvedna Development Society (with Agra Nagar Nigam)</p></div><span class="entry-date">Jun 2024 – Aug 2024</span></div><p class="entry-meta">Internship · Swachh Survekshan 2024 · Agra</p><p class="entry-body">Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024. Tracked bulk waste generator compliance in the field.</p><ul class="entry-list"><li>Tracked bulk waste generator compliance in the field.</li><li>Supported awareness campaigns and digital communication for Swachh Survekshan 2024.</li></ul><p class="entry-note">Here I tracked bulk waste generators. Compost360 tackles the same gap.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Initiator</h3><p class="entry-org">The Helping App</p></div><span class="entry-date">Aug 2023 – May 2024</span></div><p class="entry-meta">Self-initiated · Peer Support Platform · Dayal Bagh</p><p class="entry-body">Built and launched an app and website where students find peer help. 150+ supported, 20+ providers.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Campus Ambassador</h3><p class="entry-org">Internshala</p></div><span class="entry-date">Oct 2023 – Dec 2023</span></div><p class="entry-meta">Internship · Agra</p><p class="entry-body">Promoted Internshala on campus through student outreach activities.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Student Volunteer</h3><p class="entry-org">National Service Scheme (NSS) · Muskurahat · Rekart</p></div><span class="entry-date">Dec 2022 – Present</span></div><p class="entry-meta">Volunteering · Agra</p><p class="entry-body">Community engagement and environmental awareness drives.</p></article></div>
         </div>
 
         <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
           <h2 class="panel-heading">About</h2>
           <div class="about-layout" id="about-layout">
+            <section class="about-block" id="quick-facts-section"><h2>At a glance</h2><dl class="kv-list"><div class="kv-row"><dt class="kv-key">Current role</dt><dd>Product Intern at GradRight Inc., Gurugram</dd></div><div class="kv-row"><dt class="kv-key">Experience</dt><dd>~20 months (excludes CuriousPi, MBA dissertation project)</dd></div><div class="kv-row"><dt class="kv-key">Education</dt><dd>MBA at Dayalbagh Educational Institute (2025–2027)</dd></div><div class="kv-row"><dt class="kv-key">Location</dt><dd>Greater Agra Area, India</dd></div></dl></section>
             <section class="about-block" id="skills-section">
               <h2>Skills</h2>
-              <div class="about-sub"><h3>Product</h3><p>Product Management, User Research, Market Research, Go-to-Market, SOPs &amp; Operations, Stakeholder Coordination.</p></div><div class="about-sub"><h3>Data</h3><p>SQL (MySQL), Python (Pandas, Matplotlib), Power BI, Advanced Excel, Carbon Accounting, Business Analysis.</p></div><div class="about-sub"><h3>Build</h3><p>AI &amp; Gemini API, Stockfish, ESP32 &amp; Hardware Prototyping, Flutter / Android, Git / GitHub, Web Prototyping.</p></div>
+              <div class="about-sub"><h3>Product</h3><p>Product Management, Product Incubation, User Research, Qualitative Research, Market Research, Strategic Planning, Operations Management, Process Optimisation, Sustainability, Go-to-Market, SOPs &amp; Operations, Stakeholder Coordination.</p></div><div class="about-sub"><h3>Data</h3><p>SQL / MySQL, Python (Pandas, NumPy, Matplotlib), Power BI, Advanced Excel &amp; Google Sheets, Data Analysis &amp; Business Analysis, EDA &amp; Statistical Analysis, A/B Testing, Carbon Accounting.</p></div><div class="about-sub"><h3>Build</h3><p>Artificial Intelligence (AI) &amp; Gemini API, Vibe Coding, Android Development / Flutter, Jupyter &amp; Flask, ESP32 &amp; Hardware Prototyping, Git / GitHub, Canva &amp; MS Office, Stockfish, Web Prototyping.</p></div>
             </section>
             <section class="about-block" id="education-section">
               <h2>Education</h2>
@@ -234,7 +370,7 @@
             </section>
             <section class="about-block" id="agent-data-section">
               <h2>Agent files</h2>
-              <ul class="plain-bullets"><li><a href="./projects/">projects/</a> — Case study pages</li><li><a href="./llms.txt">llms.txt</a> — Agent guide</li><li><a href="./llms-full.txt">llms-full.txt</a> — Full plain text</li><li><a href="./sitemap.xml">sitemap.xml</a> — XML sitemap</li><li><a href="./robots.txt">robots.txt</a> — Crawler rules</li><li><a href="./data/profile.json">data/profile.json</a> — Profile</li><li><a href="./data/experience.json">data/experience.json</a> — Experience</li><li><a href="./data/projects.json">data/projects.json</a> — Projects</li><li><a href="./data/education.json">data/education.json</a> — Education</li><li><a href="./data/achievements.json">data/achievements.json</a> — Achievements</li><li><a href="./data/competitions.json">data/competitions.json</a> — Competitions</li><li><a href="./data/skills.json">data/skills.json</a> — Skills</li><li><a href="./data/conversations.json">data/conversations.json</a> — Pre-written answers</li></ul>
+              <ul class="plain-bullets"><li><a href="./index.md">index.md</a> — Markdown version of this page</li><li><a href="./data/portfolio.json">data/portfolio.json</a> — Unified JSON bundle (single request)</li><li><a href="./data/resume.json">data/resume.json</a> — JSON Resume (v1.0.0 schema)</li><li><a href="./projects/">projects/</a> — Case study pages (+ .md mirrors)</li><li><a href="./llms.txt">llms.txt</a> — Agent guide</li><li><a href="./llms-full.txt">llms-full.txt</a> — Full plain text</li><li><a href="./sitemap.xml">sitemap.xml</a> — XML sitemap</li><li><a href="./robots.txt">robots.txt</a> — Crawler rules</li><li><a href="./data/profile.json">data/profile.json</a> — Profile</li><li><a href="./data/experience.json">data/experience.json</a> — Experience</li><li><a href="./data/projects.json">data/projects.json</a> — Projects</li><li><a href="./data/education.json">data/education.json</a> — Education</li><li><a href="./data/achievements.json">data/achievements.json</a> — Achievements</li><li><a href="./data/competitions.json">data/competitions.json</a> — Competitions</li><li><a href="./data/skills.json">data/skills.json</a> — Skills</li><li><a href="./data/conversations.json">data/conversations.json</a> — Pre-written answers</li><li><a href="./data/posts.json">data/posts.json</a> — Pinned grid order config</li><li><a href="./data/stories.json">data/stories.json</a> — Highlight story decks</li></ul>
             </section>
           </div>
         </div>
@@ -266,12 +402,16 @@
     </button>
 
     <div class="post-modal-card">
-      <button type="button" class="modal-close-btn" id="post-close-btn" aria-label="Close post">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-
       <div class="post-modal-media" id="post-modal-media">
         <img id="post-modal-img" src="./assets/images/profile-photo.jpg" alt="" hidden>
+        <button type="button" class="media-nav-btn media-prev" id="post-media-prev" aria-label="Previous photo" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="media-nav-btn media-next" id="post-media-next" aria-label="Next photo" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="media-dots" id="post-media-dots" role="tablist" aria-label="Post photos" hidden></div>
+        <p class="media-caption" id="post-media-caption" hidden></p>
         <div class="post-modal-solid" id="post-modal-solid" hidden>
           <span class="solid-title" id="post-modal-solid-title"></span>
           <span class="solid-problem" id="post-modal-solid-problem"></span>
@@ -285,6 +425,9 @@
             <strong>varundevsharma</strong>
             <span id="post-modal-subtitle"></span>
           </div>
+          <button type="button" class="modal-close-btn" id="post-close-btn" aria-label="Close post">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
         </div>
         <div class="post-modal-body" id="post-modal-body">
           <h2 id="post-modal-title"></h2>
@@ -312,9 +455,14 @@
           <span class="story-deck-icon" id="story-deck-icon"></span>
           <strong id="story-deck-title"></strong>
         </div>
-        <button type="button" class="story-ctrl-btn" id="story-close-btn" aria-label="Close story">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
+        <div class="story-header-actions">
+          <button type="button" class="story-ctrl-btn" id="story-pause-btn" aria-label="Pause story" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="story-ctrl-btn" id="story-close-btn" aria-label="Close story">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
       </div>
       <button type="button" class="story-tap tap-prev" id="story-tap-prev" aria-label="Previous slide"></button>
       <button type="button" class="story-tap tap-next" id="story-tap-next" aria-label="Next slide"></button>
@@ -362,7 +510,6 @@
           </button>
         </header>
         <div class="dm-messages" id="dm-messages" role="log" aria-live="polite"></div>
-        <div class="dm-prompts" id="dm-prompts" aria-label="Questions"></div>
       </section>
     </div>
   </div>

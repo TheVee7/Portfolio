@@ -162,6 +162,8 @@
         "Data note: engine analysis is offline on the phone, but AI coaching calls the Gemini API (game data is sent to Gemini when using AI coaching)."
       ],
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Android, Web",
       "websiteUrl": "https://thevee7.github.io/Chess-lens/",
       "downloadUrl": "https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk",
       "codeRepository": "https://github.com/TheVee7/Chess-lens",
