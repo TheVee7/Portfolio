@@ -443,6 +443,7 @@ def generate_index_html(data: dict) -> str:
   <meta name="description" content="{esc(profile.get('summary', ''))}">
   <meta name="author" content="{esc(display_name)}">
   <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="ZlgjjXDEqUTOeEYl9gBoo7s-CA_JqIEXYgzNgac6bZI" />
   <meta name="theme-color" content="#FFFFFF">
   <script>document.documentElement.classList.add("js");</script>
 
