@@ -8,15 +8,17 @@
   <meta name="author" content="Varun Dev Sharma">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="ZlgjjXDEqUTOeEYl9gBoo7s-CA_JqIEXYgzNgac6bZI" />
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FAFAF8">
   <script>document.documentElement.classList.add("js");</script>
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Varun Dev Sharma | Product &amp; Analytics">
   <meta property="og:description" content="I&#x27;m Varun Dev Sharma. I turn messy problems into products. Product Intern at GradRight, where I worked directly with the founders to turn 25 user interviews into a new product. MBA at DEI &#x27;27. Before that, a B.Voc in waste management and sustainability with the Director&#x27;s Medal.">
-  <meta property="og:image" content="./assets/images/profile-photo.jpg">
+  <meta property="og:image" content="https://thevee7.github.io/Portfolio/assets/images/profile-photo.jpg">
 
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
   <link rel="canonical" href="https://thevee7.github.io/Portfolio/">
+  <link rel="alternate" type="text/html" href="./details/" title="Full Details">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM Discovery Guide">
   <link rel="alternate" type="text/plain" href="./llms-full.txt" title="Full Portfolio Context">
   <link rel="alternate" type="application/json" href="./data/profile.json" title="Profile JSON">
@@ -97,282 +99,413 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
 </head>
-<body>
-  <aside class="ig-sidebar" aria-label="Primary navigation">
-    <a href="#tab/posts" class="sidebar-brand" data-nav="home">varundevsharma</a>
-    <nav class="sidebar-nav">
-      <button type="button" class="snav-btn is-active" data-nav="home" aria-label="Home">
-        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-        <span class="snav-label">Home</span>
-      </button>
-      <button type="button" class="snav-btn" id="sidebar-search-btn" data-nav="search" aria-expanded="false" aria-controls="search-drawer" aria-label="Search">
-        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="snav-label">Search</span>
-      </button>
-      <button type="button" class="snav-btn" data-nav="messages" aria-label="Messages">
-        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.7 13.8l11.8-10.3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
-        <span class="snav-label">Messages</span>
-      </button>
-      <button type="button" class="snav-btn snav-profile-btn" data-nav="profile" aria-label="Profile">
-        <span class="snav-icon"><img src="./assets/images/profile-photo.jpg" alt="" width="24" height="24"></span>
-        <span class="snav-label">Profile</span>
-      </button>
-    </nav>
-  </aside>
+<body class="is-home-view">
+  <a class="skip-link" href="#story-1">Skip to story</a>
 
-  <aside class="search-drawer" id="search-drawer" aria-label="Search portfolio" hidden>
-    <div class="search-drawer-head">
-      <h2>Search</h2>
-      <button type="button" class="drawer-close-btn" id="search-drawer-close" aria-label="Close search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="search-drawer-input-wrap">
-      <input type="search" id="ig-search-input" placeholder="Search posts, work, skills…" aria-label="Search posts, work, or skills" autocomplete="off">
-    </div>
-    <div class="search-results" id="ig-search-results" role="listbox">
-      <p class="search-hint">Try: GradRight, CuriousPi, Compost360, Chess Lens, SQL.</p>
-    </div>
-  </aside>
-
-  <header class="mobile-topbar">
-    <span class="mobile-handle">varundevsharma</span>
-  </header>
-
-  <div class="app-stage">
-    <main class="page-shell" id="main-content">
-      <p class="agent-banner">
-        You&#x27;re viewing the human version. LLM or agent?
-        <a href="./llms-full.txt">Read the full profile.</a>
-      </p>
-
-      <div class="status-banner" id="error-banner" role="alert" hidden></div>
-
-      <!-- Profile Header -->
-      <section class="profile-header" id="profile-section" aria-label="Profile header">
-        <div class="avatar-col">
-          <button type="button" class="avatar-ring-btn" id="avatar-story-btn" aria-label="Open About stories">
-            <span class="avatar-ring">
-              <span class="avatar-inner">
-                <img id="profile-avatar" src="./assets/images/profile-photo.jpg" alt="Varun Dev Sharma" width="120" height="120">
-              </span>
-            </span>
-          </button>
+  <!-- Layer 1: Home -->
+  <section class="home-screen" id="home" aria-label="Introduction">
+    <header class="home-header">
+      <a class="home-brand" href="./">Varun Dev Sharma</a>
+      <a class="home-agent-link" href="./llms-full.txt">For AI agents</a>
+    </header>
+    <main class="home-main">
+      <div class="home-copy">
+        <h1 class="home-headline">I turn messy problems into products.</h1>
+        <p class="home-sub">Varun Dev Sharma · Product Intern at GradRight · MBA at DEI '27</p>
+        <div class="home-actions">
+          <a class="btn btn-primary" href="#story/1" id="btn-start-story">See my story</a>
+          <a class="text-link" href="./details/" id="btn-view-detail">View in detail</a>
         </div>
-
-        <div class="profile-info">
-          <div class="profile-top-row">
-            <span class="profile-handle" id="profile-username">varundevsharma</span>
-            <div class="profile-actions desktop-actions">
-              <a class="btn btn-primary" href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">Follow</a>
-              <button type="button" class="btn btn-secondary" id="btn-open-dm">Message</button>
-              <a class="btn btn-secondary" href="mailto:varundevsharma.work@gmail.com">Email</a>
-            </div>
-          </div>
-
-          <div class="bio-block">
-            <h1 class="display-name" id="profile-name-line">Varun Dev Sharma | Product &amp; Analytics</h1>
-            <div class="bio-lines" id="profile-bio"><p>I turn messy problems into products</p><p>Product Intern at GradRight, building its UG decision layer</p><p>21 · ~20 months of experience · MBA at DEI &#x27;27</p><p>IIT Delhi TRYST &#x27;26 winner · Director&#x27;s Medal, B.Voc</p></div>
-            <p class="bio-link-row">
-              <a href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </p>
-          </div>
-        </div>
-
-        <div class="profile-actions mobile-actions">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">Follow</a>
-          <button type="button" class="btn btn-secondary" id="btn-open-dm-mobile">Message</button>
-          <a class="btn btn-secondary" href="mailto:varundevsharma.work@gmail.com">Email</a>
-        </div>
-      </section>
-
-      <!-- Highlights (4 solid colour covers with 2px line icons) -->
-      <section class="highlights-section" aria-label="Story highlights">
-        <div class="highlights-track" id="highlights-track" role="list"><div class="highlight-item" role="listitem"><a class="highlight-btn" href="#panel-about" data-deck-id="about" aria-label="Open About highlight"><span class="highlight-ring"><span class="highlight-cover" style="background:#1F4FD8;"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 19.5c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span><span class="highlight-label">About</span></a></div><div class="highlight-item" role="listitem"><a class="highlight-btn" href="#panel-experience" data-deck-id="work" aria-label="Open Work highlight"><span class="highlight-ring"><span class="highlight-cover" style="background:#00796B;"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3.5 12h17" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span><span class="highlight-label">Work</span></a></div><div class="highlight-item" role="listitem"><a class="highlight-btn" href="#panel-posts" data-deck-id="projects" aria-label="Open Projects highlight"><span class="highlight-ring"><span class="highlight-cover" style="background:#6A3FC4;"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span><span class="highlight-label">Projects</span></a></div><div class="highlight-item" role="listitem"><a class="highlight-btn" href="#awards-section" data-deck-id="awards" aria-label="Open Awards highlight"><span class="highlight-ring"><span class="highlight-cover" style="background:#C2412D;"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14l-1.5 6.5L12 18l4.5 2.5L15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span><span class="highlight-label">Awards</span></a></div></div>
-      </section>
-
-      <!-- Tabs (Posts, Experience, About) -->
-      <section class="tabs-section" aria-label="Portfolio sections">
-        <div class="tabs-bar" role="tablist" aria-label="Profile tabs">
-          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-posts" id="tab-posts" data-tab="posts">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            <span>Posts</span>
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-experience" id="tab-experience" data-tab="experience">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            <span>Experience</span>
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-about" id="tab-about" data-tab="about">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>About</span>
-          </button>
-        </div>
-
-        <div class="tab-panel is-active" id="panel-posts" role="tabpanel" aria-labelledby="tab-posts">
-          <h2 class="panel-heading">Posts</h2>
-          <div class="posts-grid" id="posts-grid"><a class="post-tile is-photo" href="#post/who-i-am" data-post-id="who-i-am" aria-label="Who I am: From campus waste to college decisions"><img class="tile-photo" src="./assets/images/profile-photo.jpg" alt="Who I am"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">Who I am</span><span class="tile-problem">From campus waste to college decisions</span></span></a><a class="post-tile is-photo" href="#post/gradright" data-post-id="gradright" aria-label="GradRight: From 25 interviews to a product"><img class="tile-photo" src="./assets/images/gradright-desk.jpg" alt="GradRight"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">GradRight</span><span class="tile-problem">From 25 interviews to a product</span></span></a><a class="post-tile is-photo" href="./projects/compost360/" data-post-id="compost360" aria-label="Compost360: Catching fake composting"><img class="tile-photo" src="./assets/images/projects/compost360/compost360-device.jpg" alt="Compost360"><span class="tile-pin" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/></svg></span><span class="tile-copy"><span class="tile-title">Compost360</span><span class="tile-problem">Catching fake composting</span></span></a><a class="post-tile is-photo" href="./projects/curiouspi/" data-post-id="curiouspi" aria-label="CuriousPi: Keeping children curious"><img class="tile-photo" src="./assets/images/projects/curiouspi/curiouspi-website.jpg" alt="CuriousPi"><span class="tile-copy"><span class="tile-title">CuriousPi</span><span class="tile-problem">Keeping children curious</span></span></a><a class="post-tile is-photo" href="./projects/chess-lens/" data-post-id="chess-lens" aria-label="Chess Lens: Why did I lose?"><img class="tile-photo" src="./assets/images/projects/chess-lens/chess-lens-icon.jpg" alt="Chess Lens"><span class="tile-copy"><span class="tile-title">Chess Lens</span><span class="tile-problem">Why did I lose?</span></span></a><a class="post-tile is-photo" href="#post/plantables" data-post-id="plantables" aria-label="Plantables: Spotting problems, fixing them"><img class="tile-photo" src="./assets/images/plantables-logo.jpg" alt="Plantables"><span class="tile-copy"><span class="tile-title">Plantables</span><span class="tile-problem">Spotting problems, fixing them</span></span></a><a class="post-tile is-photo" href="#post/nagar-nigam" data-post-id="nagar-nigam" aria-label="Nagar Nigam: Who is really treating their waste?"><img class="tile-photo" src="./assets/images/nagar-nigam-logo.jpg" alt="Nagar Nigam"><span class="tile-copy"><span class="tile-title">Nagar Nigam</span><span class="tile-problem">Who is really treating their waste?</span></span></a><a class="post-tile is-photo" href="./projects/the-helping-app/" data-post-id="the-helping-app" aria-label="The Helping App: Where students find help"><img class="tile-photo" src="./assets/images/projects/the-helping-app/the-helping-app-logo.jpg" alt="The Helping App"><span class="tile-copy"><span class="tile-title">The Helping App</span><span class="tile-problem">Where students find help</span></span></a><a class="post-tile is-photo" href="./projects/second-chance/" data-post-id="second-chance" aria-label="Where it started: Littering on campus"><img class="tile-photo" src="./assets/images/projects/second-chance/second-chance-poster.jpg" alt="Where it started"><span class="tile-copy"><span class="tile-title">Where it started</span><span class="tile-problem">Littering on campus</span></span></a></div>
-        </div>
-
-        <div class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience">
-          <h2 class="panel-heading">Experience</h2>
-          <div class="plain-list" id="experience-list"><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">GradRight · Product Intern (Jun 2026 - present)</h3><p class="entry-org">GradRight Inc.</p></div></div><p class="entry-meta">Internship · Higher Education · Gurugram</p><p class="entry-body">Worked directly with the founders to turn 25 user interviews into a new product</p><ul class="entry-list"><li>Research: interviewed around 25 students and parents; wrote the research document used across the company.</li><li>Design: defined how parents and counsellors move through the product.</li><li>Launch (16 September): built the user journeys and notifications, and fixed critical bugs with developers.</li><li>Feedback loop: called users after launch and improved notifications and retention from what they said.</li></ul><p class="entry-link"><a href="https://www.linkedin.com/company/gradright/" target="_blank" rel="noopener noreferrer">GradRight Inc. on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">CuriousPi · Lead, MBA dissertation project (Sep 2025 - paused)</h3><p class="entry-org">CuriousPi</p></div></div><p class="entry-meta">MBA dissertation project · Not counted in 20 months · D.E.I., Agra</p><p class="entry-body">Tested a curiosity program, then changed how to sell it</p><ul class="entry-list"><li>Problem: children seemed to be losing curiosity with early phone use.</li><li>Research: surveyed 75+ parents.</li><li>Test: ran a 5-week program with 3 students; their questions improved after week three (an early signal).</li><li>Pivot: pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors.</li><li>Next (planned): an AI bot to track how students&#x27; questions deepen.</li></ul><p class="entry-link"><a href="https://www.linkedin.com/company/curiouspi/" target="_blank" rel="noopener noreferrer">CuriousPi on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Plantables · R&amp;D Intern (Aug 2024 - Aug 2025)</h3><p class="entry-org">Plantables®</p></div></div><p class="entry-meta">Internship · Sustainability Startup · Agra, Uttar Pradesh, India</p><p class="entry-body">A year in an early startup: spotting problems and fixing them</p><ul class="entry-list"><li>Fairer measurement: workers were judged on volume, so careful work went unnoticed. I designed a score that weighted each activity by effort, combined with manager and team lead scores.</li><li>Slow production: talked to the team, then drafted SOPs, digital attendance and recognition policies.</li><li>New products: designed and 3D-printed moulds and built prototypes.</li><li>Sustainability: quantified 8,188 kg CO2e for a large event.</li></ul><p class="entry-link"><a href="https://www.linkedin.com/company/plantables/" target="_blank" rel="noopener noreferrer">Plantables® on LinkedIn</a></p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Project Intern</h3><p class="entry-org">Samvedna Development Society (with Agra Nagar Nigam)</p></div><span class="entry-date">Jun 2024 – Aug 2024</span></div><p class="entry-meta">Internship · Swachh Survekshan 2024 · Agra</p><p class="entry-body">Worked with Agra Nagar Nigam under the IEC Department for Swachh Survekshan 2024. Tracked bulk waste generator compliance in the field.</p><ul class="entry-list"><li>Tracked bulk waste generator compliance in the field.</li><li>Supported awareness campaigns and digital communication for Swachh Survekshan 2024.</li></ul><p class="entry-note">Here I tracked bulk waste generators. Compost360 tackles the same gap.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Initiator</h3><p class="entry-org">The Helping App</p></div><span class="entry-date">Aug 2023 – May 2024</span></div><p class="entry-meta">Self-initiated · Peer Support Platform · Dayal Bagh</p><p class="entry-body">Built and launched an app and website where students find peer help. 150+ supported, 20+ providers.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Campus Ambassador</h3><p class="entry-org">Internshala</p></div><span class="entry-date">Oct 2023 – Dec 2023</span></div><p class="entry-meta">Internship · Agra</p><p class="entry-body">Promoted Internshala on campus through student outreach activities.</p></article><article class="plain-entry"><div class="entry-head-row"><div><h3 class="entry-title">Student Volunteer</h3><p class="entry-org">National Service Scheme (NSS) · Muskurahat · Rekart</p></div><span class="entry-date">Dec 2022 – Present</span></div><p class="entry-meta">Volunteering · Agra</p><p class="entry-body">Community engagement and environmental awareness drives.</p></article></div>
-        </div>
-
-        <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
-          <h2 class="panel-heading">About</h2>
-          <div class="about-layout" id="about-layout">
-            <section class="about-block" id="skills-section">
-              <h2>Skills</h2>
-              <div class="about-sub"><h3>Product</h3><p>Product Management, User Research, Market Research, Go-to-Market, SOPs &amp; Operations, Stakeholder Coordination.</p></div><div class="about-sub"><h3>Data</h3><p>SQL (MySQL), Python (Pandas, Matplotlib), Power BI, Advanced Excel, Carbon Accounting, Business Analysis.</p></div><div class="about-sub"><h3>Build</h3><p>AI &amp; Gemini API, Stockfish, ESP32 &amp; Hardware Prototyping, Flutter / Android, Git / GitHub, Web Prototyping.</p></div>
-            </section>
-            <section class="about-block" id="education-section">
-              <h2>Education</h2>
-              <div class="about-sub"><h3>MBA — General Management</h3><p class="entry-org">Dayalbagh Educational Institute (D.E.I.), Agra</p><p class="entry-meta">Aug 2025 – May 2027 · 8.9/10 GPA (Module-1) · Top 5 in batch</p></div><div class="about-sub"><h3>B.Voc - Waste Management &amp; Water Sanitation</h3><p class="entry-org">Dayalbagh Educational Institute (D.E.I.), Agra</p><p class="entry-meta">Jul 2022 – May 2025 · 8.6/10 CGPA · Director&#x27;s Medal</p></div><div class="about-sub"><h3>Advance Excel Modular Course</h3><p class="entry-org">Dayalbagh Educational Institute (D.E.I.)</p><p class="entry-meta">Apr 2026 – Completed · Certificate</p></div>
-            </section>
-            <section class="about-block" id="awards-section">
-              <h2>Awards and competitions</h2>
-              <ul class="plain-bullets"><li><strong>Director&#x27;s Medal</strong> — Dayalbagh Educational Institute (D.E.I.), Agra (Apr 2026)</li><li><strong>Top 5 in batch — MBA</strong> — Dayalbagh Educational Institute (D.E.I.), Agra (2025–2027)</li><li><strong>Winner</strong> — SimXStrat case competition, IIT Delhi (TRYST &#x27;26) (Mar 2026)</li><li><strong>National Finalist</strong> — Shri Ram Crisis Maina, SRCC (Mar 2026)</li><li><strong>2nd</strong> — Poster presentation on entrepreneurship, AWE &amp; Dayalbagh Educational Institute (Nov 2025)</li><li><strong>3rd Prize</strong> — Anveshna regional, Agastya International Foundation &amp; Synopsys (30 Jan 2025)</li><li><strong>Qualified</strong> — Cause 2025, CMR University (Apr 2025)</li><li><strong>2nd</strong> — Intra-faculty English debate, Dayalbagh Educational Institute (D.E.I.) (Mar 2025)</li></ul>
-            </section>
-            <section class="about-block" id="agent-data-section">
-              <h2>Agent files</h2>
-              <ul class="plain-bullets"><li><a href="./projects/">projects/</a> — Case study pages</li><li><a href="./llms.txt">llms.txt</a> — Agent guide</li><li><a href="./llms-full.txt">llms-full.txt</a> — Full plain text</li><li><a href="./sitemap.xml">sitemap.xml</a> — XML sitemap</li><li><a href="./robots.txt">robots.txt</a> — Crawler rules</li><li><a href="./data/profile.json">data/profile.json</a> — Profile</li><li><a href="./data/experience.json">data/experience.json</a> — Experience</li><li><a href="./data/projects.json">data/projects.json</a> — Projects</li><li><a href="./data/education.json">data/education.json</a> — Education</li><li><a href="./data/achievements.json">data/achievements.json</a> — Achievements</li><li><a href="./data/competitions.json">data/competitions.json</a> — Competitions</li><li><a href="./data/skills.json">data/skills.json</a> — Skills</li><li><a href="./data/conversations.json">data/conversations.json</a> — Pre-written answers</li></ul>
-            </section>
-          </div>
-        </div>
-      </section>
+      </div>
+      <div class="home-media">
+        <img class="home-photo" src="./assets/images/profile-photo.jpg" alt="Portrait of Varun Dev Sharma" width="640" height="640">
+      </div>
     </main>
+  </section>
 
-    <footer class="site-footer"><div class="footer-links"><a href="./projects/">Projects</a><a href="./llms.txt">llms.txt</a><a href="./llms-full.txt">llms-full.txt</a><a href="./data/profile.json">JSON Data</a><a href="./sitemap.xml">Sitemap</a><a href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/TheVee7" target="_blank" rel="noopener noreferrer">GitHub</a></div><p class="footer-copy">© 2026 Varun Dev Sharma</p></footer>
-  </div>
+  <!-- Layers 2 & 3: Story Deck & Know More Panels -->
+  <section class="deck" id="story-deck" aria-label="Portfolio story" data-accent="neutral">
+    <div class="sr-only" id="deck-live" aria-live="polite" aria-atomic="true"></div>
 
-  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <button type="button" class="mnav-btn is-active" data-nav="home" aria-label="Home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-    </button>
-    <button type="button" class="mnav-btn" data-nav="search" aria-label="Search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <button type="button" class="mnav-btn" data-nav="messages" aria-label="Messages">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-    </button>
-    <button type="button" class="mnav-btn mnav-avatar-btn" data-nav="profile" aria-label="Profile">
-      <img src="./assets/images/profile-photo.jpg" alt="" width="24" height="24">
-    </button>
-  </nav>
-
-  <!-- Post View Modal -->
-  <div class="modal-overlay post-modal-overlay" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title" hidden>
-    <button type="button" class="modal-nav-arrow modal-prev" id="post-prev-btn" aria-label="Previous post">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-
-    <div class="post-modal-card">
-      <button type="button" class="modal-close-btn" id="post-close-btn" aria-label="Close post">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-
-      <div class="post-modal-media" id="post-modal-media">
-        <img id="post-modal-img" src="./assets/images/profile-photo.jpg" alt="" hidden>
-        <div class="post-modal-solid" id="post-modal-solid" hidden>
-          <span class="solid-title" id="post-modal-solid-title"></span>
-          <span class="solid-problem" id="post-modal-solid-problem"></span>
-        </div>
-      </div>
-
-      <div class="post-modal-side">
-        <div class="post-modal-header">
-          <img class="mini-avatar" src="./assets/images/profile-photo.jpg" alt="" width="32" height="32">
-          <div class="post-modal-author">
-            <strong>varundevsharma</strong>
-            <span id="post-modal-subtitle"></span>
-          </div>
-        </div>
-        <div class="post-modal-body" id="post-modal-body">
-          <h2 id="post-modal-title"></h2>
-          <div class="ig-caption" id="post-modal-caption"></div>
-        </div>
-        <div class="post-modal-footer">
-          <button type="button" class="post-foot-btn" id="post-copy-link-btn">Copy link</button>
-          <button type="button" class="post-foot-btn" id="post-message-btn">Message</button>
-          <a class="post-foot-link" id="post-case-study-link" href="./projects/" hidden>Full page</a>
-        </div>
+    <div class="deck-chrome">
+      <div class="deck-progress" role="group" aria-label="Story progress"><button type="button" class="progress-seg is-active" data-go="0" aria-label="Go to slide 1: Who I am" aria-current="step"><span class="progress-seg-bar"></span></button><button type="button" class="progress-seg" data-go="1" aria-label="Go to slide 2: GradRight" aria-current="false"><span class="progress-seg-bar"></span></button><button type="button" class="progress-seg" data-go="2" aria-label="Go to slide 3: Chess Lens" aria-current="false"><span class="progress-seg-bar"></span></button><button type="button" class="progress-seg" data-go="3" aria-label="Go to slide 4: Plantables" aria-current="false"><span class="progress-seg-bar"></span></button><button type="button" class="progress-seg" data-go="4" aria-label="Go to slide 5: Compost360" aria-current="false"><span class="progress-seg-bar"></span></button><button type="button" class="progress-seg" data-go="5" aria-label="Go to slide 6: CuriousPi" aria-current="false"><span class="progress-seg-bar"></span></button><button type="button" class="progress-seg" data-go="6" aria-label="Go to slide 7: Recognition" aria-current="false"><span class="progress-seg-bar"></span></button><button type="button" class="progress-seg" data-go="7" aria-label="Go to slide 8: Let&#x27;s talk" aria-current="false"><span class="progress-seg-bar"></span></button></div>
+      <div class="deck-bar">
+        <span class="deck-counter" id="deck-counter">01 / 08</span>
+        <a class="deck-close" id="deck-close-btn" href="#home"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>Close</span></a>
       </div>
     </div>
 
-    <button type="button" class="modal-nav-arrow modal-next" id="post-next-btn" aria-label="Next post">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
+    <div class="deck-stage" id="deck-stage">
+      <button type="button" class="deck-tap deck-tap-prev" id="deck-tap-prev" aria-label="Previous slide" tabindex="-1"></button>
+      <button type="button" class="deck-tap deck-tap-next" id="deck-tap-next" aria-label="Next slide" tabindex="-1"></button>
 
-  <!-- Story Viewer (image or solid colour, text below, progress bars, Reply to know more) -->
-  <div class="story-overlay" id="story-viewer" role="dialog" aria-modal="true" aria-labelledby="story-deck-title" hidden>
-    <div class="story-stage" id="story-stage">
-      <div class="story-progress-bar" id="story-progress" aria-hidden="true"></div>
-      <div class="story-header">
-        <div class="story-deck-info">
-          <span class="story-deck-icon" id="story-deck-icon"></span>
-          <strong id="story-deck-title"></strong>
-        </div>
-        <button type="button" class="story-ctrl-btn" id="story-close-btn" aria-label="Close story">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <button type="button" class="story-tap tap-prev" id="story-tap-prev" aria-label="Previous slide"></button>
-      <button type="button" class="story-tap tap-next" id="story-tap-next" aria-label="Next slide"></button>
-      <div class="story-body-area" id="story-body-area">
-        <div class="story-media-wrap" id="story-media-wrap" hidden>
-          <img id="story-image" src="./assets/images/profile-photo.jpg" alt="">
-        </div>
-        <div class="story-text-card">
-          <span class="story-accent-line" id="story-accent-line"></span>
-          <p class="story-caption" id="story-caption"></p>
-        </div>
-      </div>
-      <div class="story-footer">
-        <button type="button" class="story-reply-btn" id="story-reply-btn">Reply to know more</button>
-      </div>
-    </div>
-  </div>
+      <button type="button" class="deck-arrow deck-arrow-prev" id="deck-prev-btn" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
+      <button type="button" class="deck-arrow deck-arrow-next" id="deck-next-btn" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
 
-  <!-- Pre-written answers DMs -->
-  <div class="modal-overlay dm-overlay" id="dm-overlay" role="dialog" aria-modal="true" aria-labelledby="dm-thread-title" hidden>
-    <div class="dm-shell view-inbox" id="dm-shell">
-      <aside class="dm-inbox" aria-label="Topics">
-        <div class="dm-inbox-header">
-          <div>
-            <h2>Messages</h2>
-            <span class="dm-prewritten-note">Pre-written answers</span>
+      <article class="slide-entry is-active" id="story-1" data-slide="1" data-accent="neutral" aria-label="Who I am">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">Who I am</p>
+            <h2 class="slide-title">I find problems, then build the fix.</h2>
+            <p class="slide-body">I&#x27;m 21, with about 20 months of experience.</p>
+            <div class="slide-actions"><a class="btn btn-ink js-open-panel" href="#panel-1" data-slide-idx="0" aria-expanded="false" aria-controls="panel-1">Know more</a></div>
           </div>
-          <button type="button" class="dm-close-btn" id="dm-close-inbox-btn" aria-label="Close messages">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
+          <div class="slide-visual"><div class="slide-big-figure"><span class="big-number">~20</span><span class="big-number-caption">months of experience</span></div></div>
         </div>
-        <div class="dm-thread-list" id="dm-thread-list" role="list"></div>
-      </aside>
-      <section class="dm-thread" aria-label="Pre-written story">
-        <header class="dm-thread-header">
-          <button type="button" class="dm-back-btn" id="dm-back-btn" aria-label="Back to topics">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="dm-thread-meta">
-            <h2 id="dm-thread-title"></h2>
-            <p>Pre-written answers</p>
+        <aside class="know-panel" id="panel-1" role="dialog" aria-modal="true" aria-labelledby="panel-title-1" data-accent="neutral" aria-hidden="true">
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Know more</span>
+              <h3 class="panel-title" id="panel-title-1">Who I am</h3>
+            </div>
+            <button type="button" class="panel-close" aria-label="Close Who I am details"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>Close</span></button>
           </div>
-          <button type="button" class="dm-close-btn" id="dm-close-thread-btn" aria-label="Close messages">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </header>
-        <div class="dm-messages" id="dm-messages" role="log" aria-live="polite"></div>
-        <div class="dm-prompts" id="dm-prompts" aria-label="Questions"></div>
-      </section>
-    </div>
+          <div class="panel-body">
+            <div class="panel-stats"><div class="panel-stat"><span class="panel-stat-value">21</span><span class="panel-stat-label">years old</span></div><div class="panel-stat"><span class="panel-stat-value">~20 mo</span><span class="panel-stat-label">experience</span></div><div class="panel-stat"><span class="panel-stat-value">MBA &#x27;27</span><span class="panel-stat-label">D.E.I., Agra</span></div></div><div class="panel-visual-box" data-widget="timeline">
+  <p class="visual-heading">Experience timeline (to scale, Jun 2024 – Dec 2026)</p>
+  <svg class="visual-svg" viewBox="0 0 320 138" role="group" aria-label="Experience timeline to scale from June 2024 to December 2026">
+    <text x="8" y="14" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">Counted in ~20 months</text>
+    <line x1="8" y1="36" x2="312" y2="36" stroke="#E3E4E8" stroke-width="1"/>
+
+    <g class="tl-seg" role="button" tabindex="0" data-tl-id="samvedna" data-tl-kind="work" aria-pressed="false" aria-label="Samvedna and Nagar Nigam, June to August 2024">
+      <rect class="tl-seg-bar" x="8.0" y="24" width="20.3" height="24" fill="#5C6370" stroke="#FAFAF8" stroke-width="1"/>
+    </g>
+    <g class="tl-seg" role="button" tabindex="0" data-tl-id="plantables" data-tl-kind="work" aria-pressed="false" aria-label="Plantables, August 2024 to August 2025">
+      <rect class="tl-seg-bar" x="28.3" y="24" width="121.6" height="24" fill="#5C6370" stroke="#FAFAF8" stroke-width="1"/>
+      <text x="89.1" y="40" text-anchor="middle" font-size="11" font-weight="500" fill="#FFFFFF" font-family="Inter, sans-serif">Plantables</text>
+    </g>
+    <g class="tl-seg" role="button" tabindex="0" data-tl-id="gradright" data-tl-kind="work" aria-pressed="true" aria-label="GradRight, June 2026 to now">
+      <rect class="tl-seg-bar" x="251.2" y="24" width="60.8" height="24" fill="#14161A" stroke="#14161A" stroke-width="1"/>
+      <text x="281.6" y="40" text-anchor="middle" font-size="10.5" font-weight="500" fill="#FFFFFF" font-family="Inter, sans-serif">GradRight</text>
+    </g>
+
+    <text x="8" y="68" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">MBA dissertation project (not counted)</text>
+    <line x1="8" y1="88" x2="312" y2="88" stroke="#E3E4E8" stroke-width="1"/>
+    <g class="tl-seg" role="button" tabindex="0" data-tl-id="curiouspi" data-tl-kind="paused" aria-pressed="false" aria-label="CuriousPi, September 2025, paused">
+      <rect class="tl-seg-bar" x="160.0" y="77" width="18" height="22" fill="#FFFFFF" stroke="#8A5A00" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="154.0" y="92" text-anchor="end" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">CuriousPi · Sep '25 (paused)</text>
+    </g>
+
+    <line x1="8" y1="112" x2="312" y2="112" stroke="#E3E4E8" stroke-width="1"/>
+    <line x1="8" y1="108" x2="8" y2="116" stroke="#5C6370" stroke-width="1"/>
+    <line x1="78.9" y1="108" x2="78.9" y2="116" stroke="#5C6370" stroke-width="1"/>
+    <line x1="200.5" y1="108" x2="200.5" y2="116" stroke="#5C6370" stroke-width="1"/>
+    <line x1="312" y1="108" x2="312" y2="116" stroke="#5C6370" stroke-width="1"/>
+    <text x="8" y="130" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">Jun '24</text>
+    <text x="78.9" y="130" text-anchor="middle" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">2025</text>
+    <text x="200.5" y="130" text-anchor="middle" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">2026</text>
+    <text x="312" y="130" text-anchor="end" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">Dec '26</text>
+  </svg>
+  <div class="tl-buttons" role="group" aria-label="Select timeline segment"><button type="button" class="chip-btn" data-tl-id="samvedna" aria-pressed="false">Samvedna</button><button type="button" class="chip-btn" data-tl-id="plantables" aria-pressed="false">Plantables</button><button type="button" class="chip-btn" data-tl-id="gradright" aria-pressed="true">GradRight</button><button type="button" class="chip-btn" data-tl-id="curiouspi" aria-pressed="false">CuriousPi</button></div>
+  <div class="visual-readout js-tl-readout" aria-live="polite">
+    <p><strong>GradRight · Jun 2026 – now</strong></p>
+    <p>Product Intern, Gurugram. Worked directly with the founders to turn 25 user interviews into a new product.</p>
   </div>
+  <ul class="text-equiv js-sr-equiv"><li><strong>Samvedna / Nagar Nigam · Jun 2024 – Aug 2024:</strong> Project Intern (Swachh Survekshan 2024). Tracked bulk waste generator compliance in the field.</li><li><strong>Plantables · Aug 2024 – Aug 2025:</strong> R&amp;D Intern, Agra. A year in an early startup: spotting problems and fixing them.</li><li><strong>GradRight · Jun 2026 – now:</strong> Product Intern, Gurugram. Worked directly with the founders to turn 25 user interviews into a new product.</li><li><strong>CuriousPi · Sep 2025, paused (not counted in ~20 mo):</strong> Lead, MBA dissertation project. Tested a curiosity program, then changed how to sell it.</li></ul>
+  <script type="application/json" class="js-tl-data">{"samvedna": {"label": "Samvedna", "line1": "Samvedna / Nagar Nigam · Jun 2024 – Aug 2024", "line2": "Project Intern (Swachh Survekshan 2024). Tracked bulk waste generator compliance in the field."}, "plantables": {"label": "Plantables", "line1": "Plantables · Aug 2024 – Aug 2025", "line2": "R&amp;D Intern, Agra. A year in an early startup: spotting problems and fixing them."}, "gradright": {"label": "GradRight", "line1": "GradRight · Jun 2026 – now", "line2": "Product Intern, Gurugram. Worked directly with the founders to turn 25 user interviews into a new product."}, "curiouspi": {"label": "CuriousPi", "line1": "CuriousPi · Sep 2025, paused (not counted in ~20 mo)", "line2": "Lead, MBA dissertation project. Tested a curiosity program, then changed how to sell it."}}</script>
+</div><div class="panel-narrative"><div class="narrative-item"><h4>Problem</h4><p>Messy problems across campus waste, city compliance, startup operations, learning, and chess.</p></div><div class="narrative-item"><h4>What I did</h4><p>Started with people: research first, then building with data, AI, and hardware when needed.</p></div><div class="narrative-item"><h4>What happened</h4><p>About 20 months of hands-on experience (excludes CuriousPi, MBA dissertation project), plus the B.Voc Director&#x27;s Medal.</p></div></div><div class="panel-meta"><div class="meta-row"><span class="meta-label">Education</span><span class="meta-val">MBA — General Management, Dayalbagh Educational Institute (D.E.I.), Agra (Aug 2025 – May 2027); B.Voc - Waste Management &amp; Water Sanitation, Dayalbagh Educational Institute (D.E.I.), Agra (Jul 2022 – May 2025)</span></div><div class="meta-row"><span class="meta-label">Location</span><span class="meta-val">Greater Agra Area, India</span></div></div><div class="panel-links"><a class="btn btn-ink" href="mailto:varundevsharma.work@gmail.com">Email</a><a class="btn btn-outline" href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a class="btn btn-outline" href="https://github.com/TheVee7" target="_blank" rel="noopener noreferrer">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a class="btn btn-outline" href="./details/">View in detail</a></div>
+          </div>
+        </aside>
+      </article>
+      <article class="slide-entry" id="story-2" data-slide="2" data-accent="gradright" aria-label="GradRight">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">GradRight</p>
+            <h2 class="slide-title">25 interviews became a new product.</h2>
+            <p class="slide-body">I worked directly with the founders.</p>
+            <div class="slide-actions"><a class="btn btn-ink js-open-panel" href="#panel-2" data-slide-idx="1" aria-expanded="false" aria-controls="panel-2">Know more</a></div>
+          </div>
+          <div class="slide-visual"><div class="slide-photo-frame"><img class="slide-photo slide-photo--gradright" src="./assets/images/gradright-desk.jpg" alt="Varun Dev Sharma at his desk at GradRight with both monitors blurred" width="1049" height="1400"></div></div>
+        </div>
+        <aside class="know-panel" id="panel-2" role="dialog" aria-modal="true" aria-labelledby="panel-title-2" data-accent="gradright" aria-hidden="true">
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Know more</span>
+              <h3 class="panel-title" id="panel-title-2">GradRight</h3>
+            </div>
+            <button type="button" class="panel-close" aria-label="Close GradRight details"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>Close</span></button>
+          </div>
+          <div class="panel-body">
+            <div class="panel-stats"><div class="panel-stat"><span class="panel-stat-value">~25</span><span class="panel-stat-label">interviews</span></div><div class="panel-stat"><span class="panel-stat-value">16 Sep</span><span class="panel-stat-label">launch</span></div><div class="panel-stat"><span class="panel-stat-value">Jun 2026</span><span class="panel-stat-label">to present</span></div></div><div class="panel-visual-box" data-widget="stepper" data-accent-hex="#1F4FD8">
+  <p class="visual-heading">From research to feedback</p>
+  <svg class="visual-svg" viewBox="0 0 320 52" aria-hidden="true">
+    <line data-step-line="0" x1="32" y1="20" x2="117" y2="20" stroke="#E3E4E8" stroke-width="2"/><line data-step-line="1" x1="117" y1="20" x2="203" y2="20" stroke="#E3E4E8" stroke-width="2"/><line data-step-line="2" x1="203" y1="20" x2="288" y2="20" stroke="#E3E4E8" stroke-width="2"/>
+    <g data-step-node="0"><rect x="20" y="8" width="24" height="24" fill="#1F4FD8" stroke="#1F4FD8" stroke-width="2"/><text class="svg-step-num" x="32" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF" font-family="Inter, sans-serif">1</text><text x="32" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">Research</text></g><g data-step-node="1"><rect x="105" y="8" width="24" height="24" fill="#FFFFFF" stroke="#E3E4E8" stroke-width="1.5"/><text class="svg-step-num" x="117" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5C6370" font-family="Inter, sans-serif">2</text><text x="117" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">Flows</text></g><g data-step-node="2"><rect x="191" y="8" width="24" height="24" fill="#FFFFFF" stroke="#E3E4E8" stroke-width="1.5"/><text class="svg-step-num" x="203" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5C6370" font-family="Inter, sans-serif">3</text><text x="203" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">Launch</text></g><g data-step-node="3"><rect x="276" y="8" width="24" height="24" fill="#FFFFFF" stroke="#E3E4E8" stroke-width="1.5"/><text class="svg-step-num" x="288" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5C6370" font-family="Inter, sans-serif">4</text><text x="288" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">Feedback</text></g>
+  </svg>
+  <div class="stepper-controls" role="tablist" aria-label="GradRight product stages"><button type="button" class="step-btn" role="tab" aria-selected="true" tabindex="0">Research</button><button type="button" class="step-btn" role="tab" aria-selected="false" tabindex="-1">Flows</button><button type="button" class="step-btn" role="tab" aria-selected="false" tabindex="-1">Launch</button><button type="button" class="step-btn" role="tab" aria-selected="false" tabindex="-1">Feedback</button></div>
+  <div class="step-panel js-step-panel" aria-live="polite">
+    <p><strong>Research: </strong>Interviewed around 25 students and parents; wrote the research document used across the company.</p>
+  </div>
+  <ol class="text-equiv js-sr-equiv"><li><strong>Research:</strong> Interviewed around 25 students and parents; wrote the research document used across the company.</li><li><strong>Flows:</strong> Defined how parents and counsellors move through the product.</li><li><strong>Launch:</strong> 16 September launch: built the user journeys and notifications, and fixed critical bugs with developers.</li><li><strong>Feedback:</strong> Called users after launch and improved notifications and retention from what they said.</li></ol>
+  <script type="application/json" class="js-stepper-data">[{"label": "Research", "text": "Interviewed around 25 students and parents; wrote the research document used across the company."}, {"label": "Flows", "text": "Defined how parents and counsellors move through the product."}, {"label": "Launch", "text": "16 September launch: built the user journeys and notifications, and fixed critical bugs with developers."}, {"label": "Feedback", "text": "Called users after launch and improved notifications and retention from what they said."}]</script>
+</div><div class="panel-narrative"><div class="narrative-item"><h4>Problem</h4><p>Building a new undergraduate product for India from scratch around how students and parents choose colleges.</p></div><div class="narrative-item"><h4>What I did</h4><p>Worked directly with the founders across research, parent and counsellor flows, launch journeys, and post-launch user calls.</p></div><div class="narrative-item"><h4>What happened</h4><p>New product launched on 16 September; ongoing calls with users shape notifications and retention.</p></div></div><div class="panel-meta"><div class="meta-row"><span class="meta-label">Role</span><span class="meta-val">Product Intern · GradRight Inc., Gurugram</span></div><div class="meta-row"><span class="meta-label">Team</span><span class="meta-val">Directly with founders, developers, and engineering.</span></div><div class="meta-row"><span class="meta-label">Tools</span><span class="meta-val">CleverTap, Mixpanel, Power BI</span></div></div><div class="panel-links"><a class="btn btn-outline" href="https://www.linkedin.com/company/gradright/" target="_blank" rel="noopener noreferrer">GradRight on LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></div>
+          </div>
+        </aside>
+      </article>
+      <article class="slide-entry" id="story-3" data-slide="3" data-accent="chess" aria-label="Chess Lens">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">Chess Lens</p>
+            <h2 class="slide-title">I lost 10 games. Why?</h2>
+            <p class="slide-body">So I built an app that explains it.</p>
+            <div class="slide-actions"><a class="btn btn-ink js-open-panel" href="#panel-3" data-slide-idx="2" aria-expanded="false" aria-controls="panel-3">Know more</a></div>
+          </div>
+          <div class="slide-visual slide-visual--square"><div class="slide-photo-frame"><img class="slide-photo slide-photo--chess" src="./assets/images/projects/chess-lens/chess-lens-icon.jpg" alt="Chess Lens brand icon: white chess pawn wearing black glasses" width="1080" height="1080"></div></div>
+        </div>
+        <aside class="know-panel" id="panel-3" role="dialog" aria-modal="true" aria-labelledby="panel-title-3" data-accent="chess" aria-hidden="true">
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Know more</span>
+              <h3 class="panel-title" id="panel-title-3">Chess Lens</h3>
+            </div>
+            <button type="button" class="panel-close" aria-label="Close Chess Lens details"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>Close</span></button>
+          </div>
+          <div class="panel-body">
+            <div class="panel-stats"><div class="panel-stat"><span class="panel-stat-value">6-7</span><span class="panel-stat-label">testers</span></div><div class="panel-stat"><span class="panel-stat-value">~140 MB</span><span class="panel-stat-label">app size</span></div><div class="panel-stat"><span class="panel-stat-value">v1 live</span><span class="panel-stat-label">GPL-3.0</span></div></div><div class="panel-visual-box" data-widget="chess-switch">
+  <p class="visual-heading">How explanations work</p>
+  <div class="mode-switch" role="group" aria-label="Explanation mode">
+    <button type="button" class="mode-btn" data-mode="nokey" aria-pressed="true">Without API key</button>
+    <button type="button" class="mode-btn" data-mode="key" aria-pressed="false">With key</button>
+  </div>
+  <svg class="visual-svg" viewBox="0 0 320 76" role="img" aria-label="Chess Lens flow from PGN game to Stockfish 16 on phone to explanation layer">
+    <rect x="2" y="14" width="88" height="48" fill="#FFFFFF" stroke="#E3E4E8" stroke-width="1.5"/>
+    <text x="46" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">PGN game</text>
+    <text x="46" y="50" text-anchor="middle" font-size="9.5" fill="#5C6370" font-family="Inter, sans-serif">Import / replay</text>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <line x1="90" y1="38" x2="108" y2="38" stroke="#00796B" stroke-width="1.8"/>
+    <path d="M103 33 L109 38 L103 43" fill="none" stroke="#00796B" stroke-width="1.8"/>
 
-  <script src="./js/data.js" defer></script>
-  <script src="./js/stories.js" defer></script>
-  <script src="./js/messages.js" defer></script>
+    <rect x="111" y="14" width="92" height="48" fill="#FFFFFF" stroke="#00796B" stroke-width="1.5"/>
+    <text x="157" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Stockfish 16</text>
+    <text x="157" y="50" text-anchor="middle" font-size="9.5" fill="#5C6370" font-family="Inter, sans-serif">Runs on phone</text>
+
+    <line x1="203" y1="38" x2="221" y2="38" stroke="#00796B" stroke-width="1.8"/>
+    <path d="M216 33 L222 38 L216 43" fill="none" stroke="#00796B" stroke-width="1.8"/>
+
+    <rect class="js-chess-node" x="224" y="14" width="94" height="48" fill="#FFFFFF" stroke="#00796B" stroke-width="1.8"/>
+    <text class="js-chess-node-title" x="271" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Rule-based</text>
+    <text class="js-chess-node-sub" x="271" y="50" text-anchor="middle" font-size="9.5" fill="#5C6370" font-family="Inter, sans-serif">Works offline</text>
+  </svg>
+  <div class="mode-detail-list js-chess-detail" aria-live="polite">
+    <div class="mode-detail-row"><strong>Before testing: </strong><span>Nothing useful shown without a key.</span></div>
+    <div class="mode-detail-row"><strong>Now: </strong><span>Rule-based explanations run on the phone — moves labelled Best to Blunder, accuracy scores, evaluation graph, PGN import and replay.</span></div>
+  </div>
+  <ul class="text-equiv js-sr-equiv">
+    <li><strong>Without API key:</strong> Before testing, nothing useful was shown. Now, rule-based explanations run offline on the phone.</li>
+    <li><strong>With key:</strong> Adds deeper AI coaching using your own Gemini key. Game data is sent to the Gemini API when using AI coaching.</li>
+  </ul>
+  <script type="application/json" class="js-chess-data">{"nokey": {"nodeTitle": "Rule-based", "nodeSub": "Works offline", "rows": [{"label": "Before testing", "text": "Nothing useful shown without a key."}, {"label": "Now", "text": "Rule-based explanations run on the phone — moves labelled Best to Blunder, accuracy scores, evaluation graph, PGN import and replay."}]}, "key": {"nodeTitle": "Gemini AI", "nodeSub": "Deeper coaching", "rows": [{"label": "With key", "text": "Deeper AI coaching on top of Stockfish's evaluation, using your own Gemini key so the app stays free."}, {"label": "Data note", "text": "Engine analysis is offline on the phone; AI coaching calls the Gemini API."}]}}</script>
+</div><div class="calls-section"><p class="calls-heading">Calls I made</p><details class="call-row"><summary><span>Stockfish calculates, AI explains</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">AI only explains, so advice stays grounded.</p></details><details class="call-row"><summary><span>Runs on phone</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Analysis runs offline on the phone, with no server for me to run.</p></details><details class="call-row"><summary><span>Time not depth</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Time per move instead of depth — easier to understand, and faster to control.</p></details><details class="call-row"><summary><span>Bring your own key</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Users bring their own Gemini key, so the app stays free.</p></details><details class="call-row"><summary><span>Cut history, puzzles, iOS</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Given up to ship v1. The app is about 140 MB because Stockfish&#x27;s neural network is bundled.</p></details></div><div class="panel-narrative"><div class="narrative-item"><h4>Problem</h4><p>I lost 10 games, and the useful review was paywalled. Free tools I tried had weak interfaces and mostly showed numbers like +1.8 — what happened, not why.</p></div><div class="narrative-item"><h4>What I did</h4><p>Built a Flutter app for beginners below about 1,000 rating: moves labelled Best to Blunder, accuracy scores, evaluation graph, PGN import and replay, and optional Gemini AI coaching.</p></div><div class="narrative-item"><h4>What happened</h4><p>Testers showed the app broke without an API key, so I added rule-based explanations. v1 is live and open source (GPL-3.0).</p></div></div><div class="panel-meta"><div class="meta-row"><span class="meta-label">Build</span><span class="meta-val">Solo build · Open source · GPL-3.0</span></div><div class="meta-row"><span class="meta-label">Tools</span><span class="meta-val">Flutter, Stockfish 16, Offline engine analysis, Gemini API, GPL-3.0</span></div></div><div class="panel-links"><a class="btn btn-ink" href="https://thevee7.github.io/Chess-lens/" target="_blank" rel="noopener noreferrer">Try ChessLens<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a class="btn btn-outline" href="https://github.com/TheVee7/Chess-lens" target="_blank" rel="noopener noreferrer">GitHub repo<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a class="btn btn-outline" href="https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk" target="_blank" rel="noopener noreferrer">APK release<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a class="btn btn-outline" href="https://youtu.be/hi1pc6OsTMk" target="_blank" rel="noopener noreferrer">Demo video<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></div>
+          </div>
+        </aside>
+      </article>
+      <article class="slide-entry" id="story-4" data-slide="4" data-accent="plantables" aria-label="Plantables">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">Plantables</p>
+            <h2 class="slide-title">Careful work went unnoticed.</h2>
+            <p class="slide-body">I designed a score that counted effort.</p>
+            <div class="slide-actions"><a class="btn btn-ink js-open-panel" href="#panel-4" data-slide-idx="3" aria-expanded="false" aria-controls="panel-4">Know more</a></div>
+          </div>
+          <div class="slide-visual"><div class="slide-big-figure"><span class="big-number">10+</span><span class="big-number-caption">R&amp;D initiatives</span></div></div>
+        </div>
+        <aside class="know-panel" id="panel-4" role="dialog" aria-modal="true" aria-labelledby="panel-title-4" data-accent="plantables" aria-hidden="true">
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Know more</span>
+              <h3 class="panel-title" id="panel-title-4">Plantables</h3>
+            </div>
+            <button type="button" class="panel-close" aria-label="Close Plantables details"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>Close</span></button>
+          </div>
+          <div class="panel-body">
+            <div class="panel-stats"><div class="panel-stat"><span class="panel-stat-value">10+</span><span class="panel-stat-label">R&amp;D initiatives</span></div><div class="panel-stat"><span class="panel-stat-value">8,188</span><span class="panel-stat-label">kg CO2e</span></div><div class="panel-stat"><span class="panel-stat-value">1 yr</span><span class="panel-stat-label">Aug &#x27;24 – &#x27;25</span></div></div><div class="panel-visual-box" data-widget="plantables-switch">
+  <p class="visual-heading">How work is judged</p>
+  <p class="visual-label-note">Example only — no weights or scores shown.</p>
+  <div class="mode-switch" role="group" aria-label="Scoring view">
+    <button type="button" class="mode-btn" data-pl-mode="count" aria-pressed="true">Judged by count</button>
+    <button type="button" class="mode-btn" data-pl-mode="effort" aria-pressed="false">Judged by effort</button>
+  </div>
+  <svg class="visual-svg" viewBox="0 0 320 98" role="img" aria-label="Example comparing Worker A with 1,000 paper cuts and Worker B with 100 precise cuts">
+    <g class="js-pl-count">
+      <text x="2" y="18" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Worker A · 1,000 paper cuts</text>
+      <rect x="2" y="25" width="290" height="18" fill="#6A3FC4"/>
+      <text x="2" y="64" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Worker B · 100 precise cuts</text>
+      <rect x="2" y="71" width="29" height="18" fill="#6A3FC4"/>
+    </g>
+    <g class="js-pl-effort" style="display:none">
+      <text x="2" y="18" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Worker A · 1,000 paper cuts</text>
+      <rect x="2" y="25" width="96" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="50" y="37" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Effort</text>
+      <rect x="102" y="25" width="96" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="150" y="37" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Manager score</text>
+      <rect x="202" y="25" width="106" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="255" y="37" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Team lead score</text>
+
+      <text x="2" y="64" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Worker B · 100 precise cuts</text>
+      <rect x="2" y="71" width="96" height="18" fill="#6A3FC4" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="50" y="83" text-anchor="middle" font-size="9.5" fill="#FFFFFF" font-family="Inter, sans-serif">Precision + effort</text>
+      <rect x="102" y="71" width="96" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="150" y="83" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Manager score</text>
+      <rect x="202" y="71" width="106" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="255" y="83" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Team lead score</text>
+    </g>
+  </svg>
+  <div class="visual-readout js-pl-readout" aria-live="polite">
+    <p><strong>Judged by count (example): </strong>When judged by count alone, 1,000 paper cuts overshadow 100 precise cuts, so careful work goes unnoticed.</p>
+  </div>
+  <ul class="text-equiv js-sr-equiv">
+    <li><strong>Judged by count (example):</strong> When judged by count alone, 1,000 paper cuts overshadow 100 precise cuts, so careful work goes unnoticed.</li>
+    <li><strong>Judged by effort (example):</strong> Precision and effort now count, combined with manager and team lead scores. No weights or scores are shown here.</li>
+  </ul>
+  <script type="application/json" class="js-pl-data">{"count": {"label": "Judged by count (example)", "text": "When judged by count alone, 1,000 paper cuts overshadow 100 precise cuts, so careful work goes unnoticed."}, "effort": {"label": "Judged by effort (example)", "text": "Precision and effort now count, combined with manager and team lead scores. No weights or scores are shown here."}}</script>
+</div><div class="panel-narrative"><div class="narrative-item"><h4>Problem</h4><p>Workers were judged on volume, so careful work went unnoticed. Production was slow, with limited data and resources.</p></div><div class="narrative-item"><h4>What I did</h4><p>Designed an effort-based score combined with manager and team lead scores. Drafted SOPs, digital attendance, and recognition policies. Designed and 3D-printed moulds and built prototypes. Quantified 8,188 kg CO2e for one large event.</p></div><div class="narrative-item"><h4>What happened</h4><p>Delivered 10+ R&amp;D initiatives across material innovation, process optimisation, and sustainability analysis.</p></div></div><div class="panel-meta"><div class="meta-row"><span class="meta-label">Role</span><span class="meta-val">R&amp;D Intern · Plantables®, Agra</span></div><div class="meta-row"><span class="meta-label">Context</span><span class="meta-val">Sustainability startup funded by IIT Kanpur.</span></div><div class="meta-row"><span class="meta-label">Tools</span><span class="meta-val">R&amp;D, Operations, Analytics, SOPs, 3D Printing, Carbon Accounting</span></div></div><div class="panel-links"><a class="btn btn-outline" href="https://www.linkedin.com/company/plantables/" target="_blank" rel="noopener noreferrer">Plantables on LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></div>
+          </div>
+        </aside>
+      </article>
+      <article class="slide-entry" id="story-5" data-slide="5" data-accent="compost" aria-label="Compost360">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">Compost360</p>
+            <h2 class="slide-title">Is that compost real?</h2>
+            <p class="slide-body">I built a sensor device to check.</p>
+            <div class="slide-actions"><a class="btn btn-ink js-open-panel" href="#panel-5" data-slide-idx="4" aria-expanded="false" aria-controls="panel-5">Know more</a></div>
+          </div>
+          <div class="slide-visual"><div class="slide-photo-frame"><img class="slide-photo slide-photo--portrait" src="./assets/images/projects/compost360/compost360-device.jpg" alt="Compost360 sensor hardware device prototype held in hand" width="903" height="1200"></div></div>
+        </div>
+        <aside class="know-panel" id="panel-5" role="dialog" aria-modal="true" aria-labelledby="panel-title-5" data-accent="compost" aria-hidden="true">
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Know more</span>
+              <h3 class="panel-title" id="panel-title-5">Compost360</h3>
+            </div>
+            <button type="button" class="panel-close" aria-label="Close Compost360 details"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>Close</span></button>
+          </div>
+          <div class="panel-body">
+            <div class="panel-stats"><div class="panel-stat"><span class="panel-stat-value">2</span><span class="panel-stat-label">sensor types</span></div><div class="panel-stat"><span class="panel-stat-value">3rd Prize</span><span class="panel-stat-label">Anveshna</span></div><div class="panel-stat"><span class="panel-stat-value">Prototype</span><span class="panel-stat-label">not deployed</span></div></div><div class="panel-visual-box" data-widget="compost-chart">
+  <p class="visual-heading">Composting temperature pattern</p>
+  <p class="visual-label-note">Illustration, not measured data</p>
+  <div class="mode-switch" role="group" aria-label="Composting pattern view">
+    <button type="button" class="mode-btn" data-cp-mode="active" aria-pressed="true">Active composting</button>
+    <button type="button" class="mode-btn" data-cp-mode="flat" aria-pressed="false">No composting</button>
+  </div>
+  <svg class="visual-svg" viewBox="0 0 320 126" role="img" aria-label="Illustrative composting temperature curve across mesophilic, thermophilic, cooling, and maturation stages compared with a flat no-composting line">
+    <line x1="28" y1="12" x2="28" y2="104" stroke="#E3E4E8" stroke-width="1"/>
+    <line x1="28" y1="104" x2="310" y2="104" stroke="#E3E4E8" stroke-width="1"/>
+    <text x="14" y="60" text-anchor="middle" font-size="10" fill="#5C6370" font-family="Inter, sans-serif" transform="rotate(-90 14 60)">Temperature</text>
+    <text x="169" y="120" text-anchor="middle" font-size="10" fill="#5C6370" font-family="Inter, sans-serif">Time</text>
+
+    <g class="js-cp-active-curve">
+      <path d="M 32 90 C 56 88, 72 64, 92 42 C 110 22, 134 20, 158 24 C 186 28, 212 66, 240 82 C 262 92, 286 91, 306 91"
+            fill="none" stroke="#C2412D" stroke-width="2.5"/>
+      <g class="tl-seg" role="button" tabindex="0" data-cp-stage="mesophilic" aria-pressed="false" aria-label="Mesophilic stage">
+        <circle class="js-cp-dot" cx="68" cy="68" r="4.5" fill="#FFFFFF" stroke="#C2412D" stroke-width="2"/>
+      </g>
+      <g class="tl-seg" role="button" tabindex="0" data-cp-stage="thermophilic" aria-pressed="true" aria-label="Thermophilic stage">
+        <circle class="js-cp-dot" cx="136" cy="22" r="6" fill="#C2412D" stroke="#C2412D" stroke-width="2"/>
+      </g>
+      <g class="tl-seg" role="button" tabindex="0" data-cp-stage="cooling" aria-pressed="false" aria-label="Cooling stage">
+        <circle class="js-cp-dot" cx="212" cy="64" r="4.5" fill="#FFFFFF" stroke="#C2412D" stroke-width="2"/>
+      </g>
+      <g class="tl-seg" role="button" tabindex="0" data-cp-stage="maturation" aria-pressed="false" aria-label="Maturation stage">
+        <circle class="js-cp-dot" cx="282" cy="91" r="4.5" fill="#FFFFFF" stroke="#C2412D" stroke-width="2"/>
+      </g>
+    </g>
+
+    <g class="js-cp-flat-line" style="display:none">
+      <line x1="32" y1="90" x2="306" y2="90" stroke="#C2412D" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="169" y="80" text-anchor="middle" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">Flat line — no heat rise</text>
+    </g>
+  </svg>
+  <div class="compost-stages" role="group" aria-label="Composting stages"><button type="button" class="chip-btn" data-cp-stage="mesophilic" aria-pressed="false">Mesophilic</button><button type="button" class="chip-btn" data-cp-stage="thermophilic" aria-pressed="true">Thermophilic</button><button type="button" class="chip-btn" data-cp-stage="cooling" aria-pressed="false">Cooling</button><button type="button" class="chip-btn" data-cp-stage="maturation" aria-pressed="false">Maturation</button></div>
+  <div class="visual-readout js-cp-readout" aria-live="polite">
+    <p><strong>Thermophilic: </strong>High-heat active phase showing real microbial decomposition inside the pile.</p>
+  </div>
+  <ul class="text-equiv js-sr-equiv"><li><strong>Mesophilic:</strong> Early stage as microbes start breaking down waste and the pile begins warming.</li><li><strong>Thermophilic:</strong> High-heat active phase showing real microbial decomposition inside the pile.</li><li><strong>Cooling:</strong> Temperature drops back toward ambient as rapid breakdown slows.</li><li><strong>Maturation:</strong> Final curing stage where temperature settles and compost stabilises.</li><li><strong>No composting:</strong> A flat line near ambient with no heat rise signals little or no active composting.</li></ul>
+  <script type="application/json" class="js-cp-data">{"stages": {"mesophilic": {"label": "Mesophilic", "text": "Early stage as microbes start breaking down waste and the pile begins warming."}, "thermophilic": {"label": "Thermophilic", "text": "High-heat active phase showing real microbial decomposition inside the pile."}, "cooling": {"label": "Cooling", "text": "Temperature drops back toward ambient as rapid breakdown slows."}, "maturation": {"label": "Maturation", "text": "Final curing stage where temperature settles and compost stabilises."}}, "flat": "A flat line near ambient with no heat rise signals little or no active composting."}</script>
+</div><div class="panel-narrative"><div class="narrative-item"><h4>Problem</h4><p>Some bulk waste generators fake compost piles or hand waste to the city vehicle, and many honest ones don&#x27;t know how to compost well.</p></div><div class="narrative-item"><h4>What I did</h4><p>Built a device that fits existing composters using DS18B20 temperature and capacitive moisture sensors, a Python/Flask backend, and K-Nearest Neighbors to classify composting stages.</p></div><div class="narrative-item"><h4>What happened</h4><p>Collected data from real compost on the Dayalbagh campus and the system worked. Won 3rd Prize at Anveshna regional (30 Jan 2025). Nagar Nigam officers liked the pitch but were transferred before a field pilot — still a prototype.</p></div></div><div class="panel-meta"><div class="meta-row"><span class="meta-label">Mentor</span><span class="meta-val">Dr. Yogita Jain</span></div><div class="meta-row"><span class="meta-label">Sensors</span><span class="meta-val">DS18B20 temperature, capacitive moisture</span></div><div class="meta-row"><span class="meta-label">Tools</span><span class="meta-val">DS18B20, Capacitive Moisture Sensor, Python / Flask, K-Nearest Neighbors, Prototyping</span></div></div><div class="panel-links"><a class="btn btn-ink" href="https://github.com/TheVee7/Compost360" target="_blank" rel="noopener noreferrer">Compost360 on GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a class="btn btn-outline" href="./projects/compost360/">Case study page</a></div>
+          </div>
+        </aside>
+      </article>
+      <article class="slide-entry" id="story-6" data-slide="6" data-accent="curiouspi" aria-label="CuriousPi">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">CuriousPi</p>
+            <h2 class="slide-title">Good idea, hard to sell.</h2>
+            <p class="slide-body">So we changed who did the selling.</p>
+            <div class="slide-actions"><a class="btn btn-ink js-open-panel" href="#panel-6" data-slide-idx="5" aria-expanded="false" aria-controls="panel-6">Know more</a></div>
+          </div>
+          <div class="slide-visual"><div class="slide-photo-frame"><img class="slide-photo slide-photo--landscape" src="./assets/images/projects/curiouspi/curiouspi-website.jpg" alt="Laptop showing the CuriousPi Curiosity Sessions webpage" width="1400" height="1054"></div></div>
+        </div>
+        <aside class="know-panel" id="panel-6" role="dialog" aria-modal="true" aria-labelledby="panel-title-6" data-accent="curiouspi" aria-hidden="true">
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Know more</span>
+              <h3 class="panel-title" id="panel-title-6">CuriousPi</h3>
+            </div>
+            <button type="button" class="panel-close" aria-label="Close CuriousPi details"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>Close</span></button>
+          </div>
+          <div class="panel-body">
+            <div class="panel-stats"><div class="panel-stat"><span class="panel-stat-value">75+</span><span class="panel-stat-label">parents surveyed</span></div><div class="panel-stat"><span class="panel-stat-value">3</span><span class="panel-stat-label">students tried</span></div><div class="panel-stat"><span class="panel-stat-value">20+</span><span class="panel-stat-label">tutors listed</span></div></div><p class="stats-note">Separate facts, not a funnel.</p><div class="panel-visual-box" data-widget="stepper" data-accent-hex="#8A5A00">
+  <p class="visual-heading">From problem to pivot</p>
+  <svg class="visual-svg" viewBox="0 0 320 52" aria-hidden="true">
+    <line data-step-line="0" x1="32" y1="20" x2="117" y2="20" stroke="#E3E4E8" stroke-width="2"/><line data-step-line="1" x1="117" y1="20" x2="203" y2="20" stroke="#E3E4E8" stroke-width="2"/><line data-step-line="2" x1="203" y1="20" x2="288" y2="20" stroke="#E3E4E8" stroke-width="2"/>
+    <g data-step-node="0"><rect x="20" y="8" width="24" height="24" fill="#8A5A00" stroke="#8A5A00" stroke-width="2"/><text class="svg-step-num" x="32" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF" font-family="Inter, sans-serif">1</text><text x="32" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">Problem</text></g><g data-step-node="1"><rect x="105" y="8" width="24" height="24" fill="#FFFFFF" stroke="#E3E4E8" stroke-width="1.5"/><text class="svg-step-num" x="117" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5C6370" font-family="Inter, sans-serif">2</text><text x="117" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">Survey</text></g><g data-step-node="2"><rect x="191" y="8" width="24" height="24" fill="#FFFFFF" stroke="#E3E4E8" stroke-width="1.5"/><text class="svg-step-num" x="203" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5C6370" font-family="Inter, sans-serif">3</text><text x="203" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">Program</text></g><g data-step-node="3"><rect x="276" y="8" width="24" height="24" fill="#FFFFFF" stroke="#E3E4E8" stroke-width="1.5"/><text class="svg-step-num" x="288" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5C6370" font-family="Inter, sans-serif">4</text><text x="288" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">Pivot</text></g>
+  </svg>
+  <div class="stepper-controls" role="tablist" aria-label="CuriousPi stages"><button type="button" class="step-btn" role="tab" aria-selected="true" tabindex="0">Problem</button><button type="button" class="step-btn" role="tab" aria-selected="false" tabindex="-1">Survey</button><button type="button" class="step-btn" role="tab" aria-selected="false" tabindex="-1">Program</button><button type="button" class="step-btn" role="tab" aria-selected="false" tabindex="-1">Pivot</button></div>
+  <div class="step-panel js-step-panel" aria-live="polite">
+    <p><strong>Problem: </strong>Children seemed to be losing curiosity with early phone use.</p>
+  </div>
+  <ol class="text-equiv js-sr-equiv"><li><strong>Problem:</strong> Children seemed to be losing curiosity with early phone use.</li><li><strong>Survey:</strong> Google Form survey of 75+ parents (parent = customer, child = consumer).</li><li><strong>Program:</strong> Ran a 5-week Sunday-to-Sunday program with 3 students, designed with an education faculty professor. Their questions improved after week three (an early signal).</li><li><strong>Pivot:</strong> Pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors.</li></ol>
+  <script type="application/json" class="js-stepper-data">[{"label": "Problem", "text": "Children seemed to be losing curiosity with early phone use."}, {"label": "Survey", "text": "Google Form survey of 75+ parents (parent = customer, child = consumer)."}, {"label": "Program", "text": "Ran a 5-week Sunday-to-Sunday program with 3 students, designed with an education faculty professor. Their questions improved after week three (an early signal)."}, {"label": "Pivot", "text": "Pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors."}]</script>
+</div><div class="planned-note"><strong>Planned (not built): </strong>An AI bot, likely on WhatsApp, that answers questions and tracks how students' questions deepen.</div><div class="panel-narrative"><div class="narrative-item"><h4>Problem</h4><p>Children seemed to be losing curiosity with early phone use.</p></div><div class="narrative-item"><h4>What I did</h4><p>Led a team of 8 on this MBA dissertation project (Sep 2025 – paused; not counted in ~20 months). Designed the website, surveyed 75+ parents, ran the 5-week program, and built the tutor-finding platform.</p></div><div class="narrative-item"><h4>What happened</h4><p>3 students completed the program with an early signal after week three; the tutor platform peaked at 20+ tutors. Paused during the GradRight internship; restart planned on return to college.</p></div></div><div class="panel-meta"><div class="meta-row"><span class="meta-label">Role</span><span class="meta-val">Lead, MBA dissertation project (not counted in ~20 mo)</span></div><div class="meta-row"><span class="meta-label">Team</span><span class="meta-val">8 people</span></div><div class="meta-row"><span class="meta-label">Status</span><span class="meta-val">Paused (website currently closed)</span></div><div class="meta-row"><span class="meta-label">Tools</span><span class="meta-val">Product Management, User Research, Program Design, Team Leadership</span></div></div><div class="panel-links"><a class="btn btn-ink" href="https://www.linkedin.com/company/curiouspi/" target="_blank" rel="noopener noreferrer">CuriousPi on LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a class="btn btn-outline" href="./projects/curiouspi/">Case study page</a></div>
+          </div>
+        </aside>
+      </article>
+      <article class="slide-entry" id="story-7" data-slide="7" data-accent="neutral" aria-label="Recognition">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">Recognition</p>
+            <h2 class="slide-title">IIT Delhi case competition winner.</h2>
+            <p class="slide-body">Also Director&#x27;s Medal and Anveshna 3rd Prize.</p>
+            <div class="slide-actions"><a class="btn btn-ink js-open-panel" href="#panel-7" data-slide-idx="6" aria-expanded="false" aria-controls="panel-7">Know more</a></div>
+          </div>
+          <div class="slide-visual"><div class="slide-photo-frame"><img class="slide-photo slide-photo--portrait" src="./assets/images/iit-delhi-2026.jpg" alt="Varun Dev Sharma in front of the Indian Institute of Technology Delhi building" width="1053" height="1400"></div></div>
+        </div>
+        <aside class="know-panel" id="panel-7" role="dialog" aria-modal="true" aria-labelledby="panel-title-7" data-accent="neutral" aria-hidden="true">
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Know more</span>
+              <h3 class="panel-title" id="panel-title-7">Recognition</h3>
+            </div>
+            <button type="button" class="panel-close" aria-label="Close Recognition details"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>Close</span></button>
+          </div>
+          <div class="panel-body">
+            <div class="panel-stats"><div class="panel-stat"><span class="panel-stat-value">Rank 1</span><span class="panel-stat-label">IIT Delhi</span></div><div class="panel-stat"><span class="panel-stat-value">8.6/10</span><span class="panel-stat-label">Director&#x27;s Medal</span></div><div class="panel-stat"><span class="panel-stat-value">3rd</span><span class="panel-stat-label">Anveshna</span></div></div><div class="calls-section"><p class="calls-heading">Tap each for date and event</p><details class="call-row"><summary><span>Winner — SimXStrat case competition</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Mar 2026 · IIT Delhi (TRYST &#x27;26). Rank 1 in SimXStrat at IIT Delhi, solving a real business case and presenting strategy.</p></details><details class="call-row"><summary><span>Director&#x27;s Medal</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Apr 2026 · Dayalbagh Educational Institute (D.E.I.), Agra. Awarded for securing the highest grade points in B.Voc - Waste Management &amp; Water Sanitation (CGPA 8.6/10).</p></details><details class="call-row"><summary><span>3rd Prize — Anveshna regional</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">30 Jan 2025 · Agastya International Foundation &amp; Synopsys. 3rd Prize for Compost360. I mentored two school students who co-presented the project with us.</p></details><details class="call-row"><summary><span>Top 5 in batch — MBA</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">2025–2027 · Dayalbagh Educational Institute (D.E.I.), Agra. Top 5 in MBA General Management (8.9/10 GPA up to Module-1).</p></details><details class="call-row"><summary><span>National Finalist — Shri Ram Crisis Maina</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Mar 2026 · SRCC. Analysed the LPG crisis and government policy decisions in a crisis management competition at SRCC.</p></details><details class="call-row"><summary><span>2nd — Poster presentation on entrepreneurship</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Nov 2025 · AWE &amp; Dayalbagh Educational Institute. Presented a business concept in poster format and placed 2nd.</p></details><details class="call-row"><summary><span>Qualified — Cause 2025</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Apr 2025 · CMR University. Qualified among 8,000+ students from 13 countries.</p></details><details class="call-row"><summary><span>2nd — Intra-faculty English debate</span><svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></summary><p class="call-answer">Mar 2025 · Dayalbagh Educational Institute (D.E.I.). Placed 2nd in the intra-faculty English debate at D.E.I.</p></details></div><div class="panel-proof-grid"><figure class="panel-proof-fig"><img src="./assets/images/directors-medal-2026.jpg" alt="Varun Dev Sharma receiving the Director's Medal at D.E.I. 44th Convocation, 4 April 2026" width="1400" height="1000"><figcaption>Director's Medal · Apr 2026</figcaption></figure><figure class="panel-proof-fig"><img src="./assets/images/anveshna-2025.jpg" alt="Team and mentored school students holding the 3rd Prize cheque for Compost360 at Anveshna regional, amount blurred" width="1400" height="934"><figcaption>Anveshna 3rd Prize · 30 Jan 2025</figcaption></figure></div><div class="panel-meta"><div class="meta-row"><span class="meta-label">Volunteering</span><span class="meta-val">National Service Scheme (NSS), Muskurahat &amp; Rekart (Dec 2022 – Present)</span></div></div>
+          </div>
+        </aside>
+      </article>
+      <article class="slide-entry" id="story-8" data-slide="8" data-accent="neutral" aria-label="Let&#x27;s talk">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">Let&#x27;s talk</p>
+            <h2 class="slide-title">Let&#x27;s talk.</h2>
+            <p class="slide-body">varundevsharma.work@gmail.com</p>
+            <div class="slide-actions"><a class="btn btn-primary" href="mailto:varundevsharma.work@gmail.com">Email</a><a class="btn btn-outline" href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a><a class="text-link" href="./details/">View in detail</a></div>
+          </div>
+          <div class="slide-visual slide-visual--square"><div class="slide-photo-frame"><img class="slide-photo slide-photo--chess" src="./assets/images/profile-photo.jpg" alt="Portrait of Varun Dev Sharma" width="640" height="640"></div></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="deck-mobile-nav">
+      <button type="button" class="btn btn-outline" id="deck-mobile-prev">Back</button>
+      <span class="deck-mobile-hint" id="deck-mobile-hint">01 / 08</span>
+      <button type="button" class="btn btn-outline" id="deck-mobile-next">Next</button>
+    </div>
+
+    <div class="panel-backdrop" id="panel-backdrop" aria-hidden="true"></div>
+  </section>
+
   <script src="./js/app.js" defer></script>
 </body>
 </html>

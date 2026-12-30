@@ -1,432 +1,698 @@
-/* ==========================================================================
-   app.js — Clean Instagram Portfolio Controller
-   - 9-post pinned grid (direct links + popup view)
-   - Back button closes post / story / DM via pushState + popstate
-   - 4 unique nav destinations: Home, Search, Messages, Profile
-   - 3 tabs: Posts, Experience, About
-   - Zero fake counts, badges, stickers, or cartoon SVGs
-   ========================================================================== */
-
+/* Story Deck & Know More Panel — vanilla JS, zero dependencies.
+   All slide and panel text lives in index.html and works without JS. */
 (function () {
   "use strict";
 
-  const SEEN_KEY = "portfolio_seen_stories_v2";
+  var body = document.body;
+  var deck = document.getElementById("story-deck");
+  if (!deck) return;
 
-  const state = {
-    data: null,
-    activeTab: "posts",
-    activePostIndex: -1,
-    seenDecks: new Set(),
-    toastTimer: null
+  var slides = Array.prototype.slice.call(deck.querySelectorAll(".slide-entry"));
+  var total = slides.length;
+  if (!total) return;
+
+  var progressButtons = Array.prototype.slice.call(deck.querySelectorAll(".progress-seg"));
+  var counterEl = document.getElementById("deck-counter");
+  var mobileHintEl = document.getElementById("deck-mobile-hint");
+  var prevBtn = document.getElementById("deck-prev-btn");
+  var nextBtn = document.getElementById("deck-next-btn");
+  var mobilePrevBtn = document.getElementById("deck-mobile-prev");
+  var mobileNextBtn = document.getElementById("deck-mobile-next");
+  var tapPrev = document.getElementById("deck-tap-prev");
+  var tapNext = document.getElementById("deck-tap-next");
+  var backdrop = document.getElementById("panel-backdrop");
+  var liveRegion = document.getElementById("deck-live");
+  var startBtn = document.getElementById("btn-start-story");
+
+  var state = {
+    view: "home", // "home" | "deck"
+    index: 0,     // 0-based slide index
+    panelOpen: false,
+    lastTrigger: null
   };
 
-  function showToast(msg) {
-    const el = document.getElementById("toast");
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function parseHash() {
+    var h = (window.location.hash || "").replace(/^#/, "");
+    var match = /^story\/(\d+)(\/more)?$/.exec(h);
+    if (match) {
+      var n = parseInt(match[1], 10);
+      if (n >= 1 && n <= total) {
+        return { view: "deck", index: n - 1, panelOpen: Boolean(match[2]) };
+      }
+    }
+    return { view: "home", index: 0, panelOpen: false };
+  }
+
+  function setHash(targetHash, replace) {
+    if (window.location.hash === targetHash || (targetHash === "" && !window.location.hash)) return;
+    var url = window.location.pathname + window.location.search + targetHash;
+    if (replace && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", url);
+    } else if (window.history && window.history.pushState) {
+      window.history.pushState(null, "", url);
+    } else {
+      window.location.hash = targetHash;
+    }
+  }
+
+  function announce(msg) {
+    if (!liveRegion) return;
+    liveRegion.textContent = "";
+    window.setTimeout(function () {
+      liveRegion.textContent = msg;
+    }, 10);
+  }
+
+  function render(prevIndex, shouldFocus) {
+    var isDeck = state.view === "deck";
+    body.classList.toggle("is-home-view", !isDeck);
+    body.classList.toggle("is-deck-view", isDeck);
+
+    var homeScreen = document.getElementById("home");
+    if (homeScreen) {
+      homeScreen.setAttribute("aria-hidden", isDeck ? "true" : "false");
+    }
+    deck.setAttribute("aria-hidden", isDeck ? "false" : "true");
+
+    var activeSlide = slides[state.index];
+    var accent = activeSlide ? activeSlide.getAttribute("data-accent") || "neutral" : "neutral";
+    deck.setAttribute("data-accent", accent);
+
+    slides.forEach(function (slide, idx) {
+      var active = isDeck && idx === state.index;
+      slide.classList.toggle("is-active", active);
+      slide.classList.toggle("is-before", idx < state.index);
+      slide.classList.toggle("is-after", idx > state.index);
+      slide.classList.toggle("is-panel-open", active && state.panelOpen);
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+
+      var panel = slide.querySelector(".know-panel");
+      if (panel) {
+        panel.setAttribute("aria-hidden", active && state.panelOpen ? "false" : "true");
+      }
+      var openBtn = slide.querySelector(".js-open-panel");
+      if (openBtn) {
+        openBtn.setAttribute("aria-expanded", active && state.panelOpen ? "true" : "false");
+      }
+    });
+
+    if (backdrop) {
+      backdrop.classList.toggle("is-open", isDeck && state.panelOpen);
+      backdrop.setAttribute("aria-hidden", isDeck && state.panelOpen ? "false" : "true");
+    }
+
+    progressButtons.forEach(function (btn, idx) {
+      btn.classList.toggle("is-active", idx === state.index);
+      btn.classList.toggle("is-done", idx < state.index);
+      btn.setAttribute("aria-current", idx === state.index ? "step" : "false");
+    });
+
+    var label = pad2(state.index + 1) + " / " + pad2(total);
+    if (counterEl) counterEl.textContent = label;
+    if (mobileHintEl) mobileHintEl.textContent = label;
+
+    var atStart = state.index === 0;
+    var atEnd = state.index === total - 1;
+    if (prevBtn) prevBtn.disabled = atStart;
+    if (nextBtn) nextBtn.disabled = atEnd;
+    if (mobilePrevBtn) mobilePrevBtn.disabled = atStart;
+    if (mobileNextBtn) mobileNextBtn.disabled = atEnd;
+    if (tapPrev) tapPrev.disabled = atStart;
+    if (tapNext) tapNext.disabled = atEnd;
+
+    if (isDeck && activeSlide) {
+      var titleEl = activeSlide.querySelector(".slide-title");
+      var chapterEl = activeSlide.querySelector(".slide-chapter");
+      var titleText = (chapterEl ? chapterEl.textContent + ": " : "") + (titleEl ? titleEl.textContent : "");
+      if (state.panelOpen) {
+        announce("Opened details for " + titleText);
+        if (shouldFocus) {
+          var closePanelBtn = activeSlide.querySelector(".panel-close");
+          if (closePanelBtn) closePanelBtn.focus();
+        }
+      } else {
+        if (prevIndex !== state.index || shouldFocus) {
+          announce("Slide " + (state.index + 1) + " of " + total + ". " + titleText);
+        }
+        if (shouldFocus && state.lastTrigger) {
+          state.lastTrigger.focus();
+          state.lastTrigger = null;
+        }
+      }
+    } else if (!isDeck && shouldFocus && startBtn) {
+      startBtn.focus();
+    }
+  }
+
+  function applyRoute(next, options) {
+    options = options || {};
+    var prevIndex = state.index;
+    var wasDeck = state.view === "deck";
+    var wasPanel = state.panelOpen;
+    state.view = next.view;
+    state.index = next.index;
+    state.panelOpen = next.view === "deck" && next.panelOpen;
+
+    var targetHash = next.view === "deck"
+      ? "#story/" + (state.index + 1) + (state.panelOpen ? "/more" : "")
+      : "";
+
+    if (options.updateHash !== false) {
+      setHash(targetHash, Boolean(options.replace));
+    }
+
+    var shouldFocus = Boolean(options.focus) || (wasPanel && !state.panelOpen) || (!wasPanel && state.panelOpen) || (wasDeck && ! (state.view === "deck"));
+    render(prevIndex, shouldFocus);
+  }
+
+  function goHome() {
+    state.lastTrigger = null;
+    applyRoute({ view: "home", index: 0, panelOpen: false }, { focus: true });
+  }
+
+  function goSlide(idx) {
+    var clamped = Math.max(0, Math.min(total - 1, idx));
+    if (state.view === "deck" && state.index === clamped && !state.panelOpen) return;
+    applyRoute({ view: "deck", index: clamped, panelOpen: false });
+  }
+
+  function openPanel(triggerEl) {
+    if (triggerEl) state.lastTrigger = triggerEl;
+    applyRoute({ view: "deck", index: state.index, panelOpen: true }, { focus: true });
+  }
+
+  function closePanel() {
+    if (!state.panelOpen) return;
+    applyRoute({ view: "deck", index: state.index, panelOpen: false }, { focus: true });
+  }
+
+  // Click bindings
+  if (startBtn) {
+    startBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      goSlide(0);
+    });
+  }
+
+  var closeDeckBtn = document.getElementById("deck-close-btn");
+  if (closeDeckBtn) {
+    closeDeckBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      goHome();
+    });
+  }
+
+  [prevBtn, mobilePrevBtn, tapPrev].forEach(function (el) {
     if (!el) return;
-    el.textContent = msg;
-    el.hidden = false;
-    window.clearTimeout(state.toastTimer);
-    state.toastTimer = window.setTimeout(() => {
-      el.hidden = true;
-    }, 2200);
-  }
+    el.addEventListener("click", function () {
+      if (!state.panelOpen) goSlide(state.index - 1);
+    });
+  });
 
-  function restoreTabHash() {
-    if (history.replaceState) {
-      history.replaceState(null, "", "#tab/" + state.activeTab);
-    }
-  }
+  [nextBtn, mobileNextBtn, tapNext].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("click", function () {
+      if (!state.panelOpen) goSlide(state.index + 1);
+    });
+  });
 
-  function setActiveNav(key) {
-    document.querySelectorAll(".snav-btn, .mnav-btn").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.nav === key);
+  progressButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var idx = parseInt(btn.getAttribute("data-go"), 10);
+      if (!isNaN(idx)) goSlide(idx);
+    });
+  });
+
+  deck.querySelectorAll(".js-open-panel").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var sIdx = parseInt(btn.getAttribute("data-slide-idx"), 10);
+      if (!isNaN(sIdx)) state.index = sIdx;
+      openPanel(btn);
+    });
+  });
+
+  deck.querySelectorAll(".panel-close").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      closePanel();
+    });
+  });
+
+  if (backdrop) {
+    backdrop.addEventListener("click", function () {
+      closePanel();
     });
   }
 
-  function switchTab(tabName, updateHash = true) {
-    const valid = ["posts", "experience", "about"];
-    const target = valid.includes(tabName) ? tabName : "posts";
-    state.activeTab = target;
+  // Keyboard navigation
+  document.addEventListener("keydown", function (e) {
+    if (state.view !== "deck") return;
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      const active = btn.dataset.tab === target;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-
-    document.querySelectorAll(".tab-panel").forEach((panel) => {
-      const active = panel.id === "panel-" + target;
-      panel.classList.toggle("is-active", active);
-    });
-
-    setActiveNav(target === "about" ? "profile" : "home");
-    if (updateHash && history.replaceState) {
-      history.replaceState(null, "", "#tab/" + target);
-    }
-  }
-
-  function toggleSearchDrawer(forceOpen) {
-    const drawer = document.getElementById("search-drawer");
-    const btn = document.getElementById("sidebar-search-btn");
-    const input = document.getElementById("ig-search-input");
-    if (!drawer) return;
-    const willOpen = typeof forceOpen === "boolean" ? forceOpen : drawer.hidden;
-    drawer.hidden = !willOpen;
-    document.body.classList.toggle("search-open", willOpen);
-    if (btn) btn.setAttribute("aria-expanded", String(willOpen));
-    if (willOpen && input) {
-      window.setTimeout(() => input.focus({ preventScroll: true }), 40);
-    }
-  }
-
-  /* ---------------------- Post View Modal ---------------------- */
-  function renderPostModal() {
-    const post = state.data.posts[state.activePostIndex];
-    if (!post) return;
-    const esc = window.PortfolioData.escapeHtml;
-
-    const imgEl = document.getElementById("post-modal-img");
-    const solidEl = document.getElementById("post-modal-solid");
-    if (post.modalImage) {
-      imgEl.src = post.modalImage;
-      imgEl.alt = post.title;
-      imgEl.hidden = false;
-      solidEl.hidden = true;
-    } else {
-      imgEl.hidden = true;
-      solidEl.hidden = false;
-      solidEl.style.background = post.color || "#1F4FD8";
-      document.getElementById("post-modal-solid-title").textContent = post.title;
-      document.getElementById("post-modal-solid-problem").textContent = post.problemLine;
-    }
-
-    document.getElementById("post-modal-subtitle").textContent = post.subtitle || "";
-    document.getElementById("post-modal-title").textContent = post.title;
-
-    // Caption order: one-line summary, Problem, What I did, Result, allowed story link, links.
-    const parts = [];
-    if (post.summary) parts.push("<p>" + esc(post.summary) + "</p>");
-    if (post.problem) parts.push("<p><strong>Problem</strong><br>" + esc(post.problem) + "</p>");
-    if (Array.isArray(post.whatIDid) && post.whatIDid.length) {
-      parts.push("<p><strong>What I did</strong></p>");
-      if (post.whatIDid.length === 1) {
-        parts.push("<p>" + esc(post.whatIDid[0]) + "</p>");
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (state.panelOpen) {
+        closePanel();
       } else {
-        parts.push('<ul class="cap-list">' + post.whatIDid.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>");
+        goHome();
       }
-    }
-    if (Array.isArray(post.result) && post.result.length) {
-      parts.push("<p><strong>Result</strong></p>");
-      if (post.result.length === 1) {
-        parts.push("<p>" + esc(post.result[0]) + "</p>");
-      } else {
-        parts.push('<ul class="cap-list">' + post.result.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>");
-      }
-    }
-    if (Array.isArray(post.planned) && post.planned.length) {
-      parts.push("<p><strong>Planned (not built)</strong><br>" + esc(post.planned.join(" ")) + "</p>");
-    }
-    if (post.storyNote) {
-      parts.push("<p>" + esc(post.storyNote) + "</p>");
-    }
-
-    const links = [];
-    (Array.isArray(post.links) ? post.links : []).forEach((pl) => {
-      const url = window.PortfolioData.safeUrl(pl.url);
-      if (url) {
-        links.push('<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(pl.label) + "</a>");
-      }
-    });
-    if (links.length) {
-      parts.push("<p><strong>Links</strong><br>" + links.join(" · ") + "</p>");
-    }
-
-    document.getElementById("post-modal-caption").innerHTML = parts.join("");
-
-    const csLink = document.getElementById("post-case-study-link");
-    if (post.caseStudy) {
-      csLink.href = post.caseStudy;
-      csLink.hidden = false;
-    } else {
-      csLink.hidden = true;
-    }
-
-    document.getElementById("post-message-btn").dataset.conv = post.conversationId || "conv-about";
-  }
-
-  function openPostModal(index, pushHistory = true) {
-    if (index < 0 || index >= state.data.posts.length) return;
-    state.activePostIndex = index;
-    const post = state.data.posts[index];
-
-    document.getElementById("post-modal").hidden = false;
-    document.body.classList.add("modal-open");
-    renderPostModal();
-
-    if (pushHistory && history.pushState) {
-      history.pushState({ modal: "post", id: post.id }, "", "#post/" + encodeURIComponent(post.id));
-    }
-  }
-
-  function closePostModal(fromPopState = false) {
-    const modal = document.getElementById("post-modal");
-    if (modal.hidden) return;
-    modal.hidden = true;
-    document.body.classList.remove("modal-open");
-    if (!fromPopState) restoreTabHash();
-  }
-
-  function navigatePost(step) {
-    const total = state.data.posts.length;
-    state.activePostIndex = (state.activePostIndex + step + total) % total;
-    const post = state.data.posts[state.activePostIndex];
-    renderPostModal();
-    if (history.replaceState) {
-      history.replaceState({ modal: "post", id: post.id }, "", "#post/" + encodeURIComponent(post.id));
-    }
-  }
-
-  /* ---------------------- Bind DOM Interactions ---------------------- */
-  function bindPostsGrid() {
-    document.querySelectorAll("#posts-grid .post-tile").forEach((tile) => {
-      tile.addEventListener("click", (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        event.preventDefault();
-        const postId = tile.dataset.postId;
-        const idx = state.data.posts.findIndex((p) => p.id === postId);
-        if (idx >= 0) openPostModal(idx, true);
-      });
-    });
-  }
-
-  function bindHighlights() {
-    document.querySelectorAll("#highlights-track .highlight-btn").forEach((btn) => {
-      const deckId = btn.dataset.deckId;
-      if (state.seenDecks.has(deckId)) btn.classList.add("is-seen");
-      btn.addEventListener("click", (event) => {
-        event.preventDefault();
-        window.PortfolioStories.open(deckId);
-      });
-    });
-
-    const avatarBtn = document.getElementById("avatar-story-btn");
-    if (avatarBtn) {
-      avatarBtn.addEventListener("click", () => window.PortfolioStories.open("about"));
-    }
-  }
-
-  function bindSearch() {
-    const input = document.getElementById("ig-search-input");
-    const resultsEl = document.getElementById("ig-search-results");
-    const closeBtn = document.getElementById("search-drawer-close");
-    if (!input || !resultsEl) return;
-    const esc = window.PortfolioData.escapeHtml;
-    const defaultHint = '<p class="search-hint">Try: GradRight, CuriousPi, Compost360, Chess Lens, SQL.</p>';
-
-    const index = [];
-    state.data.posts.forEach((p, idx) => {
-      index.push({
-        title: p.title,
-        sub: p.problemLine || p.subtitle,
-        keys: [p.title, p.problemLine, p.summary, p.problem].concat(p.whatIDid || []).join(" ").toLowerCase(),
-        run: () => openPostModal(idx, true)
-      });
-    });
-    (state.data.experience.items || []).forEach((e) => {
-      index.push({
-        title: e.displayTitle || (e.role + " — " + e.organization),
-        sub: "Experience",
-        keys: [e.displayTitle || "", e.role, e.organization, e.headline || "", e.summary, e.problem || ""].concat(e.highlights || []).join(" ").toLowerCase(),
-        run: () => switchTab("experience")
-      });
-    });
-    (state.data.skills.groups || []).forEach((g) => {
-      (g.items || []).forEach((sk) => {
-        index.push({
-          title: sk,
-          sub: "Skill · " + g.name,
-          keys: (sk + " " + g.name).toLowerCase(),
-          run: () => switchTab("about")
-        });
-      });
-    });
-    (state.data.competitions.items || []).forEach((c) => {
-      index.push({
-        title: c.name,
-        sub: c.placement + " · " + c.organizer,
-        keys: [c.name, c.placement, c.organizer].join(" ").toLowerCase(),
-        run: () => switchTab("about")
-      });
-    });
-
-    if (closeBtn) closeBtn.addEventListener("click", () => toggleSearchDrawer(false));
-
-    input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      if (!q) {
-        resultsEl.innerHTML = defaultHint;
-        return;
-      }
-      const matches = index.filter((item) => item.keys.includes(q)).slice(0, 10);
-      resultsEl.innerHTML = "";
-      if (!matches.length) {
-        resultsEl.innerHTML = '<p class="search-empty">No results for "' + esc(input.value.trim()) + '".</p>';
-        return;
-      }
-      matches.forEach((m) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "search-result-item";
-        btn.innerHTML = "<strong>" + esc(m.title) + "</strong><span>" + esc(m.sub) + "</span>";
-        btn.addEventListener("click", () => {
-          toggleSearchDrawer(false);
-          input.value = "";
-          resultsEl.innerHTML = defaultHint;
-          m.run();
-        });
-        resultsEl.appendChild(btn);
-      });
-    });
-  }
-
-  function handleNav(action) {
-    if (action !== "search") toggleSearchDrawer(false);
-    if (action === "home") {
-      switchTab("posts");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (action === "search") {
-      toggleSearchDrawer();
-    } else if (action === "messages") {
-      window.PortfolioMessages.openInbox();
-    } else if (action === "profile") {
-      switchTab("about");
-      document.querySelector(".tabs-section").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
-  function handleHashRoute(fromPopState = false) {
-    const raw = (window.location.hash || "").replace(/^#/, "");
-    const parts = raw.split("/");
-    const kind = parts[0];
-    const id = decodeURIComponent(parts.slice(1).join("/") || "");
-
-    if (kind === "post" && id) {
-      const idx = state.data.posts.findIndex((p) => p.id === id);
-      if (idx >= 0) openPostModal(idx, false);
-      return;
-    }
-    if (kind === "story" && id) {
-      window.PortfolioStories.open(id);
-      return;
-    }
-    if (kind === "dm") {
-      if (id) window.PortfolioMessages.openThread(id);
-      else window.PortfolioMessages.openInbox();
       return;
     }
 
-    // Close open overlays on Back button
-    closePostModal(fromPopState);
-    window.PortfolioStories.close(fromPopState);
-    window.PortfolioMessages.close(fromPopState);
+    if (state.panelOpen) return;
 
-    if (kind === "tab" && id) {
-      switchTab(id, false);
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goSlide(state.index + 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goSlide(state.index - 1);
     }
+  });
+
+  // Swipe support on the slide stage (ignored when panel is open)
+  var stage = document.getElementById("deck-stage");
+  if (stage) {
+    var touchStartX = 0;
+    var touchStartY = 0;
+    var tracking = false;
+
+    stage.addEventListener("touchstart", function (e) {
+      if (state.view !== "deck" || state.panelOpen) return;
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+
+    stage.addEventListener("touchend", function (e) {
+      if (!tracking || state.view !== "deck" || state.panelOpen) return;
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - touchStartX;
+      var dy = t.clientY - touchStartY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goSlide(state.index + 1);
+        else goSlide(state.index - 1);
+      }
+    }, { passive: true });
   }
 
-  async function bootstrap() {
-    state.seenDecks = new Set(window.PortfolioData.readStorage(SEEN_KEY, []));
+  // History navigation
+  window.addEventListener("hashchange", function () {
+    applyRoute(parseHash(), { updateHash: false });
+  });
+
+  // ========================================================================
+  // Interactive Visual 1: Timeline bar (Who I am)
+  // ========================================================================
+  function initTimeline() {
+    var root = document.querySelector("[data-widget='timeline']");
+    if (!root) return;
+    var readout = root.querySelector(".js-tl-readout");
+    var dataScript = root.querySelector(".js-tl-data");
+    if (!readout || !dataScript) return;
+
+    var items;
     try {
-      const data = await window.PortfolioData.loadAll();
-      state.data = data;
+      items = JSON.parse(dataScript.textContent);
+    } catch (err) {
+      return;
+    }
 
-      window.PortfolioMessages.init({
-        threads: data.threads,
-        threadsById: data.threadsById,
-        onCloseHash: restoreTabHash
+    var triggers = Array.prototype.slice.call(root.querySelectorAll("[data-tl-id]"));
+
+    function select(id) {
+      var info = items[id];
+      if (!info) return;
+      triggers.forEach(function (el) {
+        var active = el.getAttribute("data-tl-id") === id;
+        el.setAttribute("aria-pressed", active ? "true" : "false");
+        el.classList.toggle("is-selected", active);
+        var rect = el.querySelector(".tl-seg-bar");
+        if (rect) {
+          var isDashed = el.getAttribute("data-tl-kind") === "paused";
+          if (active) {
+            rect.setAttribute("fill", isDashed ? "#8A5A00" : "#14161A");
+            rect.setAttribute("stroke", isDashed ? "#8A5A00" : "#14161A");
+          } else {
+            rect.setAttribute("fill", isDashed ? "#FFFFFF" : "#5C6370");
+            rect.setAttribute("stroke", isDashed ? "#8A5A00" : "#FAFAF8");
+          }
+        }
       });
+      readout.innerHTML = "";
+      var p1 = document.createElement("p");
+      var strong = document.createElement("strong");
+      strong.textContent = info.line1;
+      p1.appendChild(strong);
+      var p2 = document.createElement("p");
+      p2.textContent = info.line2;
+      readout.appendChild(p1);
+      readout.appendChild(p2);
+    }
 
-      window.PortfolioStories.init({
-        decks: data.decks,
-        onSeenDeck: (deckId) => {
-          state.seenDecks.add(deckId);
-          window.PortfolioData.writeStorage(SEEN_KEY, Array.from(state.seenDecks));
-          const btn = document.querySelector('.highlight-btn[data-deck-id="' + deckId + '"]');
-          if (btn) btn.classList.add("is-seen");
-        },
-        onOpenDm: (dmId) => {
-          window.PortfolioMessages.openThread(dmId);
-        },
-        onCloseHash: restoreTabHash
+    triggers.forEach(function (el) {
+      var id = el.getAttribute("data-tl-id");
+      el.addEventListener("click", function () { select(id); });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          select(id);
+        }
       });
+    });
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+    // Default active segment
+    select("gradright");
+  }
 
-      document.querySelectorAll("[data-nav]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          if (btn.tagName === "A") e.preventDefault();
-          handleNav(btn.dataset.nav);
+  // ========================================================================
+  // Interactive Visual 2: Stepper (GradRight, and reused for CuriousPi)
+  // ========================================================================
+  function initSteppers() {
+    document.querySelectorAll("[data-widget='stepper']").forEach(function (root) {
+      var dataScript = root.querySelector(".js-stepper-data");
+      var panelEl = root.querySelector(".js-step-panel");
+      if (!dataScript || !panelEl) return;
+
+      var steps;
+      try {
+        steps = JSON.parse(dataScript.textContent);
+      } catch (err) {
+        return;
+      }
+
+      var btns = Array.prototype.slice.call(root.querySelectorAll(".step-btn"));
+      var nodes = Array.prototype.slice.call(root.querySelectorAll("[data-step-node]"));
+      var lines = Array.prototype.slice.call(root.querySelectorAll("[data-step-line]"));
+      var accent = root.getAttribute("data-accent-hex") || "#1F4FD8";
+
+      function select(idx) {
+        var step = steps[idx];
+        if (!step) return;
+        btns.forEach(function (b, i) {
+          b.setAttribute("aria-selected", i === idx ? "true" : "false");
+          b.setAttribute("tabindex", i === idx ? "0" : "-1");
+        });
+        nodes.forEach(function (n, i) {
+          var circle = n.querySelector("circle, rect");
+          var text = n.querySelector(".svg-step-num");
+          if (circle) {
+            if (i <= idx) {
+              circle.setAttribute("fill", i === idx ? accent : "#FFFFFF");
+              circle.setAttribute("stroke", accent);
+              circle.setAttribute("stroke-width", "2");
+            } else {
+              circle.setAttribute("fill", "#FFFFFF");
+              circle.setAttribute("stroke", "#E3E4E8");
+              circle.setAttribute("stroke-width", "1.5");
+            }
+          }
+          if (text) {
+            text.setAttribute("fill", i === idx ? "#FFFFFF" : (i < idx ? accent : "#5C6370"));
+          }
+        });
+        lines.forEach(function (l, i) {
+          l.setAttribute("stroke", i < idx ? accent : "#E3E4E8");
+        });
+
+        panelEl.innerHTML = "";
+        var p = document.createElement("p");
+        var strong = document.createElement("strong");
+        strong.textContent = step.label + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(step.text));
+        panelEl.appendChild(p);
+      }
+
+      btns.forEach(function (b, idx) {
+        b.addEventListener("click", function () { select(idx); });
+        b.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            var next = (idx + 1) % btns.length;
+            select(next);
+            btns[next].focus();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            var prev = (idx - 1 + btns.length) % btns.length;
+            select(prev);
+            btns[prev].focus();
+          }
         });
       });
 
-      ["btn-open-dm", "btn-open-dm-mobile"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("click", () => window.PortfolioMessages.openInbox());
-      });
-
-      document.getElementById("post-close-btn").addEventListener("click", () => closePostModal());
-      document.getElementById("post-prev-btn").addEventListener("click", () => navigatePost(-1));
-      document.getElementById("post-next-btn").addEventListener("click", () => navigatePost(1));
-      document.getElementById("post-modal").addEventListener("click", (e) => {
-        if (e.target === e.currentTarget) closePostModal();
-      });
-
-      document.getElementById("post-copy-link-btn").addEventListener("click", () => {
-        const url = window.location.href;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(
-            () => showToast("Post link copied"),
-            () => showToast("Link ready in address bar")
-          );
-        } else {
-          showToast("Link ready in address bar");
-        }
-      });
-
-      document.getElementById("post-message-btn").addEventListener("click", (e) => {
-        const convId = e.currentTarget.dataset.conv || "conv-about";
-        closePostModal(true);
-        window.PortfolioMessages.openThread(convId);
-      });
-
-      document.addEventListener("keydown", (e) => {
-        const postModal = document.getElementById("post-modal");
-        if (!postModal.hidden) {
-          if (e.key === "Escape") closePostModal();
-          else if (e.key === "ArrowLeft") navigatePost(-1);
-          else if (e.key === "ArrowRight") navigatePost(1);
-        } else if (e.key === "Escape" && document.body.classList.contains("search-open")) {
-          toggleSearchDrawer(false);
-        }
-      });
-
-      window.addEventListener("popstate", () => handleHashRoute(true));
-
-      bindPostsGrid();
-      bindHighlights();
-      bindSearch();
-      handleHashRoute(false);
-    } catch (error) {
-      const banner = document.getElementById("error-banner");
-      if (banner) {
-        banner.hidden = false;
-        banner.textContent = "Interactive modals need HTTP preview; all portfolio text is still readable below.";
-      }
-    }
+      select(0);
+    });
   }
 
-  document.addEventListener("DOMContentLoaded", bootstrap);
+  // ========================================================================
+  // Interactive Visual 3: Chess Lens key switch
+  // ========================================================================
+  function initChessSwitch() {
+    var root = document.querySelector("[data-widget='chess-switch']");
+    if (!root) return;
+
+    var btns = Array.prototype.slice.call(root.querySelectorAll("[data-mode]"));
+    var box = root.querySelector(".js-chess-node");
+    var titleTxt = root.querySelector(".js-chess-node-title");
+    var subTxt = root.querySelector(".js-chess-node-sub");
+    var detailEl = root.querySelector(".js-chess-detail");
+    var dataScript = root.querySelector(".js-chess-data");
+    if (!detailEl || !dataScript) return;
+
+    var modes;
+    try {
+      modes = JSON.parse(dataScript.textContent);
+    } catch (err) {
+      return;
+    }
+
+    function select(mode) {
+      var info = modes[mode];
+      if (!info) return;
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
+      });
+      if (box && titleTxt && subTxt) {
+        if (mode === "key") {
+          box.setAttribute("fill", "#00796B");
+          box.setAttribute("stroke", "#00796B");
+          titleTxt.setAttribute("fill", "#FFFFFF");
+          subTxt.setAttribute("fill", "#FFFFFF");
+        } else {
+          box.setAttribute("fill", "#FFFFFF");
+          box.setAttribute("stroke", "#00796B");
+          titleTxt.setAttribute("fill", "#14161A");
+          subTxt.setAttribute("fill", "#5C6370");
+        }
+        titleTxt.textContent = info.nodeTitle;
+        subTxt.textContent = info.nodeSub;
+      }
+
+      detailEl.innerHTML = "";
+      info.rows.forEach(function (row) {
+        var div = document.createElement("div");
+        div.className = "mode-detail-row";
+        var s = document.createElement("strong");
+        s.textContent = row.label + ": ";
+        var sp = document.createElement("span");
+        sp.textContent = row.text;
+        div.appendChild(s);
+        div.appendChild(sp);
+        detailEl.appendChild(div);
+      });
+    }
+
+    btns.forEach(function (b, idx) {
+      b.addEventListener("click", function () {
+        select(b.getAttribute("data-mode"));
+      });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = (idx + 1) % btns.length;
+          select(btns[next].getAttribute("data-mode"));
+          btns[next].focus();
+        }
+      });
+    });
+
+    select("nokey");
+  }
+
+  // ========================================================================
+  // Interactive Visual 4: Plantables count vs effort switch
+  // ========================================================================
+  function initPlantablesSwitch() {
+    var root = document.querySelector("[data-widget='plantables-switch']");
+    if (!root) return;
+
+    var btns = Array.prototype.slice.call(root.querySelectorAll("[data-pl-mode]"));
+    var viewCount = root.querySelector(".js-pl-count");
+    var viewEffort = root.querySelector(".js-pl-effort");
+    var readout = root.querySelector(".js-pl-readout");
+    var dataScript = root.querySelector(".js-pl-data");
+    if (!readout || !dataScript) return;
+
+    var modes;
+    try {
+      modes = JSON.parse(dataScript.textContent);
+    } catch (err) {
+      return;
+    }
+
+    function select(mode) {
+      var info = modes[mode];
+      if (!info) return;
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-pl-mode") === mode ? "true" : "false");
+      });
+      if (viewCount) viewCount.setAttribute("style", mode === "count" ? "" : "display:none");
+      if (viewEffort) viewEffort.setAttribute("style", mode === "effort" ? "" : "display:none");
+      readout.innerHTML = "";
+      var p = document.createElement("p");
+      var s = document.createElement("strong");
+      s.textContent = info.label + ": ";
+      p.appendChild(s);
+      p.appendChild(document.createTextNode(info.text));
+      readout.appendChild(p);
+    }
+
+    btns.forEach(function (b, idx) {
+      b.addEventListener("click", function () {
+        select(b.getAttribute("data-pl-mode"));
+      });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = (idx + 1) % btns.length;
+          select(btns[next].getAttribute("data-pl-mode"));
+          btns[next].focus();
+        }
+      });
+    });
+
+    select("count");
+  }
+
+  // ========================================================================
+  // Interactive Visual 5: Compost360 curve + flat line switch
+  // ========================================================================
+  function initCompostChart() {
+    var root = document.querySelector("[data-widget='compost-chart']");
+    if (!root) return;
+
+    var modeBtns = Array.prototype.slice.call(root.querySelectorAll("[data-cp-mode]"));
+    var stageBtns = Array.prototype.slice.call(root.querySelectorAll("[data-cp-stage]"));
+    var activeGroup = root.querySelector(".js-cp-active-curve");
+    var flatGroup = root.querySelector(".js-cp-flat-line");
+    var readout = root.querySelector(".js-cp-readout");
+    var dataScript = root.querySelector(".js-cp-data");
+    if (!readout || !dataScript) return;
+
+    var cfg;
+    try {
+      cfg = JSON.parse(dataScript.textContent);
+    } catch (err) {
+      return;
+    }
+
+    var currentMode = "active";
+    var currentStage = "thermophilic";
+
+    function update() {
+      modeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-cp-mode") === currentMode ? "true" : "false");
+      });
+      if (activeGroup) activeGroup.setAttribute("style", currentMode === "active" ? "" : "display:none");
+      if (flatGroup) flatGroup.setAttribute("style", currentMode === "flat" ? "" : "display:none");
+
+      stageBtns.forEach(function (el) {
+        var st = el.getAttribute("data-cp-stage");
+        var selected = currentMode === "active" && st === currentStage;
+        el.setAttribute("aria-pressed", selected ? "true" : "false");
+        var dot = el.querySelector(".js-cp-dot");
+        if (dot) {
+          dot.setAttribute("fill", selected ? "#C2412D" : "#FFFFFF");
+          dot.setAttribute("r", selected ? "6" : "4.5");
+        }
+      });
+
+      readout.innerHTML = "";
+      var p = document.createElement("p");
+      var s = document.createElement("strong");
+      if (currentMode === "flat") {
+        s.textContent = "No composting: ";
+        p.appendChild(s);
+        p.appendChild(document.createTextNode(cfg.flat));
+      } else {
+        var stObj = cfg.stages[currentStage];
+        if (!stObj) return;
+        s.textContent = stObj.label + ": ";
+        p.appendChild(s);
+        p.appendChild(document.createTextNode(stObj.text));
+      }
+      readout.appendChild(p);
+    }
+
+    modeBtns.forEach(function (b, idx) {
+      b.addEventListener("click", function () {
+        currentMode = b.getAttribute("data-cp-mode");
+        update();
+      });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = (idx + 1) % modeBtns.length;
+          currentMode = modeBtns[next].getAttribute("data-cp-mode");
+          update();
+          modeBtns[next].focus();
+        }
+      });
+    });
+
+    stageBtns.forEach(function (el) {
+      var st = el.getAttribute("data-cp-stage");
+      el.addEventListener("click", function () {
+        currentMode = "active";
+        currentStage = st;
+        update();
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          currentMode = "active";
+          currentStage = st;
+          update();
+        }
+      });
+    });
+
+    update();
+  }
+
+  // Hide static duplicate text-equiv lists only once interactive widgets are initialized
+  function collapseTextEquivs() {
+    document.querySelectorAll(".js-sr-equiv").forEach(function (el) {
+      el.classList.add("sr-only");
+    });
+  }
+
+  initTimeline();
+  initSteppers();
+  initChessSwitch();
+  initPlantablesSwitch();
+  initCompostChart();
+  collapseTextEquivs();
+
+  // Apply initial hash route without pushing extra history entry
+  applyRoute(parseHash(), { updateHash: false });
 })();

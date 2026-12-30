@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Single-source-of-truth static site generator.
 Reads data/*.json and writes:
-  - index.html
-  - projects/index.html + projects/<slug>/index.html
+  - index.html (Home + Story Deck + Know More panels, readable without JS)
+  - details/index.html (plain scrolling Details page with jump links)
+  - projects/index.html + projects/<slug>/index.html (legacy project URLs)
   - llms.txt, llms-full.txt, sitemap.xml
 
-Standard library only. Never hand-edit generated HTML or llms files.
-Run: python scripts/build.py
+Standard library only. Run: python3 scripts/build.py
 """
 
 from __future__ import annotations
@@ -15,22 +15,38 @@ import html
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 PROJECTS_DIR = ROOT / "projects"
+DETAILS_DIR = ROOT / "details"
 
-# Exact 4 allowed solid tile/story/highlight colours
-PALETTE = ("#1F4FD8", "#00796B", "#6A3FC4", "#C2412D")
-
-LINE_ICONS = {
-    "about": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 19.5c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    "work": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3.5 12h17" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-    "projects": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-    "awards": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14l-1.5 6.5L12 18l4.5 2.5L15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-}
+PLUS_ICON = (
+    '<svg class="call-icon" viewBox="0 0 16 16" aria-hidden="true">'
+    '<path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>'
+    "</svg>"
+)
+ARROW_LEFT_ICON = (
+    '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">'
+    '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>'
+    "</svg>"
+)
+ARROW_RIGHT_ICON = (
+    '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">'
+    '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>'
+    "</svg>"
+)
+CLOSE_ICON = (
+    '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">'
+    '<path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>'
+    "</svg>"
+)
+EXT_ICON = (
+    '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">'
+    '<path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>'
+    "</svg>"
+)
 
 
 def load_json(name: str) -> dict:
@@ -60,154 +76,6 @@ def root_rel(path: str, prefix: str) -> str:
 
 def is_raster(src: str | None) -> bool:
     return bool(src and re.search(r"\.(jpe?g|png|webp)$", src, re.I))
-
-
-def build_posts(data: dict) -> list[dict]:
-    """Exact 9-post grid order from section 5:
-    Pinned: 1 Who I am, 2 GradRight, 3 Compost360
-    Then:   4 CuriousPi, 5 Chess Lens, 6 Plantables, 7 Nagar Nigam,
-            8 The Helping App, 9 Where it started (Second Chance)
-    """
-    profile = data["profile"]
-    exp_by_id = {e["id"]: e for e in data["experience"].get("items", [])}
-    proj_by_slug = {p["slug"]: p for p in data["projects"].get("items", [])}
-
-    gr = exp_by_id["exp-00"]
-    c360 = proj_by_slug["compost360"]
-    cp = proj_by_slug["curiouspi"]
-    cl = proj_by_slug["chess-lens"]
-    pl = exp_by_id["exp-01"]
-    nn = exp_by_id["exp-02"]
-    ha = proj_by_slug["the-helping-app"]
-    sc = proj_by_slug["second-chance"]
-
-    def from_proj(p: dict, title: str, problem_line: str, pinned: bool, color: str, note: str = "") -> dict:
-        cover = safe_url(p.get("coverImage")) if is_raster(p.get("coverImage")) else ""
-        media = [m for m in p.get("media", []) if is_raster(m.get("src"))]
-        modal_img = safe_url(media[0]["src"]) if media else cover
-        slug = p["slug"]
-        return {
-            "id": slug,
-            "pinned": pinned,
-            "title": title,
-            "problemLine": problem_line,
-            "subtitle": " · ".join(x for x in [p.get("category", ""), p.get("year", "")] if x),
-            "summary": p.get("summary", ""),
-            "problem": p.get("problem", ""),
-            "whatIDid": p.get("whatIDid", []),
-            "result": p.get("result", []),
-            "planned": p.get("planned", []),
-            "storyNote": note,
-            "coverImage": cover,
-            "modalImage": modal_img,
-            "color": p.get("color") or color,
-            "links": p.get("proofLinks", []),
-            "href": f"./projects/{slug}/",
-            "caseStudy": f"./projects/{slug}/",
-            "conversationId": p.get("conversationId", "conv-about"),
-        }
-
-    return [
-        {
-            "id": "who-i-am",
-            "pinned": True,
-            "title": "Who I am",
-            "problemLine": "From campus waste to college decisions",
-            "subtitle": "About · Varun Dev Sharma",
-            "summary": profile.get("brandLine", "I turn messy problems into products."),
-            "problem": "",
-            "whatIDid": [
-                "Campus waste (Second Chance) -> city waste (Agra Nagar Nigam) -> sustainability startup (Plantables) -> MBA and products (CuriousPi, Compost360, Chess Lens) -> helping students choose colleges (GradRight)."
-            ],
-            "result": [
-                "IIT Delhi TRYST '26 winner · Director's Medal, B.Voc."
-            ],
-            "planned": [],
-            "storyNote": "",
-            "coverImage": "./assets/images/profile-photo.jpg",
-            "modalImage": "./assets/images/profile-photo.jpg",
-            "color": "#1F4FD8",
-            "links": [{"label": "LinkedIn", "url": profile["website"]["url"]}],
-            "href": "#post/who-i-am",
-            "caseStudy": "",
-            "conversationId": "conv-about",
-        },
-        {
-            "id": "gradright",
-            "pinned": True,
-            "title": "GradRight",
-            "problemLine": gr.get("problemShort", "From 25 interviews to a product"),
-            "subtitle": gr.get("displayTitle", f"{gr['role']} · {gr['startDate']} – {gr['endDate']}"),
-            "summary": gr.get("headline", gr["summary"]),
-            "problem": "",
-            "whatIDid": gr.get("highlights", []),
-            "result": [],
-            "planned": [],
-            "storyNote": "",
-            "coverImage": safe_url(gr.get("coverImage", "")) if is_raster(gr.get("coverImage")) else "",
-            "modalImage": safe_url(gr.get("coverImage", "")) if is_raster(gr.get("coverImage")) else "",
-            "color": "#1F4FD8",
-            "links": [{"label": "GradRight on LinkedIn", "url": gr["link"]}],
-            "href": "#post/gradright",
-            "caseStudy": "",
-            "conversationId": "conv-gradright",
-        },
-        from_proj(c360, "Compost360", c360.get("problemShort", "Catching fake composting"), True, "#00796B"),
-        from_proj(cp, "CuriousPi", "Keeping children curious", False, "#6A3FC4"),
-        from_proj(cl, "Chess Lens", cl.get("problemShort", "Why did I lose?"), False, "#1F4FD8"),
-        {
-            "id": "plantables",
-            "pinned": False,
-            "title": "Plantables",
-            "problemLine": pl.get("problemShort", "Spotting problems, fixing them"),
-            "subtitle": pl.get("displayTitle", f"{pl['role']} · {pl['startDate']} – {pl['endDate']}"),
-            "summary": pl.get("headline", pl["summary"]),
-            "problem": "",
-            "whatIDid": pl.get("highlights", []),
-            "result": [],
-            "planned": [],
-            "storyNote": "",
-            "coverImage": safe_url(pl.get("coverImage", "")) if is_raster(pl.get("coverImage")) else "",
-            "modalImage": safe_url(pl.get("coverImage", "")) if is_raster(pl.get("coverImage")) else "",
-            "color": "#00796B",
-            "links": [{"label": "Plantables on LinkedIn", "url": pl["link"]}],
-            "href": "#post/plantables",
-            "caseStudy": "",
-            "conversationId": "conv-plantables",
-        },
-        {
-            "id": "nagar-nigam",
-            "pinned": False,
-            "title": "Nagar Nigam",
-            "problemLine": "Who is really treating their waste?",
-            "subtitle": f"{nn['role']} · {nn['startDate']} – {nn['endDate']}",
-            "summary": nn["summary"],
-            "problem": nn.get("problem", ""),
-            "whatIDid": nn.get("highlights", []),
-            "result": [],
-            "planned": [],
-            "storyNote": "Here I tracked bulk waste generators. Compost360 tackles the same gap.",
-            "coverImage": safe_url(nn.get("coverImage", "")) if is_raster(nn.get("coverImage")) else "",
-            "modalImage": safe_url(nn.get("coverImage", "")) if is_raster(nn.get("coverImage")) else "",
-            "color": "#C2412D",
-            "links": [],
-            "href": "#post/nagar-nigam",
-            "caseStudy": "",
-            "conversationId": "conv-nagar-nigam",
-        },
-        from_proj(ha, "The Helping App", "Where students find help", False, "#1F4FD8"),
-        from_proj(sc, "Where it started", "Littering on campus", False, "#00796B", "My first campaign: Second Chance."),
-    ]
-
-
-def build_highlights() -> list[dict]:
-    """Four highlights, each one simple 2px line icon on a solid colour."""
-    return [
-        {"id": "about", "label": "About", "color": "#1F4FD8", "icon": LINE_ICONS["about"], "href": "#panel-about"},
-        {"id": "work", "label": "Work", "color": "#00796B", "icon": LINE_ICONS["work"], "href": "#panel-experience"},
-        {"id": "projects", "label": "Projects", "color": "#6A3FC4", "icon": LINE_ICONS["projects"], "href": "#panel-posts"},
-        {"id": "awards", "label": "Awards", "color": "#C2412D", "icon": LINE_ICONS["awards"], "href": "#awards-section"},
-    ]
 
 
 def person_json_ld(data: dict) -> dict:
@@ -265,33 +133,13 @@ def person_json_ld(data: dict) -> dict:
     }
 
 
-def render_tile(post: dict) -> str:
-    pin_html = ""
-    if post.get("pinned"):
-        pin_html = (
-            '<span class="tile-pin" aria-label="Pinned">'
-            '<svg viewBox="0 0 24 24" aria-hidden="true">'
-            '<path d="M16 3l5 5-4 1-4 4 1.5 4.5-1.5 1.5-4.5-4.5-5 5-1-1 5-5L3 9.5 4.5 8 9 9.5l4-4 1-4Z" fill="currentColor"/>'
-            "</svg></span>"
-        )
-    if post["coverImage"]:
-        bg = f'<img class="tile-photo" src="{esc(post["coverImage"])}" alt="{esc(post["title"])}">'
-        style = ""
-        cls = "post-tile is-photo"
-    else:
-        bg = ""
-        style = f' style="background:{esc(post["color"])};"'
-        cls = "post-tile is-solid"
-
-    return (
-        f'<a class="{cls}"{style} href="{esc(post["href"])}" data-post-id="{esc(post["id"])}" '
-        f'aria-label="{esc(post["title"])}: {esc(post["problemLine"])}">'
-        f"{bg}{pin_html}"
-        '<span class="tile-copy">'
-        f'<span class="tile-title">{esc(post["title"])}</span>'
-        f'<span class="tile-problem">{esc(post["problemLine"])}</span>'
-        "</span></a>"
-    )
+def render_link_btn(label: str, url: str, external: bool = True, cls: str = "btn btn-outline") -> str:
+    href = safe_url(url)
+    if not href:
+        return ""
+    attrs = ' target="_blank" rel="noopener noreferrer"' if external else ""
+    icon = EXT_ICON if external else ""
+    return f'<a class="{cls}" href="{esc(href)}"{attrs}>{esc(label)}{icon}</a>'
 
 
 def render_footer(profile: dict, prefix: str) -> str:
@@ -299,10 +147,11 @@ def render_footer(profile: dict, prefix: str) -> str:
     linkedin = safe_url(profile.get("website", {}).get("url"))
     github = safe_url(profile.get("github", {}).get("url"))
     links = [
+        f'<a href="{prefix}index.html">Home</a>',
+        f'<a href="{prefix}details/">Details</a>',
         f'<a href="{prefix}projects/">Projects</a>',
         f'<a href="{prefix}llms.txt">llms.txt</a>',
         f'<a href="{prefix}llms-full.txt">llms-full.txt</a>',
-        f'<a href="{prefix}data/profile.json">JSON Data</a>',
         f'<a href="{prefix}sitemap.xml">Sitemap</a>',
     ]
     if linkedin:
@@ -310,25 +159,796 @@ def render_footer(profile: dict, prefix: str) -> str:
     if github:
         links.append(f'<a href="{esc(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>')
     return (
-        '<footer class="site-footer">'
-        f'<div class="footer-links">{"".join(links)}</div>'
+        '<footer class="doc-footer">'
+        f'<div class="doc-footer-links">{"".join(links)}</div>'
         f'<p class="footer-copy">© {esc(year)} {esc(profile.get("displayName", ""))}</p>'
         "</footer>"
     )
 
 
+def render_panel_stats(stats: list[tuple[str, str]]) -> str:
+    items = "".join(
+        f'<div class="panel-stat">'
+        f'<span class="panel-stat-value">{esc(val)}</span>'
+        f'<span class="panel-stat-label">{esc(lbl)}</span>'
+        f"</div>"
+        for val, lbl in stats
+    )
+    return f'<div class="panel-stats">{items}</div>'
+
+
+def render_narrative(rows: list[tuple[str, str]]) -> str:
+    items = "".join(
+        f'<div class="narrative-item"><h4>{esc(h)}</h4><p>{esc(t)}</p></div>'
+        for h, t in rows if t
+    )
+    return f'<div class="panel-narrative">{items}</div>'
+
+
+def render_meta_rows(rows: list[tuple[str, str]]) -> str:
+    items = "".join(
+        f'<div class="meta-row"><span class="meta-label">{esc(k)}</span><span class="meta-val">{esc(v)}</span></div>'
+        for k, v in rows if v
+    )
+    return f'<div class="panel-meta">{items}</div>' if items else ""
+
+
+# ---------------------------------------------------------------------------
+# Phase A interactive panel visuals (inline SVG + accessible HTML controls)
+# ---------------------------------------------------------------------------
+
+def render_who_timeline(exp_by_id: dict) -> str:
+    nn = exp_by_id["exp-02"]
+    pl = exp_by_id["exp-01"]
+    gr = exp_by_id["exp-00"]
+    cp = exp_by_id["exp-00b"]
+
+    tl_items = {
+        "samvedna": {
+            "label": "Samvedna",
+            "line1": f"Samvedna / Nagar Nigam · {nn['startDate']} – {nn['endDate']}",
+            "line2": f"{nn['role']} ({nn['type'].split(' · ')[-1]}). Tracked bulk waste generator compliance in the field.",
+        },
+        "plantables": {
+            "label": "Plantables",
+            "line1": f"Plantables · {pl['startDate']} – {pl['endDate']}",
+            "line2": f"{pl['role']}, {pl['location'].split(',')[0]}. {pl['headline']}.",
+        },
+        "gradright": {
+            "label": "GradRight",
+            "line1": f"GradRight · {gr['startDate']} – now",
+            "line2": f"{gr['role']}, {gr['location']}. {gr['headline']}.",
+        },
+        "curiouspi": {
+            "label": "CuriousPi",
+            "line1": f"CuriousPi · {cp['startDate']}, paused (not counted in ~20 mo)",
+            "line2": f"{cp['role']}. {cp['headline']}.",
+        },
+    }
+
+    # Axis: Jun 2024 (month 0) to Dec 2026 (month 30) across x=8..312 (w=304)
+    def mx(month: float) -> float:
+        return round(8.0 + (month / 30.0) * 304.0, 1)
+
+    x_nn, w_nn = mx(0), round(mx(2) - mx(0), 1)          # Jun–Aug 2024 (2 mo)
+    x_pl, w_pl = mx(2), round(mx(14) - mx(2), 1)         # Aug 2024–Aug 2025 (12 mo)
+    x_gr, w_gr = mx(24), round(mx(30) - mx(24), 1)       # Jun 2026–now (6 mo)
+    x_cp = mx(15)                                        # Sep 2025 (paused)
+    x_2025 = mx(7)
+    x_2026 = mx(19)
+
+    json_payload = html.escape(json.dumps(tl_items, ensure_ascii=False), quote=False)
+    buttons = "".join(
+        f'<button type="button" class="chip-btn" data-tl-id="{esc(k)}" '
+        f'aria-pressed="{"true" if k == "gradright" else "false"}">{esc(v["label"])}</button>'
+        for k, v in tl_items.items()
+    )
+    equiv_li = "".join(
+        f'<li><strong>{esc(v["line1"])}:</strong> {esc(v["line2"])}</li>'
+        for v in tl_items.values()
+    )
+
+    return f"""<div class="panel-visual-box" data-widget="timeline">
+  <p class="visual-heading">Experience timeline (to scale, Jun 2024 – Dec 2026)</p>
+  <svg class="visual-svg" viewBox="0 0 320 138" role="group" aria-label="Experience timeline to scale from June 2024 to December 2026">
+    <text x="8" y="14" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">Counted in ~20 months</text>
+    <line x1="8" y1="36" x2="312" y2="36" stroke="#E3E4E8" stroke-width="1"/>
+
+    <g class="tl-seg" role="button" tabindex="0" data-tl-id="samvedna" data-tl-kind="work" aria-pressed="false" aria-label="Samvedna and Nagar Nigam, June to August 2024">
+      <rect class="tl-seg-bar" x="{x_nn}" y="24" width="{w_nn}" height="24" fill="#5C6370" stroke="#FAFAF8" stroke-width="1"/>
+    </g>
+    <g class="tl-seg" role="button" tabindex="0" data-tl-id="plantables" data-tl-kind="work" aria-pressed="false" aria-label="Plantables, August 2024 to August 2025">
+      <rect class="tl-seg-bar" x="{x_pl}" y="24" width="{w_pl}" height="24" fill="#5C6370" stroke="#FAFAF8" stroke-width="1"/>
+      <text x="{round(x_pl + w_pl / 2, 1)}" y="40" text-anchor="middle" font-size="11" font-weight="500" fill="#FFFFFF" font-family="Inter, sans-serif">Plantables</text>
+    </g>
+    <g class="tl-seg" role="button" tabindex="0" data-tl-id="gradright" data-tl-kind="work" aria-pressed="true" aria-label="GradRight, June 2026 to now">
+      <rect class="tl-seg-bar" x="{x_gr}" y="24" width="{w_gr}" height="24" fill="#14161A" stroke="#14161A" stroke-width="1"/>
+      <text x="{round(x_gr + w_gr / 2, 1)}" y="40" text-anchor="middle" font-size="10.5" font-weight="500" fill="#FFFFFF" font-family="Inter, sans-serif">GradRight</text>
+    </g>
+
+    <text x="8" y="68" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">MBA dissertation project (not counted)</text>
+    <line x1="8" y1="88" x2="312" y2="88" stroke="#E3E4E8" stroke-width="1"/>
+    <g class="tl-seg" role="button" tabindex="0" data-tl-id="curiouspi" data-tl-kind="paused" aria-pressed="false" aria-label="CuriousPi, September 2025, paused">
+      <rect class="tl-seg-bar" x="{x_cp}" y="77" width="18" height="22" fill="#FFFFFF" stroke="#8A5A00" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="{round(x_cp - 6, 1)}" y="92" text-anchor="end" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">CuriousPi · Sep '25 (paused)</text>
+    </g>
+
+    <line x1="8" y1="112" x2="312" y2="112" stroke="#E3E4E8" stroke-width="1"/>
+    <line x1="8" y1="108" x2="8" y2="116" stroke="#5C6370" stroke-width="1"/>
+    <line x1="{x_2025}" y1="108" x2="{x_2025}" y2="116" stroke="#5C6370" stroke-width="1"/>
+    <line x1="{x_2026}" y1="108" x2="{x_2026}" y2="116" stroke="#5C6370" stroke-width="1"/>
+    <line x1="312" y1="108" x2="312" y2="116" stroke="#5C6370" stroke-width="1"/>
+    <text x="8" y="130" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">Jun '24</text>
+    <text x="{x_2025}" y="130" text-anchor="middle" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">2025</text>
+    <text x="{x_2026}" y="130" text-anchor="middle" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">2026</text>
+    <text x="312" y="130" text-anchor="end" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">Dec '26</text>
+  </svg>
+  <div class="tl-buttons" role="group" aria-label="Select timeline segment">{buttons}</div>
+  <div class="visual-readout js-tl-readout" aria-live="polite">
+    <p><strong>{esc(tl_items["gradright"]["line1"])}</strong></p>
+    <p>{esc(tl_items["gradright"]["line2"])}</p>
+  </div>
+  <ul class="text-equiv js-sr-equiv">{equiv_li}</ul>
+  <script type="application/json" class="js-tl-data">{json_payload}</script>
+</div>"""
+
+
+def render_stepper_widget(heading: str, steps: list[dict], accent_hex: str, aria_label: str) -> str:
+    # 4 horizontal nodes across x=32, 117, 203, 288 in viewBox 320x52
+    xs = [32, 117, 203, 288]
+    lines_svg = "".join(
+        f'<line data-step-line="{i}" x1="{xs[i]}" y1="20" x2="{xs[i+1]}" y2="20" '
+        f'stroke="#E3E4E8" stroke-width="2"/>'
+        for i in range(len(steps) - 1)
+    )
+    nodes_svg = "".join(
+        f'<g data-step-node="{i}">'
+        f'<rect x="{xs[i]-12}" y="8" width="24" height="24" fill="{accent_hex if i == 0 else "#FFFFFF"}" '
+        f'stroke="{accent_hex if i == 0 else "#E3E4E8"}" stroke-width="{"2" if i == 0 else "1.5"}"/>'
+        f'<text class="svg-step-num" x="{xs[i]}" y="24" text-anchor="middle" font-size="11.5" font-weight="600" '
+        f'fill="{"#FFFFFF" if i == 0 else "#5C6370"}" font-family="Inter, sans-serif">{i+1}</text>'
+        f'<text x="{xs[i]}" y="46" text-anchor="middle" font-size="10.5" fill="#5C6370" font-family="Inter, sans-serif">{esc(s["label"])}</text>'
+        f"</g>"
+        for i, s in enumerate(steps)
+    )
+    btns = "".join(
+        f'<button type="button" class="step-btn" role="tab" aria-selected="{"true" if i == 0 else "false"}" '
+        f'tabindex="{"0" if i == 0 else "-1"}">{esc(s["label"])}</button>'
+        for i, s in enumerate(steps)
+    )
+    equiv_li = "".join(
+        f'<li><strong>{esc(s["label"])}:</strong> {esc(s["text"])}</li>'
+        for s in steps
+    )
+    json_payload = html.escape(json.dumps(steps, ensure_ascii=False), quote=False)
+    return f"""<div class="panel-visual-box" data-widget="stepper" data-accent-hex="{esc(accent_hex)}">
+  <p class="visual-heading">{esc(heading)}</p>
+  <svg class="visual-svg" viewBox="0 0 320 52" aria-hidden="true">
+    {lines_svg}
+    {nodes_svg}
+  </svg>
+  <div class="stepper-controls" role="tablist" aria-label="{esc(aria_label)}">{btns}</div>
+  <div class="step-panel js-step-panel" aria-live="polite">
+    <p><strong>{esc(steps[0]["label"])}: </strong>{esc(steps[0]["text"])}</p>
+  </div>
+  <ol class="text-equiv js-sr-equiv">{equiv_li}</ol>
+  <script type="application/json" class="js-stepper-data">{json_payload}</script>
+</div>"""
+
+
+def render_chess_visual() -> str:
+    modes = {
+        "nokey": {
+            "nodeTitle": "Rule-based",
+            "nodeSub": "Works offline",
+            "rows": [
+                {"label": "Before testing", "text": "Nothing useful shown without a key."},
+                {"label": "Now", "text": "Rule-based explanations run on the phone — moves labelled Best to Blunder, accuracy scores, evaluation graph, PGN import and replay."},
+            ],
+        },
+        "key": {
+            "nodeTitle": "Gemini AI",
+            "nodeSub": "Deeper coaching",
+            "rows": [
+                {"label": "With key", "text": "Deeper AI coaching on top of Stockfish's evaluation, using your own Gemini key so the app stays free."},
+                {"label": "Data note", "text": "Engine analysis is offline on the phone; AI coaching calls the Gemini API."},
+            ],
+        },
+    }
+    json_payload = html.escape(json.dumps(modes, ensure_ascii=False), quote=False)
+    return f"""<div class="panel-visual-box" data-widget="chess-switch">
+  <p class="visual-heading">How explanations work</p>
+  <div class="mode-switch" role="group" aria-label="Explanation mode">
+    <button type="button" class="mode-btn" data-mode="nokey" aria-pressed="true">Without API key</button>
+    <button type="button" class="mode-btn" data-mode="key" aria-pressed="false">With key</button>
+  </div>
+  <svg class="visual-svg" viewBox="0 0 320 76" role="img" aria-label="Chess Lens flow from PGN game to Stockfish 16 on phone to explanation layer">
+    <rect x="2" y="14" width="88" height="48" fill="#FFFFFF" stroke="#E3E4E8" stroke-width="1.5"/>
+    <text x="46" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">PGN game</text>
+    <text x="46" y="50" text-anchor="middle" font-size="9.5" fill="#5C6370" font-family="Inter, sans-serif">Import / replay</text>
+
+    <line x1="90" y1="38" x2="108" y2="38" stroke="#00796B" stroke-width="1.8"/>
+    <path d="M103 33 L109 38 L103 43" fill="none" stroke="#00796B" stroke-width="1.8"/>
+
+    <rect x="111" y="14" width="92" height="48" fill="#FFFFFF" stroke="#00796B" stroke-width="1.5"/>
+    <text x="157" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Stockfish 16</text>
+    <text x="157" y="50" text-anchor="middle" font-size="9.5" fill="#5C6370" font-family="Inter, sans-serif">Runs on phone</text>
+
+    <line x1="203" y1="38" x2="221" y2="38" stroke="#00796B" stroke-width="1.8"/>
+    <path d="M216 33 L222 38 L216 43" fill="none" stroke="#00796B" stroke-width="1.8"/>
+
+    <rect class="js-chess-node" x="224" y="14" width="94" height="48" fill="#FFFFFF" stroke="#00796B" stroke-width="1.8"/>
+    <text class="js-chess-node-title" x="271" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Rule-based</text>
+    <text class="js-chess-node-sub" x="271" y="50" text-anchor="middle" font-size="9.5" fill="#5C6370" font-family="Inter, sans-serif">Works offline</text>
+  </svg>
+  <div class="mode-detail-list js-chess-detail" aria-live="polite">
+    <div class="mode-detail-row"><strong>Before testing: </strong><span>Nothing useful shown without a key.</span></div>
+    <div class="mode-detail-row"><strong>Now: </strong><span>Rule-based explanations run on the phone — moves labelled Best to Blunder, accuracy scores, evaluation graph, PGN import and replay.</span></div>
+  </div>
+  <ul class="text-equiv js-sr-equiv">
+    <li><strong>Without API key:</strong> Before testing, nothing useful was shown. Now, rule-based explanations run offline on the phone.</li>
+    <li><strong>With key:</strong> Adds deeper AI coaching using your own Gemini key. Game data is sent to the Gemini API when using AI coaching.</li>
+  </ul>
+  <script type="application/json" class="js-chess-data">{json_payload}</script>
+</div>"""
+
+
+def render_chess_calls() -> str:
+    calls = [
+        ("Stockfish calculates, AI explains", "AI only explains, so advice stays grounded."),
+        ("Runs on phone", "Analysis runs offline on the phone, with no server for me to run."),
+        ("Time not depth", "Time per move instead of depth — easier to understand, and faster to control."),
+        ("Bring your own key", "Users bring their own Gemini key, so the app stays free."),
+        ("Cut history, puzzles, iOS", "Given up to ship v1. The app is about 140 MB because Stockfish's neural network is bundled."),
+    ]
+    rows = "".join(
+        f'<details class="call-row"><summary><span>{esc(title)}</span>{PLUS_ICON}</summary>'
+        f'<p class="call-answer">{esc(detail)}</p></details>'
+        for title, detail in calls
+    )
+    return f'<div class="calls-section"><p class="calls-heading">Calls I made</p>{rows}</div>'
+
+
+# ---------------------------------------------------------------------------
+# Phase B interactive panel visuals (inline SVG + accessible HTML controls)
+# ---------------------------------------------------------------------------
+
+def render_plantables_visual() -> str:
+    modes = {
+        "count": {
+            "label": "Judged by count (example)",
+            "text": "When judged by count alone, 1,000 paper cuts overshadow 100 precise cuts, so careful work goes unnoticed.",
+        },
+        "effort": {
+            "label": "Judged by effort (example)",
+            "text": "Precision and effort now count, combined with manager and team lead scores. No weights or scores are shown here.",
+        },
+    }
+    json_payload = html.escape(json.dumps(modes, ensure_ascii=False), quote=False)
+    return f"""<div class="panel-visual-box" data-widget="plantables-switch">
+  <p class="visual-heading">How work is judged</p>
+  <p class="visual-label-note">Example only — no weights or scores shown.</p>
+  <div class="mode-switch" role="group" aria-label="Scoring view">
+    <button type="button" class="mode-btn" data-pl-mode="count" aria-pressed="true">Judged by count</button>
+    <button type="button" class="mode-btn" data-pl-mode="effort" aria-pressed="false">Judged by effort</button>
+  </div>
+  <svg class="visual-svg" viewBox="0 0 320 98" role="img" aria-label="Example comparing Worker A with 1,000 paper cuts and Worker B with 100 precise cuts">
+    <g class="js-pl-count">
+      <text x="2" y="18" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Worker A · 1,000 paper cuts</text>
+      <rect x="2" y="25" width="290" height="18" fill="#6A3FC4"/>
+      <text x="2" y="64" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Worker B · 100 precise cuts</text>
+      <rect x="2" y="71" width="29" height="18" fill="#6A3FC4"/>
+    </g>
+    <g class="js-pl-effort" style="display:none">
+      <text x="2" y="18" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Worker A · 1,000 paper cuts</text>
+      <rect x="2" y="25" width="96" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="50" y="37" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Effort</text>
+      <rect x="102" y="25" width="96" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="150" y="37" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Manager score</text>
+      <rect x="202" y="25" width="106" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="255" y="37" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Team lead score</text>
+
+      <text x="2" y="64" font-size="11" font-weight="600" fill="#14161A" font-family="Inter, sans-serif">Worker B · 100 precise cuts</text>
+      <rect x="2" y="71" width="96" height="18" fill="#6A3FC4" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="50" y="83" text-anchor="middle" font-size="9.5" fill="#FFFFFF" font-family="Inter, sans-serif">Precision + effort</text>
+      <rect x="102" y="71" width="96" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="150" y="83" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Manager score</text>
+      <rect x="202" y="71" width="106" height="18" fill="#FFFFFF" stroke="#6A3FC4" stroke-width="1.5"/>
+      <text x="255" y="83" text-anchor="middle" font-size="9.5" fill="#14161A" font-family="Inter, sans-serif">Team lead score</text>
+    </g>
+  </svg>
+  <div class="visual-readout js-pl-readout" aria-live="polite">
+    <p><strong>{esc(modes["count"]["label"])}: </strong>{esc(modes["count"]["text"])}</p>
+  </div>
+  <ul class="text-equiv js-sr-equiv">
+    <li><strong>Judged by count (example):</strong> {esc(modes["count"]["text"])}</li>
+    <li><strong>Judged by effort (example):</strong> {esc(modes["effort"]["text"])}</li>
+  </ul>
+  <script type="application/json" class="js-pl-data">{json_payload}</script>
+</div>"""
+
+
+def render_compost_visual() -> str:
+    cfg = {
+        "stages": {
+            "mesophilic": {
+                "label": "Mesophilic",
+                "text": "Early stage as microbes start breaking down waste and the pile begins warming.",
+            },
+            "thermophilic": {
+                "label": "Thermophilic",
+                "text": "High-heat active phase showing real microbial decomposition inside the pile.",
+            },
+            "cooling": {
+                "label": "Cooling",
+                "text": "Temperature drops back toward ambient as rapid breakdown slows.",
+            },
+            "maturation": {
+                "label": "Maturation",
+                "text": "Final curing stage where temperature settles and compost stabilises.",
+            },
+        },
+        "flat": "A flat line near ambient with no heat rise signals little or no active composting.",
+    }
+    json_payload = html.escape(json.dumps(cfg, ensure_ascii=False), quote=False)
+    stage_btns = "".join(
+        f'<button type="button" class="chip-btn" data-cp-stage="{k}" '
+        f'aria-pressed="{"true" if k == "thermophilic" else "false"}">{esc(v["label"])}</button>'
+        for k, v in cfg["stages"].items()
+    )
+    equiv_li = "".join(
+        f'<li><strong>{esc(v["label"])}:</strong> {esc(v["text"])}</li>'
+        for v in cfg["stages"].values()
+    ) + f'<li><strong>No composting:</strong> {esc(cfg["flat"])}</li>'
+
+    return f"""<div class="panel-visual-box" data-widget="compost-chart">
+  <p class="visual-heading">Composting temperature pattern</p>
+  <p class="visual-label-note">Illustration, not measured data</p>
+  <div class="mode-switch" role="group" aria-label="Composting pattern view">
+    <button type="button" class="mode-btn" data-cp-mode="active" aria-pressed="true">Active composting</button>
+    <button type="button" class="mode-btn" data-cp-mode="flat" aria-pressed="false">No composting</button>
+  </div>
+  <svg class="visual-svg" viewBox="0 0 320 126" role="img" aria-label="Illustrative composting temperature curve across mesophilic, thermophilic, cooling, and maturation stages compared with a flat no-composting line">
+    <line x1="28" y1="12" x2="28" y2="104" stroke="#E3E4E8" stroke-width="1"/>
+    <line x1="28" y1="104" x2="310" y2="104" stroke="#E3E4E8" stroke-width="1"/>
+    <text x="14" y="60" text-anchor="middle" font-size="10" fill="#5C6370" font-family="Inter, sans-serif" transform="rotate(-90 14 60)">Temperature</text>
+    <text x="169" y="120" text-anchor="middle" font-size="10" fill="#5C6370" font-family="Inter, sans-serif">Time</text>
+
+    <g class="js-cp-active-curve">
+      <path d="M 32 90 C 56 88, 72 64, 92 42 C 110 22, 134 20, 158 24 C 186 28, 212 66, 240 82 C 262 92, 286 91, 306 91"
+            fill="none" stroke="#C2412D" stroke-width="2.5"/>
+      <g class="tl-seg" role="button" tabindex="0" data-cp-stage="mesophilic" aria-pressed="false" aria-label="Mesophilic stage">
+        <circle class="js-cp-dot" cx="68" cy="68" r="4.5" fill="#FFFFFF" stroke="#C2412D" stroke-width="2"/>
+      </g>
+      <g class="tl-seg" role="button" tabindex="0" data-cp-stage="thermophilic" aria-pressed="true" aria-label="Thermophilic stage">
+        <circle class="js-cp-dot" cx="136" cy="22" r="6" fill="#C2412D" stroke="#C2412D" stroke-width="2"/>
+      </g>
+      <g class="tl-seg" role="button" tabindex="0" data-cp-stage="cooling" aria-pressed="false" aria-label="Cooling stage">
+        <circle class="js-cp-dot" cx="212" cy="64" r="4.5" fill="#FFFFFF" stroke="#C2412D" stroke-width="2"/>
+      </g>
+      <g class="tl-seg" role="button" tabindex="0" data-cp-stage="maturation" aria-pressed="false" aria-label="Maturation stage">
+        <circle class="js-cp-dot" cx="282" cy="91" r="4.5" fill="#FFFFFF" stroke="#C2412D" stroke-width="2"/>
+      </g>
+    </g>
+
+    <g class="js-cp-flat-line" style="display:none">
+      <line x1="32" y1="90" x2="306" y2="90" stroke="#C2412D" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="169" y="80" text-anchor="middle" font-size="11" fill="#5C6370" font-family="Inter, sans-serif">Flat line — no heat rise</text>
+    </g>
+  </svg>
+  <div class="compost-stages" role="group" aria-label="Composting stages">{stage_btns}</div>
+  <div class="visual-readout js-cp-readout" aria-live="polite">
+    <p><strong>Thermophilic: </strong>{esc(cfg["stages"]["thermophilic"]["text"])}</p>
+  </div>
+  <ul class="text-equiv js-sr-equiv">{equiv_li}</ul>
+  <script type="application/json" class="js-cp-data">{json_payload}</script>
+</div>"""
+
+
+def render_recognition_list(data: dict) -> str:
+    ach_by_id = {a["id"]: a for a in data["achievements"].get("items", [])}
+    comp_by_id = {c["id"]: c for c in data["competitions"].get("items", [])}
+
+    entries = [
+        (f"{comp_by_id['comp-01']['placement']} — {comp_by_id['comp-01']['name']}",
+         f"{comp_by_id['comp-01']['date']} · {comp_by_id['comp-01']['organizer']}. {comp_by_id['comp-01']['summary']}"),
+        (ach_by_id["ach-01"]["title"],
+         f"{ach_by_id['ach-01']['date']} · {ach_by_id['ach-01']['issuer']}. {ach_by_id['ach-01']['detail']}"),
+        (f"{comp_by_id['comp-04']['placement']} — {comp_by_id['comp-04']['name']}",
+         f"{comp_by_id['comp-04']['date']} · {comp_by_id['comp-04']['organizer']}. {comp_by_id['comp-04']['summary']}"),
+        (ach_by_id["ach-02"]["title"],
+         f"{ach_by_id['ach-02']['date']} · {ach_by_id['ach-02']['issuer']}. {ach_by_id['ach-02']['summary']}"),
+        (f"{comp_by_id['comp-02']['placement']} — {comp_by_id['comp-02']['name']}",
+         f"{comp_by_id['comp-02']['date']} · {comp_by_id['comp-02']['organizer']}. {comp_by_id['comp-02']['summary']}"),
+        (f"{comp_by_id['comp-03']['placement']} — {comp_by_id['comp-03']['name']}",
+         f"{comp_by_id['comp-03']['date']} · {comp_by_id['comp-03']['organizer']}. {comp_by_id['comp-03']['summary']}"),
+        (f"{comp_by_id['comp-05']['placement']} — {comp_by_id['comp-05']['name']}",
+         f"{comp_by_id['comp-05']['date']} · {comp_by_id['comp-05']['organizer']}. {comp_by_id['comp-05']['summary']}"),
+        (f"{comp_by_id['comp-06']['placement']} — {comp_by_id['comp-06']['name']}",
+         f"{comp_by_id['comp-06']['date']} · {comp_by_id['comp-06']['organizer']}. {comp_by_id['comp-06']['summary']}"),
+    ]
+    rows = "".join(
+        f'<details class="call-row"><summary><span>{esc(title)}</span>{PLUS_ICON}</summary>'
+        f'<p class="call-answer">{esc(detail)}</p></details>'
+        for title, detail in entries
+    )
+    return f'<div class="calls-section"><p class="calls-heading">Tap each for date and event</p>{rows}</div>'
+
+
+# ---------------------------------------------------------------------------
+# Slide & Panel assembly (All 8 slides)
+# ---------------------------------------------------------------------------
+
+def build_all_slides(data: dict) -> list[dict]:
+    profile = data["profile"]
+    exp_by_id = {e["id"]: e for e in data["experience"].get("items", [])}
+    proj_by_slug = {p["slug"]: p for p in data["projects"].get("items", [])}
+
+    gr = exp_by_id["exp-00"]
+    pl = exp_by_id["exp-01"]
+    cp_exp = exp_by_id["exp-00b"]
+    cl = proj_by_slug["chess-lens"]
+    c360 = proj_by_slug["compost360"]
+    cp = proj_by_slug["curiouspi"]
+    edu_items = data["education"].get("items", [])
+    edu_summary = "; ".join(
+        f"{ed['degree']}, {ed['institution']} ({ed['startDate']} – {ed['endDate']})"
+        for ed in edu_items[:2]
+    )
+
+    # Slide 1: Who I am
+    panel_1 = (
+        render_panel_stats([
+            ("21", "years old"),
+            ("~20 mo", "experience"),
+            ("MBA '27", "D.E.I., Agra"),
+        ])
+        + render_who_timeline(exp_by_id)
+        + render_narrative([
+            ("Problem", "Messy problems across campus waste, city compliance, startup operations, learning, and chess."),
+            ("What I did", "Started with people: research first, then building with data, AI, and hardware when needed."),
+            ("What happened", "About 20 months of hands-on experience (excludes CuriousPi, MBA dissertation project), plus the B.Voc Director's Medal."),
+        ])
+        + render_meta_rows([
+            ("Education", edu_summary),
+            ("Location", profile.get("location", "")),
+        ])
+        + '<div class="panel-links">'
+        + render_link_btn("Email", f"mailto:{profile['email']}", external=False, cls="btn btn-ink")
+        + render_link_btn("LinkedIn", profile["website"]["url"], external=True)
+        + render_link_btn("GitHub", profile["github"]["url"], external=True)
+        + render_link_btn("View in detail", "./details/", external=False, cls="btn btn-outline")
+        + "</div>"
+    )
+
+    # Slide 2: GradRight (STRICT: no findings, percentages, or internal screens)
+    gr_steps = [
+        {"label": "Research", "text": "Interviewed around 25 students and parents; wrote the research document used across the company."},
+        {"label": "Flows", "text": "Defined how parents and counsellors move through the product."},
+        {"label": "Launch", "text": "16 September launch: built the user journeys and notifications, and fixed critical bugs with developers."},
+        {"label": "Feedback", "text": "Called users after launch and improved notifications and retention from what they said."},
+    ]
+    panel_2 = (
+        render_panel_stats([
+            ("~25", "interviews"),
+            ("16 Sep", "launch"),
+            ("Jun 2026", "to present"),
+        ])
+        + render_stepper_widget(
+            "From research to feedback",
+            gr_steps,
+            "#1F4FD8",
+            "GradRight product stages",
+        )
+        + render_narrative([
+            ("Problem", "Building a new undergraduate product for India from scratch around how students and parents choose colleges."),
+            ("What I did", "Worked directly with the founders across research, parent and counsellor flows, launch journeys, and post-launch user calls."),
+            ("What happened", "New product launched on 16 September; ongoing calls with users shape notifications and retention."),
+        ])
+        + render_meta_rows([
+            ("Role", f"{gr['role']} · {gr['organization']}, {gr['location']}"),
+            ("Team", "Directly with founders, developers, and engineering."),
+            ("Tools", "CleverTap, Mixpanel, Power BI"),
+        ])
+        + '<div class="panel-links">'
+        + render_link_btn("GradRight on LinkedIn", gr["link"], external=True)
+        + "</div>"
+    )
+
+    # Slide 3: Chess Lens
+    cl_links_html = "".join(
+        render_link_btn(lbl, url, external=True, cls="btn btn-ink" if i == 0 else "btn btn-outline")
+        for i, (lbl, url) in enumerate([
+            ("Try ChessLens", cl["websiteUrl"]),
+            ("GitHub repo", cl["codeRepository"]),
+            ("APK release", cl["downloadUrl"]),
+            ("Demo video", "https://youtu.be/hi1pc6OsTMk"),
+        ])
+    )
+    panel_3 = (
+        render_panel_stats([
+            ("6-7", "testers"),
+            ("~140 MB", "app size"),
+            ("v1 live", "GPL-3.0"),
+        ])
+        + render_chess_visual()
+        + render_chess_calls()
+        + render_narrative([
+            ("Problem", cl["problem"]),
+            ("What I did", "Built a Flutter app for beginners below about 1,000 rating: moves labelled Best to Blunder, accuracy scores, evaluation graph, PGN import and replay, and optional Gemini AI coaching."),
+            ("What happened", "Testers showed the app broke without an API key, so I added rule-based explanations. v1 is live and open source (GPL-3.0)."),
+        ])
+        + render_meta_rows([
+            ("Build", "Solo build · Open source · GPL-3.0"),
+            ("Tools", ", ".join(cl.get("skills", []))),
+        ])
+        + f'<div class="panel-links">{cl_links_html}</div>'
+    )
+
+    # Slide 4: Plantables
+    panel_4 = (
+        render_panel_stats([
+            ("10+", "R&D initiatives"),
+            ("8,188", "kg CO2e"),
+            ("1 yr", "Aug '24 – '25"),
+        ])
+        + render_plantables_visual()
+        + render_narrative([
+            ("Problem", "Workers were judged on volume, so careful work went unnoticed. Production was slow, with limited data and resources."),
+            ("What I did", "Designed an effort-based score combined with manager and team lead scores. Drafted SOPs, digital attendance, and recognition policies. Designed and 3D-printed moulds and built prototypes. Quantified 8,188 kg CO2e for one large event."),
+            ("What happened", "Delivered 10+ R&D initiatives across material innovation, process optimisation, and sustainability analysis."),
+        ])
+        + render_meta_rows([
+            ("Role", f"{pl['role']} · {pl['organization']}, Agra"),
+            ("Context", "Sustainability startup funded by IIT Kanpur."),
+            ("Tools", ", ".join(pl.get("skills", []))),
+        ])
+        + '<div class="panel-links">'
+        + render_link_btn("Plantables on LinkedIn", pl["link"], external=True)
+        + "</div>"
+    )
+
+    # Slide 5: Compost360
+    panel_5 = (
+        render_panel_stats([
+            ("2", "sensor types"),
+            ("3rd Prize", "Anveshna"),
+            ("Prototype", "not deployed"),
+        ])
+        + render_compost_visual()
+        + render_narrative([
+            ("Problem", c360["problem"]),
+            ("What I did", "Built a device that fits existing composters using DS18B20 temperature and capacitive moisture sensors, a Python/Flask backend, and K-Nearest Neighbors to classify composting stages."),
+            ("What happened", "Collected data from real compost on the Dayalbagh campus and the system worked. Won 3rd Prize at Anveshna regional (30 Jan 2025). Nagar Nigam officers liked the pitch but were transferred before a field pilot — still a prototype."),
+        ])
+        + render_meta_rows([
+            ("Mentor", "Dr. Yogita Jain"),
+            ("Sensors", "DS18B20 temperature, capacitive moisture"),
+            ("Tools", ", ".join(c360.get("skills", []))),
+        ])
+        + '<div class="panel-links">'
+        + render_link_btn("Compost360 on GitHub", c360["proofLinks"][0]["url"], external=True, cls="btn btn-ink")
+        + render_link_btn("Case study page", "./projects/compost360/", external=False)
+        + "</div>"
+    )
+
+    # Slide 6: CuriousPi
+    cp_steps = [
+        {"label": "Problem", "text": "Children seemed to be losing curiosity with early phone use."},
+        {"label": "Survey", "text": "Google Form survey of 75+ parents (parent = customer, child = consumer)."},
+        {"label": "Program", "text": "Ran a 5-week Sunday-to-Sunday program with 3 students, designed with an education faculty professor. Their questions improved after week three (an early signal)."},
+        {"label": "Pivot", "text": "Pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors."},
+    ]
+    panel_6 = (
+        render_panel_stats([
+            ("75+", "parents surveyed"),
+            ("3", "students tried"),
+            ("20+", "tutors listed"),
+        ])
+        + '<p class="stats-note">Separate facts, not a funnel.</p>'
+        + render_stepper_widget(
+            "From problem to pivot",
+            cp_steps,
+            "#8A5A00",
+            "CuriousPi stages",
+        )
+        + '<div class="planned-note"><strong>Planned (not built): </strong>An AI bot, likely on WhatsApp, that answers questions and tracks how students\' questions deepen.</div>'
+        + render_narrative([
+            ("Problem", cp["problem"]),
+            ("What I did", "Led a team of 8 on this MBA dissertation project (Sep 2025 – paused; not counted in ~20 months). Designed the website, surveyed 75+ parents, ran the 5-week program, and built the tutor-finding platform."),
+            ("What happened", "3 students completed the program with an early signal after week three; the tutor platform peaked at 20+ tutors. Paused during the GradRight internship; restart planned on return to college."),
+        ])
+        + render_meta_rows([
+            ("Role", f"{cp_exp['role']} (not counted in ~20 mo)"),
+            ("Team", "8 people"),
+            ("Status", "Paused (website currently closed)"),
+            ("Tools", ", ".join(cp.get("skills", []))),
+        ])
+        + '<div class="panel-links">'
+        + render_link_btn("CuriousPi on LinkedIn", cp["proofLinks"][0]["url"], external=True, cls="btn btn-ink")
+        + render_link_btn("Case study page", "./projects/curiouspi/", external=False)
+        + "</div>"
+    )
+
+    # Slide 7: Recognition
+    panel_7 = (
+        render_panel_stats([
+            ("Rank 1", "IIT Delhi"),
+            ("8.6/10", "Director's Medal"),
+            ("3rd", "Anveshna"),
+        ])
+        + render_recognition_list(data)
+        + '<div class="panel-proof-grid">'
+        + '<figure class="panel-proof-fig">'
+        + '<img src="./assets/images/directors-medal-2026.jpg" alt="Varun Dev Sharma receiving the Director\'s Medal at D.E.I. 44th Convocation, 4 April 2026" width="1400" height="1000">'
+        + "<figcaption>Director's Medal · Apr 2026</figcaption></figure>"
+        + '<figure class="panel-proof-fig">'
+        + '<img src="./assets/images/anveshna-2025.jpg" alt="Team and mentored school students holding the 3rd Prize cheque for Compost360 at Anveshna regional, amount blurred" width="1400" height="934">'
+        + "<figcaption>Anveshna 3rd Prize · 30 Jan 2025</figcaption></figure>"
+        + "</div>"
+        + render_meta_rows([
+            ("Volunteering", "National Service Scheme (NSS), Muskurahat & Rekart (Dec 2022 – Present)"),
+        ])
+    )
+
+    # Slide 8: Let's talk (no Know more panel)
+    talk_actions = (
+        render_link_btn("Email", f"mailto:{profile['email']}", external=False, cls="btn btn-primary")
+        + render_link_btn("LinkedIn", profile["website"]["url"], external=True, cls="btn btn-outline")
+        + f'<a class="text-link" href="./details/">View in detail</a>'
+    )
+
+    return [
+        {
+            "num": 1,
+            "slug": "who-i-am",
+            "accent": "neutral",
+            "chapter": "Who I am",
+            "title": "I find problems, then build the fix.",
+            "body": "I'm 21, with about 20 months of experience.",
+            "visual_html": (
+                '<div class="slide-visual">'
+                '<div class="slide-big-figure">'
+                '<span class="big-number">~20</span>'
+                '<span class="big-number-caption">months of experience</span>'
+                "</div></div>"
+            ),
+            "panel_title": "Who I am",
+            "panel_html": panel_1,
+        },
+        {
+            "num": 2,
+            "slug": "gradright",
+            "accent": "gradright",
+            "chapter": "GradRight",
+            "title": "25 interviews became a new product.",
+            "body": "I worked directly with the founders.",
+            "visual_html": (
+                '<div class="slide-visual">'
+                '<div class="slide-photo-frame">'
+                '<img class="slide-photo slide-photo--gradright" src="./assets/images/gradright-desk.jpg" '
+                'alt="Varun Dev Sharma at his desk at GradRight with both monitors blurred" width="1049" height="1400">'
+                "</div></div>"
+            ),
+            "panel_title": "GradRight",
+            "panel_html": panel_2,
+        },
+        {
+            "num": 3,
+            "slug": "chess-lens",
+            "accent": "chess",
+            "chapter": "Chess Lens",
+            "title": "I lost 10 games. Why?",
+            "body": "So I built an app that explains it.",
+            "visual_html": (
+                '<div class="slide-visual slide-visual--square">'
+                '<div class="slide-photo-frame">'
+                '<img class="slide-photo slide-photo--chess" src="./assets/images/projects/chess-lens/chess-lens-icon.jpg" '
+                'alt="Chess Lens brand icon: white chess pawn wearing black glasses" width="1080" height="1080">'
+                "</div></div>"
+            ),
+            "panel_title": "Chess Lens",
+            "panel_html": panel_3,
+        },
+        {
+            "num": 4,
+            "slug": "plantables",
+            "accent": "plantables",
+            "chapter": "Plantables",
+            "title": "Careful work went unnoticed.",
+            "body": "I designed a score that counted effort.",
+            "visual_html": (
+                '<div class="slide-visual">'
+                '<div class="slide-big-figure">'
+                '<span class="big-number">10+</span>'
+                '<span class="big-number-caption">R&amp;D initiatives</span>'
+                "</div></div>"
+            ),
+            "panel_title": "Plantables",
+            "panel_html": panel_4,
+        },
+        {
+            "num": 5,
+            "slug": "compost360",
+            "accent": "compost",
+            "chapter": "Compost360",
+            "title": "Is that compost real?",
+            "body": "I built a sensor device to check.",
+            "visual_html": (
+                '<div class="slide-visual">'
+                '<div class="slide-photo-frame">'
+                '<img class="slide-photo slide-photo--portrait" src="./assets/images/projects/compost360/compost360-device.jpg" '
+                'alt="Compost360 sensor hardware device prototype held in hand" width="903" height="1200">'
+                "</div></div>"
+            ),
+            "panel_title": "Compost360",
+            "panel_html": panel_5,
+        },
+        {
+            "num": 6,
+            "slug": "curiouspi",
+            "accent": "curiouspi",
+            "chapter": "CuriousPi",
+            "title": "Good idea, hard to sell.",
+            "body": "So we changed who did the selling.",
+            "visual_html": (
+                '<div class="slide-visual">'
+                '<div class="slide-photo-frame">'
+                '<img class="slide-photo slide-photo--landscape" src="./assets/images/projects/curiouspi/curiouspi-website.jpg" '
+                'alt="Laptop showing the CuriousPi Curiosity Sessions webpage" width="1400" height="1054">'
+                "</div></div>"
+            ),
+            "panel_title": "CuriousPi",
+            "panel_html": panel_6,
+        },
+        {
+            "num": 7,
+            "slug": "recognition",
+            "accent": "neutral",
+            "chapter": "Recognition",
+            "title": "IIT Delhi case competition winner.",
+            "body": "Also Director's Medal and Anveshna 3rd Prize.",
+            "visual_html": (
+                '<div class="slide-visual">'
+                '<div class="slide-photo-frame">'
+                '<img class="slide-photo slide-photo--portrait" src="./assets/images/iit-delhi-2026.jpg" '
+                'alt="Varun Dev Sharma in front of the Indian Institute of Technology Delhi building" width="1053" height="1400">'
+                "</div></div>"
+            ),
+            "panel_title": "Recognition",
+            "panel_html": panel_7,
+        },
+        {
+            "num": 8,
+            "slug": "lets-talk",
+            "accent": "neutral",
+            "chapter": "Let's talk",
+            "title": "Let's talk.",
+            "body": profile.get("email", ""),
+            "actions_html": talk_actions,
+            "visual_html": (
+                '<div class="slide-visual slide-visual--square">'
+                '<div class="slide-photo-frame">'
+                f'<img class="slide-photo slide-photo--chess" src="{esc(safe_url(profile.get("avatar")) or "./assets/images/profile-photo.jpg")}" '
+                f'alt="Portrait of {esc(profile.get("displayName", "Varun Dev Sharma"))}" width="640" height="640">'
+                "</div></div>"
+            ),
+            "panel_title": "",
+            "panel_html": "",
+        },
+    ]
+
+
 def generate_index_html(data: dict) -> str:
     profile = data["profile"]
-    posts = build_posts(data)
-    highlights = build_highlights()
     site_url = profile.get("siteUrl", "https://thevee7.github.io/Portfolio/")
-    handle = profile.get("username", "varundevsharma")
     display_name = profile.get("displayName", "Varun Dev Sharma")
     name_line = profile.get("nameLine", "Varun Dev Sharma | Product & Analytics")
-    email = profile.get("email", "")
-    linkedin = safe_url(profile.get("website", {}).get("url"))
     avatar = safe_url(profile.get("avatar")) or "./assets/images/profile-photo.jpg"
-    last_updated = profile.get("lastUpdated", "2026-12-23")
+    last_updated = profile.get("lastUpdated", "2026-12-27")
+
+    slides = build_all_slides(data)
+    total = len(slides)
 
     ld = {
         "@context": "https://schema.org",
@@ -338,96 +958,57 @@ def generate_index_html(data: dict) -> str:
         "mainEntity": person_json_ld(data),
     }
 
-    bio_html = "".join(f"<p>{esc(line)}</p>" for line in profile.get("bio", []))
-
-    highlights_html = "".join(
-        f'<div class="highlight-item" role="listitem">'
-        f'<a class="highlight-btn" href="{esc(h["href"])}" data-deck-id="{esc(h["id"])}" aria-label="Open {esc(h["label"])} highlight">'
-        f'<span class="highlight-ring"><span class="highlight-cover" style="background:{esc(h["color"])};">'
-        f'{h["icon"]}'
-        "</span></span>"
-        f'<span class="highlight-label">{esc(h["label"])}</span>'
-        "</a></div>"
-        for h in highlights
+    progress_html = "".join(
+        f'<button type="button" class="progress-seg{" is-active" if i == 0 else ""}" '
+        f'data-go="{i}" aria-label="Go to slide {s["num"]}: {esc(s["chapter"])}" '
+        f'aria-current="{"step" if i == 0 else "false"}">'
+        '<span class="progress-seg-bar"></span></button>'
+        for i, s in enumerate(slides)
     )
 
-    posts_html = "".join(render_tile(p) for p in posts)
+    slides_html = []
+    for i, s in enumerate(slides):
+        num = s["num"]
+        has_panel = bool(s.get("panel_html"))
+        if s.get("actions_html"):
+            actions_block = f'<div class="slide-actions">{s["actions_html"]}</div>'
+        elif has_panel:
+            actions_block = (
+                f'<div class="slide-actions">'
+                f'<a class="btn btn-ink js-open-panel" href="#panel-{num}" data-slide-idx="{i}" '
+                f'aria-expanded="false" aria-controls="panel-{num}">Know more</a>'
+                f"</div>"
+            )
+        else:
+            actions_block = ""
 
-    # Experience tab (newest first; CuriousPi marked MBA dissertation project, not counted in 20 months)
-    exp_html = []
-    for item in data["experience"].get("items", []):
-        dates = f"{item.get('startDate', '')} – {item.get('endDate', '')}".strip(" –")
-        meta = " · ".join(x for x in [item.get("type", ""), item.get("location", "")] if x)
-        hl_html = "".join(f"<li>{esc(h)}</li>" for h in item.get("highlights", []))
-        hl_block = f'<ul class="entry-list">{hl_html}</ul>' if hl_html else ""
-        note_html = f'<p class="entry-note">{esc(item["storyNote"])}</p>' if item.get("storyNote") else ""
-        ext = safe_url(item.get("link"))
-        ext_html = f'<p class="entry-link"><a href="{esc(ext)}" target="_blank" rel="noopener noreferrer">{esc(item.get("organization", ""))} on LinkedIn</a></p>' if ext else ""
-        heading = item.get("displayTitle") or item.get("role", "")
-        date_html = "" if item.get("displayTitle") else f'<span class="entry-date">{esc(dates)}</span>'
-        body_text = item.get("headline") or item.get("summary", "")
-        exp_html.append(
-            '<article class="plain-entry">'
-            '<div class="entry-head-row">'
-            f'<div><h3 class="entry-title">{esc(heading)}</h3>'
-            f'<p class="entry-org">{esc(item.get("organization", ""))}</p></div>'
-            f"{date_html}"
-            "</div>"
-            f'<p class="entry-meta">{esc(meta)}</p>'
-            f'<p class="entry-body">{esc(body_text)}</p>'
-            f"{hl_block}{note_html}{ext_html}"
-            "</article>"
-        )
+        panel_block = ""
+        if has_panel:
+            panel_block = f"""
+        <aside class="know-panel" id="panel-{num}" role="dialog" aria-modal="true" aria-labelledby="panel-title-{num}" data-accent="{esc(s["accent"])}" aria-hidden="true">
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="panel-kicker">Know more</span>
+              <h3 class="panel-title" id="panel-title-{num}">{esc(s["panel_title"])}</h3>
+            </div>
+            <button type="button" class="panel-close" aria-label="Close {esc(s["panel_title"])} details">{CLOSE_ICON}<span>Close</span></button>
+          </div>
+          <div class="panel-body">
+            {s["panel_html"]}
+          </div>
+        </aside>"""
 
-    # About tab: 3 short skill groups (Product, Data, Build), education (full B.Voc name ONLY here & detail files), awards, agent files
-    skill_groups = "".join(
-        '<div class="about-sub">'
-        f'<h3>{esc(g["name"])}</h3>'
-        f'<p>{esc(", ".join(g["items"]))}.</p>'
-        "</div>"
-        for g in data["skills"].get("groups", [])
-    )
-
-    edu_html = []
-    for ed in data["education"].get("items", []):
-        dates = f"{ed.get('startDate', '')} – {ed.get('endDate', '')}".strip(" –")
-        meta = " · ".join(x for x in [dates, ed.get("grade", "")] if x)
-        edu_html.append(
-            '<div class="about-sub">'
-            f'<h3>{esc(ed.get("degree", ""))}</h3>'
-            f'<p class="entry-org">{esc(ed.get("institution", ""))}</p>'
-            f'<p class="entry-meta">{esc(meta)}</p>'
-            "</div>"
-        )
-
-    awards_html = [
-        f'<li><strong>{esc(a["title"])}</strong> — {esc(a["issuer"])} ({esc(a["date"])})</li>'
-        for a in data["achievements"].get("items", [])
-        if a.get("category", "").lower() != "volunteering"
-    ] + [
-        f'<li><strong>{esc(c["placement"])}</strong> — {esc(c["name"])}, {esc(c["organizer"])} ({esc(c["date"])})</li>'
-        for c in data["competitions"].get("items", [])
-    ]
-
-    agent_files = [
-        ("projects/", "Case study pages", "./projects/"),
-        ("llms.txt", "Agent guide", "./llms.txt"),
-        ("llms-full.txt", "Full plain text", "./llms-full.txt"),
-        ("sitemap.xml", "XML sitemap", "./sitemap.xml"),
-        ("robots.txt", "Crawler rules", "./robots.txt"),
-        ("data/profile.json", "Profile", "./data/profile.json"),
-        ("data/experience.json", "Experience", "./data/experience.json"),
-        ("data/projects.json", "Projects", "./data/projects.json"),
-        ("data/education.json", "Education", "./data/education.json"),
-        ("data/achievements.json", "Achievements", "./data/achievements.json"),
-        ("data/competitions.json", "Competitions", "./data/competitions.json"),
-        ("data/skills.json", "Skills", "./data/skills.json"),
-        ("data/conversations.json", "Pre-written answers", "./data/conversations.json"),
-    ]
-    agent_html = "".join(
-        f'<li><a href="{esc(href)}">{esc(lbl)}</a> — {esc(desc)}</li>'
-        for lbl, desc, href in agent_files
-    )
+        slides_html.append(f"""      <article class="slide-entry{" is-active" if i == 0 else ""}" id="story-{num}" data-slide="{num}" data-accent="{esc(s["accent"])}" aria-label="{esc(s["chapter"])}">
+        <div class="slide-layout">
+          <div class="slide-copy">
+            <p class="slide-chapter">{esc(s["chapter"])}</p>
+            <h2 class="slide-title">{esc(s["title"])}</h2>
+            <p class="slide-body">{esc(s["body"])}</p>
+            {actions_block}
+          </div>
+          {s["visual_html"]}
+        </div>{panel_block}
+      </article>""")
 
     project_alt_links = "\n".join(
         f'  <link rel="alternate" type="text/html" href="./projects/{esc(p["slug"])}/" title="{esc(p["shortTitle"])}">'
@@ -444,15 +1025,17 @@ def generate_index_html(data: dict) -> str:
   <meta name="author" content="{esc(display_name)}">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="ZlgjjXDEqUTOeEYl9gBoo7s-CA_JqIEXYgzNgac6bZI" />
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FAFAF8">
   <script>document.documentElement.classList.add("js");</script>
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{esc(name_line)}">
   <meta property="og:description" content="{esc(profile.get('summary', ''))}">
-  <meta property="og:image" content="{esc(avatar)}">
+  <meta property="og:image" content="{esc(site_url + 'assets/images/profile-photo.jpg')}">
 
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
   <link rel="canonical" href="{esc(site_url)}">
+  <link rel="alternate" type="text/html" href="./details/" title="Full Details">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM Discovery Guide">
   <link rel="alternate" type="text/plain" href="./llms-full.txt" title="Full Portfolio Context">
   <link rel="alternate" type="application/json" href="./data/profile.json" title="Profile JSON">
@@ -475,283 +1058,232 @@ def generate_index_html(data: dict) -> str:
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
 </head>
-<body>
-  <aside class="ig-sidebar" aria-label="Primary navigation">
-    <a href="#tab/posts" class="sidebar-brand" data-nav="home">{esc(handle)}</a>
-    <nav class="sidebar-nav">
-      <button type="button" class="snav-btn is-active" data-nav="home" aria-label="Home">
-        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-        <span class="snav-label">Home</span>
-      </button>
-      <button type="button" class="snav-btn" id="sidebar-search-btn" data-nav="search" aria-expanded="false" aria-controls="search-drawer" aria-label="Search">
-        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="snav-label">Search</span>
-      </button>
-      <button type="button" class="snav-btn" data-nav="messages" aria-label="Messages">
-        <span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.7 13.8l11.8-10.3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
-        <span class="snav-label">Messages</span>
-      </button>
-      <button type="button" class="snav-btn snav-profile-btn" data-nav="profile" aria-label="Profile">
-        <span class="snav-icon"><img src="{esc(avatar)}" alt="" width="24" height="24"></span>
-        <span class="snav-label">Profile</span>
-      </button>
-    </nav>
-  </aside>
+<body class="is-home-view">
+  <a class="skip-link" href="#story-1">Skip to story</a>
 
-  <aside class="search-drawer" id="search-drawer" aria-label="Search portfolio" hidden>
-    <div class="search-drawer-head">
-      <h2>Search</h2>
-      <button type="button" class="drawer-close-btn" id="search-drawer-close" aria-label="Close search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="search-drawer-input-wrap">
-      <input type="search" id="ig-search-input" placeholder="Search posts, work, skills…" aria-label="Search posts, work, or skills" autocomplete="off">
-    </div>
-    <div class="search-results" id="ig-search-results" role="listbox">
-      <p class="search-hint">Try: GradRight, CuriousPi, Compost360, Chess Lens, SQL.</p>
-    </div>
-  </aside>
-
-  <header class="mobile-topbar">
-    <span class="mobile-handle">{esc(handle)}</span>
-  </header>
-
-  <div class="app-stage">
-    <main class="page-shell" id="main-content">
-      <p class="agent-banner">
-        {esc(profile.get('agentBanner', "You're viewing the human version. LLM or agent?"))}
-        <a href="./llms-full.txt">{esc(profile.get('agentBannerLinkText', 'Read the full profile.'))}</a>
-      </p>
-
-      <div class="status-banner" id="error-banner" role="alert" hidden></div>
-
-      <!-- Profile Header -->
-      <section class="profile-header" id="profile-section" aria-label="Profile header">
-        <div class="avatar-col">
-          <button type="button" class="avatar-ring-btn" id="avatar-story-btn" aria-label="Open About stories">
-            <span class="avatar-ring">
-              <span class="avatar-inner">
-                <img id="profile-avatar" src="{esc(avatar)}" alt="{esc(display_name)}" width="120" height="120">
-              </span>
-            </span>
-          </button>
+  <!-- Layer 1: Home -->
+  <section class="home-screen" id="home" aria-label="Introduction">
+    <header class="home-header">
+      <a class="home-brand" href="./">{esc(display_name)}</a>
+      <a class="home-agent-link" href="./llms-full.txt">For AI agents</a>
+    </header>
+    <main class="home-main">
+      <div class="home-copy">
+        <h1 class="home-headline">I turn messy problems into products.</h1>
+        <p class="home-sub">Varun Dev Sharma · Product Intern at GradRight · MBA at DEI '27</p>
+        <div class="home-actions">
+          <a class="btn btn-primary" href="#story/1" id="btn-start-story">See my story</a>
+          <a class="text-link" href="./details/" id="btn-view-detail">View in detail</a>
         </div>
-
-        <div class="profile-info">
-          <div class="profile-top-row">
-            <span class="profile-handle" id="profile-username">{esc(handle)}</span>
-            <div class="profile-actions desktop-actions">
-              <a class="btn btn-primary" href="{esc(linkedin)}" target="_blank" rel="noopener noreferrer">Follow</a>
-              <button type="button" class="btn btn-secondary" id="btn-open-dm">Message</button>
-              <a class="btn btn-secondary" href="mailto:{esc(email)}">Email</a>
-            </div>
-          </div>
-
-          <div class="bio-block">
-            <h1 class="display-name" id="profile-name-line">{esc(name_line)}</h1>
-            <div class="bio-lines" id="profile-bio">{bio_html}</div>
-            <p class="bio-link-row">
-              <a href="{esc(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </p>
-          </div>
-        </div>
-
-        <div class="profile-actions mobile-actions">
-          <a class="btn btn-primary" href="{esc(linkedin)}" target="_blank" rel="noopener noreferrer">Follow</a>
-          <button type="button" class="btn btn-secondary" id="btn-open-dm-mobile">Message</button>
-          <a class="btn btn-secondary" href="mailto:{esc(email)}">Email</a>
-        </div>
-      </section>
-
-      <!-- Highlights (4 solid colour covers with 2px line icons) -->
-      <section class="highlights-section" aria-label="Story highlights">
-        <div class="highlights-track" id="highlights-track" role="list">{highlights_html}</div>
-      </section>
-
-      <!-- Tabs (Posts, Experience, About) -->
-      <section class="tabs-section" aria-label="Portfolio sections">
-        <div class="tabs-bar" role="tablist" aria-label="Profile tabs">
-          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-posts" id="tab-posts" data-tab="posts">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            <span>Posts</span>
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-experience" id="tab-experience" data-tab="experience">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            <span>Experience</span>
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-about" id="tab-about" data-tab="about">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>About</span>
-          </button>
-        </div>
-
-        <div class="tab-panel is-active" id="panel-posts" role="tabpanel" aria-labelledby="tab-posts">
-          <h2 class="panel-heading">Posts</h2>
-          <div class="posts-grid" id="posts-grid">{posts_html}</div>
-        </div>
-
-        <div class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience">
-          <h2 class="panel-heading">Experience</h2>
-          <div class="plain-list" id="experience-list">{"".join(exp_html)}</div>
-        </div>
-
-        <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
-          <h2 class="panel-heading">About</h2>
-          <div class="about-layout" id="about-layout">
-            <section class="about-block" id="skills-section">
-              <h2>Skills</h2>
-              {skill_groups}
-            </section>
-            <section class="about-block" id="education-section">
-              <h2>Education</h2>
-              {"".join(edu_html)}
-            </section>
-            <section class="about-block" id="awards-section">
-              <h2>Awards and competitions</h2>
-              <ul class="plain-bullets">{"".join(awards_html)}</ul>
-            </section>
-            <section class="about-block" id="agent-data-section">
-              <h2>Agent files</h2>
-              <ul class="plain-bullets">{agent_html}</ul>
-            </section>
-          </div>
-        </div>
-      </section>
+      </div>
+      <div class="home-media">
+        <img class="home-photo" src="{esc(avatar)}" alt="Portrait of {esc(display_name)}" width="640" height="640">
+      </div>
     </main>
+  </section>
 
-    {render_footer(profile, "./")}
-  </div>
+  <!-- Layers 2 & 3: Story Deck & Know More Panels -->
+  <section class="deck" id="story-deck" aria-label="Portfolio story" data-accent="neutral">
+    <div class="sr-only" id="deck-live" aria-live="polite" aria-atomic="true"></div>
 
-  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <button type="button" class="mnav-btn is-active" data-nav="home" aria-label="Home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-    </button>
-    <button type="button" class="mnav-btn" data-nav="search" aria-label="Search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <button type="button" class="mnav-btn" data-nav="messages" aria-label="Messages">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.5 10.8l7.2 3 3 7.2L21.5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-    </button>
-    <button type="button" class="mnav-btn mnav-avatar-btn" data-nav="profile" aria-label="Profile">
-      <img src="{esc(avatar)}" alt="" width="24" height="24">
-    </button>
-  </nav>
-
-  <!-- Post View Modal -->
-  <div class="modal-overlay post-modal-overlay" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title" hidden>
-    <button type="button" class="modal-nav-arrow modal-prev" id="post-prev-btn" aria-label="Previous post">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-
-    <div class="post-modal-card">
-      <button type="button" class="modal-close-btn" id="post-close-btn" aria-label="Close post">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-
-      <div class="post-modal-media" id="post-modal-media">
-        <img id="post-modal-img" src="./assets/images/profile-photo.jpg" alt="" hidden>
-        <div class="post-modal-solid" id="post-modal-solid" hidden>
-          <span class="solid-title" id="post-modal-solid-title"></span>
-          <span class="solid-problem" id="post-modal-solid-problem"></span>
-        </div>
-      </div>
-
-      <div class="post-modal-side">
-        <div class="post-modal-header">
-          <img class="mini-avatar" src="{esc(avatar)}" alt="" width="32" height="32">
-          <div class="post-modal-author">
-            <strong>{esc(handle)}</strong>
-            <span id="post-modal-subtitle"></span>
-          </div>
-        </div>
-        <div class="post-modal-body" id="post-modal-body">
-          <h2 id="post-modal-title"></h2>
-          <div class="ig-caption" id="post-modal-caption"></div>
-        </div>
-        <div class="post-modal-footer">
-          <button type="button" class="post-foot-btn" id="post-copy-link-btn">Copy link</button>
-          <button type="button" class="post-foot-btn" id="post-message-btn">Message</button>
-          <a class="post-foot-link" id="post-case-study-link" href="./projects/" hidden>Full page</a>
-        </div>
+    <div class="deck-chrome">
+      <div class="deck-progress" role="group" aria-label="Story progress">{progress_html}</div>
+      <div class="deck-bar">
+        <span class="deck-counter" id="deck-counter">01 / 0{total}</span>
+        <a class="deck-close" id="deck-close-btn" href="#home">{CLOSE_ICON}<span>Close</span></a>
       </div>
     </div>
 
-    <button type="button" class="modal-nav-arrow modal-next" id="post-next-btn" aria-label="Next post">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
+    <div class="deck-stage" id="deck-stage">
+      <button type="button" class="deck-tap deck-tap-prev" id="deck-tap-prev" aria-label="Previous slide" tabindex="-1"></button>
+      <button type="button" class="deck-tap deck-tap-next" id="deck-tap-next" aria-label="Next slide" tabindex="-1"></button>
 
-  <!-- Story Viewer (image or solid colour, text below, progress bars, Reply to know more) -->
-  <div class="story-overlay" id="story-viewer" role="dialog" aria-modal="true" aria-labelledby="story-deck-title" hidden>
-    <div class="story-stage" id="story-stage">
-      <div class="story-progress-bar" id="story-progress" aria-hidden="true"></div>
-      <div class="story-header">
-        <div class="story-deck-info">
-          <span class="story-deck-icon" id="story-deck-icon"></span>
-          <strong id="story-deck-title"></strong>
-        </div>
-        <button type="button" class="story-ctrl-btn" id="story-close-btn" aria-label="Close story">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <button type="button" class="story-tap tap-prev" id="story-tap-prev" aria-label="Previous slide"></button>
-      <button type="button" class="story-tap tap-next" id="story-tap-next" aria-label="Next slide"></button>
-      <div class="story-body-area" id="story-body-area">
-        <div class="story-media-wrap" id="story-media-wrap" hidden>
-          <img id="story-image" src="./assets/images/profile-photo.jpg" alt="">
-        </div>
-        <div class="story-text-card">
-          <span class="story-accent-line" id="story-accent-line"></span>
-          <p class="story-caption" id="story-caption"></p>
-        </div>
-      </div>
-      <div class="story-footer">
-        <button type="button" class="story-reply-btn" id="story-reply-btn">Reply to know more</button>
-      </div>
+      <button type="button" class="deck-arrow deck-arrow-prev" id="deck-prev-btn" aria-label="Previous slide">{ARROW_LEFT_ICON}</button>
+      <button type="button" class="deck-arrow deck-arrow-next" id="deck-next-btn" aria-label="Next slide">{ARROW_RIGHT_ICON}</button>
+
+{chr(10).join(slides_html)}
     </div>
-  </div>
 
-  <!-- Pre-written answers DMs -->
-  <div class="modal-overlay dm-overlay" id="dm-overlay" role="dialog" aria-modal="true" aria-labelledby="dm-thread-title" hidden>
-    <div class="dm-shell view-inbox" id="dm-shell">
-      <aside class="dm-inbox" aria-label="Topics">
-        <div class="dm-inbox-header">
-          <div>
-            <h2>Messages</h2>
-            <span class="dm-prewritten-note">Pre-written answers</span>
-          </div>
-          <button type="button" class="dm-close-btn" id="dm-close-inbox-btn" aria-label="Close messages">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-        <div class="dm-thread-list" id="dm-thread-list" role="list"></div>
-      </aside>
-      <section class="dm-thread" aria-label="Pre-written story">
-        <header class="dm-thread-header">
-          <button type="button" class="dm-back-btn" id="dm-back-btn" aria-label="Back to topics">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="dm-thread-meta">
-            <h2 id="dm-thread-title"></h2>
-            <p>Pre-written answers</p>
-          </div>
-          <button type="button" class="dm-close-btn" id="dm-close-thread-btn" aria-label="Close messages">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </header>
-        <div class="dm-messages" id="dm-messages" role="log" aria-live="polite"></div>
-        <div class="dm-prompts" id="dm-prompts" aria-label="Questions"></div>
-      </section>
+    <div class="deck-mobile-nav">
+      <button type="button" class="btn btn-outline" id="deck-mobile-prev">Back</button>
+      <span class="deck-mobile-hint" id="deck-mobile-hint">01 / 0{total}</span>
+      <button type="button" class="btn btn-outline" id="deck-mobile-next">Next</button>
     </div>
-  </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="panel-backdrop" id="panel-backdrop" aria-hidden="true"></div>
+  </section>
 
-  <script src="./js/data.js" defer></script>
-  <script src="./js/stories.js" defer></script>
-  <script src="./js/messages.js" defer></script>
   <script src="./js/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def generate_details_html(data: dict) -> str:
+    profile = data["profile"]
+    display_name = profile.get("displayName", "Varun Dev Sharma")
+    site_url = profile.get("siteUrl", "https://thevee7.github.io/Portfolio/")
+    projects = data["projects"].get("items", [])
+    primary = [p for p in projects if not p.get("agentOnly")]
+    other = [p for p in projects if p.get("agentOnly")]
+
+    def render_proj_entry(p: dict) -> str:
+        meta = " · ".join(x for x in [p.get("category", ""), p.get("year", ""), p.get("status", "")] if x)
+        parts = [
+            f'<article class="doc-entry" id="proj-{esc(p["slug"])}">',
+            f'<h3>{esc(p["title"])}</h3>',
+            f'<p class="doc-meta">{esc(meta)}</p>',
+        ]
+        if p.get("summary"):
+            parts.append(f'<p>{esc(p["summary"])}</p>')
+        if p.get("problem"):
+            parts.append(f'<p><strong>Problem:</strong> {esc(p["problem"])}</p>')
+        if p.get("role"):
+            parts.append(f'<p><strong>Role:</strong> {esc(p["role"])}</p>')
+        if p.get("whatIDid"):
+            li = "".join(f"<li>{esc(w)}</li>" for w in p["whatIDid"])
+            parts.append(f'<ul class="doc-list">{li}</ul>')
+        if p.get("result"):
+            li = "".join(f"<li>{esc(r)}</li>" for r in p["result"])
+            parts.append(f'<ul class="doc-list">{li}</ul>')
+        if p.get("planned"):
+            li = "".join(f"<li>Planned (not built): {esc(x)}</li>" for x in p["planned"])
+            parts.append(f'<ul class="doc-list">{li}</ul>')
+        links = [f'<a href="../projects/{esc(p["slug"])}/">Case study page</a>']
+        for lk in p.get("proofLinks", []):
+            u = safe_url(lk.get("url"))
+            if u:
+                links.append(f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(lk["label"])}</a>')
+        parts.append(f'<div class="doc-links">{"".join(links)}</div>')
+        parts.append("</article>")
+        return "".join(parts)
+
+    exp_entries = []
+    for e in data["experience"].get("items", []):
+        dates = f"{e.get('startDate', '')} – {e.get('endDate', '')}".strip(" –")
+        meta = " · ".join(x for x in [e.get("organization", ""), e.get("type", ""), dates, e.get("location", "")] if x)
+        hl = "".join(f"<li>{esc(h)}</li>" for h in e.get("highlights", []))
+        hl_html = f'<ul class="doc-list">{hl}</ul>' if hl else ""
+        note_html = f'<p class="doc-meta">{esc(e["storyNote"])}</p>' if e.get("storyNote") else ""
+        lk = safe_url(e.get("link"))
+        lk_html = f'<div class="doc-links"><a href="{esc(lk)}" target="_blank" rel="noopener noreferrer">{esc(e.get("organization", ""))} on LinkedIn</a></div>' if lk else ""
+        exp_entries.append(
+            f'<article class="doc-entry">'
+            f'<h3>{esc(e.get("displayTitle") or e.get("role", ""))}</h3>'
+            f'<p class="doc-meta">{esc(meta)}</p>'
+            f'<p>{esc(e.get("headline") or e.get("summary", ""))}</p>'
+            f"{hl_html}{note_html}{lk_html}</article>"
+        )
+
+    edu_entries = "".join(
+        f'<article class="doc-entry">'
+        f'<h3>{esc(ed.get("degree", ""))}</h3>'
+        f'<p class="doc-meta">{esc(ed.get("institution", ""))} · {esc(ed.get("startDate", ""))} – {esc(ed.get("endDate", ""))}</p>'
+        f'<p>{esc(ed.get("grade", ""))}</p></article>'
+        for ed in data["education"].get("items", [])
+    )
+
+    skills_entries = "".join(
+        f'<article class="doc-entry">'
+        f'<h3>{esc(g["name"])}</h3>'
+        f'<p>{esc(", ".join(g["items"]))}.</p></article>'
+        for g in data["skills"].get("groups", [])
+    )
+
+    awards_li = [
+        f'<li><strong>{esc(a["title"])}</strong> — {esc(a["issuer"])} ({esc(a["date"])}). {esc(a.get("detail") or a.get("summary", ""))}</li>'
+        for a in data["achievements"].get("items", [])
+        if a.get("category", "").lower() != "volunteering"
+    ] + [
+        f'<li><strong>{esc(c["placement"])}</strong> — {esc(c["name"])}, {esc(c["organizer"])} ({esc(c["date"])}). {esc(c.get("summary", ""))}</li>'
+        for c in data["competitions"].get("items", [])
+    ]
+
+    email = profile.get("email", "")
+    linkedin = safe_url(profile.get("website", {}).get("url"))
+    github = safe_url(profile.get("github", {}).get("url"))
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Details — {esc(display_name)}</title>
+  <meta name="description" content="Complete plain-text portfolio details for {esc(display_name)}: case studies, experience, education, skills, awards, and contact.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="canonical" href="{esc(site_url)}details/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="doc-shell">
+    <header class="doc-header">
+      <a class="doc-brand" href="../">{esc(display_name)}</a>
+      <nav class="doc-nav" aria-label="Primary">
+        <a href="../#story/1">See story</a>
+        <a href="../llms-full.txt">For AI agents</a>
+      </nav>
+    </header>
+
+    <div class="doc-hero">
+      <h1>Details</h1>
+      <p class="doc-lead">{esc(profile.get("summary", ""))}</p>
+    </div>
+
+    <nav class="jump-bar" aria-label="Jump to section">
+      <a href="#case-studies">Case studies</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#awards">Awards</a>
+      <a href="#other-projects">Other projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="doc-section" id="case-studies">
+      <h2>Case studies</h2>
+      {"".join(render_proj_entry(p) for p in primary)}
+    </section>
+
+    <section class="doc-section" id="experience">
+      <h2>Experience</h2>
+      {"".join(exp_entries)}
+    </section>
+
+    <section class="doc-section" id="education">
+      <h2>Education</h2>
+      {edu_entries}
+    </section>
+
+    <section class="doc-section" id="skills">
+      <h2>Skills</h2>
+      {skills_entries}
+    </section>
+
+    <section class="doc-section" id="awards">
+      <h2>Awards and competitions</h2>
+      <ul class="doc-list">{"".join(awards_li)}</ul>
+    </section>
+
+    <section class="doc-section" id="other-projects">
+      <h2>Other projects</h2>
+      {"".join(render_proj_entry(p) for p in other)}
+    </section>
+
+    <section class="doc-section" id="contact">
+      <h2>Contact</h2>
+      <p>Location: {esc(profile.get("location", ""))}</p>
+      <div class="doc-links">
+        <a href="mailto:{esc(email)}">{esc(email)}</a>
+        <a href="{esc(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="{esc(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
+  </main>
+  {render_footer(profile, "../")}
 </body>
 </html>
 """
@@ -767,7 +1299,7 @@ def generate_projects_index(data: dict) -> str:
         f'<article class="cs-section">'
         f'<h2><a class="cs-proof-link" href="./{esc(p["slug"])}/">{esc(p["shortTitle"])}</a></h2>'
         f'<p>{esc(p["summary"])}</p>'
-        f'</article>'
+        f"</article>"
         for p in primary
     )
     return f"""<!DOCTYPE html>
@@ -777,6 +1309,7 @@ def generate_projects_index(data: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — {esc(display_name)}</title>
   <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
   <link rel="canonical" href="{esc(site_url)}projects/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -846,10 +1379,7 @@ def generate_project_page(data: dict, p: dict) -> str:
         }
     )
 
-    ld = {
-        "@context": "https://schema.org",
-        "@graph": graph,
-    }
+    ld = {"@context": "https://schema.org", "@graph": graph}
 
     gallery = "".join(
         f'<figure class="cs-figure"><img src="{esc(root_rel(m["src"], "../../"))}" alt="{esc(m["alt"])}">'
@@ -888,6 +1418,7 @@ def generate_project_page(data: dict, p: dict) -> str:
   <title>{esc(p["shortTitle"])} — {esc(display_name)}</title>
   <meta name="description" content="{esc(p.get('summary', ''))}">
   <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
   <link rel="canonical" href="{esc(page_url)}">
   <script type="application/ld+json">
   {json.dumps(ld, indent=2, ensure_ascii=False)}
@@ -943,6 +1474,7 @@ def generate_llms_txt(data: dict) -> str:
         "",
         "## Files",
         "",
+        "- [details/](details/): Plain single-page summary with everything.",
         "- [llms-full.txt](llms-full.txt): Full plain-text context.",
         "- [sitemap.xml](sitemap.xml): XML sitemap.",
         "- [data/profile.json](data/profile.json), [experience.json](data/experience.json), [projects.json](data/projects.json), [education.json](data/education.json), [achievements.json](data/achievements.json), [competitions.json](data/competitions.json), [skills.json](data/skills.json), [conversations.json](data/conversations.json).",
@@ -1060,6 +1592,7 @@ def generate_sitemap(data: dict) -> str:
     lastmod = profile.get("lastUpdated", "2026-12-23")
     entries = [
         (site_url, "1.0"),
+        (site_url + "details/", "0.9"),
         (site_url + "projects/", "0.9"),
         *[(f"{site_url}projects/{p['slug']}/", "0.8") for p in data["projects"].get("items", [])],
         (site_url + "llms.txt", "0.9"),
@@ -1079,6 +1612,8 @@ def main() -> None:
         for k in ("profile", "experience", "projects", "education", "achievements", "competitions", "skills", "conversations")
     }
     (ROOT / "index.html").write_text(generate_index_html(data), encoding="utf-8")
+    DETAILS_DIR.mkdir(parents=True, exist_ok=True)
+    (DETAILS_DIR / "index.html").write_text(generate_details_html(data), encoding="utf-8")
     PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
     (PROJECTS_DIR / "index.html").write_text(generate_projects_index(data), encoding="utf-8")
     for p in data["projects"].get("items", []):
@@ -1088,7 +1623,7 @@ def main() -> None:
     (ROOT / "llms.txt").write_text(generate_llms_txt(data), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(generate_llms_full_txt(data), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(generate_sitemap(data), encoding="utf-8")
-    print("Built index.html, projects/, llms.txt, llms-full.txt, sitemap.xml.")
+    print("Built index.html, details/, projects/, llms.txt, llms-full.txt, sitemap.xml.")
 
 
 if __name__ == "__main__":

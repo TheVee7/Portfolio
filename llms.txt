@@ -20,6 +20,7 @@ No JavaScript is required to read any page on this site.
 
 ## Files
 
+- [details/](details/): Plain single-page summary with everything.
 - [llms-full.txt](llms-full.txt): Full plain-text context.
 - [sitemap.xml](sitemap.xml): XML sitemap.
 - [data/profile.json](data/profile.json), [experience.json](data/experience.json), [projects.json](data/projects.json), [education.json](data/education.json), [achievements.json](data/achievements.json), [competitions.json](data/competitions.json), [skills.json](data/skills.json), [conversations.json](data/conversations.json).
