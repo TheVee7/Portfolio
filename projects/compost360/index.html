@@ -1,78 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compost360 — Varun Dev Sharma</title>
-  <meta name="description" content="A field problem from Nagar Nigam, built into a working prototype.">
-  <meta name="robots" content="index, follow">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Compost360 — Varun Dev Sharma">
-  <meta property="og:description" content="A field problem from Nagar Nigam, built into a working prototype.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compost360 · Varun Dev Sharma</title>
+  <meta name="description" content="I helped build a sensor kit that fits existing composters and shows whether waste is breaking down.">
+  <meta name="theme-color" content="#faf9f4">
+  <meta property="og:title" content="Compost360 · Varun Dev Sharma">
+  <meta property="og:description" content="I helped build a sensor kit that fits existing composters and shows whether waste is breaking down.">
+  <meta property="og:image" content="https://thevee7.github.io/Portfolio/assets/images/profile-photo.jpg">
   <meta property="og:url" content="https://thevee7.github.io/Portfolio/projects/compost360/">
-  <meta property="og:image" content="https://thevee7.github.io/Portfolio/assets/images/projects/compost360/compost360-device.jpg">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://thevee7.github.io/Portfolio/projects/compost360/">
-  <link rel="alternate" type="text/markdown" href="./index.md" title="Markdown version">
-  <script type="application/ld+json">
-  {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CreativeWork",
-      "name": "Compost360 — Smart Compost Monitoring System",
-      "url": "https://thevee7.github.io/Portfolio/projects/compost360/",
-      "description": "A field problem from Nagar Nigam, built into a working prototype.",
-      "keywords": "DS18B20, Capacitive Moisture Sensor, Python / Flask, K-Nearest Neighbors, Prototyping",
-      "author": {
-        "@id": "https://thevee7.github.io/Portfolio/#person"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Varun Dev Sharma",
-          "item": "https://thevee7.github.io/Portfolio/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Projects",
-          "item": "https://thevee7.github.io/Portfolio/projects/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Compost360",
-          "item": "https://thevee7.github.io/Portfolio/projects/compost360/"
-        }
-      ]
-    }
-  ]
-}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../assets/icons/favicon.svg">
+  <link rel="alternate" type="text/markdown" href="./index.md">
+  <link rel="alternate" type="text/plain" href="../../llms-full.txt">
+  <link rel="alternate" type="application/json" href="../../data/portfolio.json">
   <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Compost360",
+  "author": {
+    "@type": "Person",
+    "@id": "https://thevee7.github.io/Portfolio/#varun",
+    "name": "Varun Dev Sharma",
+    "url": "https://thevee7.github.io/Portfolio/",
+    "image": "https://thevee7.github.io/Portfolio/assets/images/profile-photo.jpg",
+    "email": "varundevsharma.work@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/varun-dev-sharma-b88260259",
+      "https://github.com/TheVee7"
+    ],
+    "description": "I’m Varun, an MBA student with about 20 months of internship experience. I’ve worked directly with founders on AI and physical products.",
+    "knowsAbout": [
+      "Product Management",
+      "Product Incubation",
+      "User Research",
+      "Qualitative Research",
+      "Market Research",
+      "Strategic Planning",
+      "Operations Management",
+      "Process Optimisation",
+      "Sustainability",
+      "Go-to-Market",
+      "SOPs & Operations",
+      "Stakeholder Coordination",
+      "SQL / MySQL",
+      "Python (Pandas, NumPy, Matplotlib)",
+      "Power BI",
+      "Advanced Excel & Google Sheets",
+      "Data Analysis & Business Analysis",
+      "EDA & Statistical Analysis",
+      "A/B Testing",
+      "Carbon Accounting",
+      "AI-assisted app development",
+      "API integration",
+      "Prompt engineering",
+      "AI product research and evaluation",
+      "Machine learning",
+      "Gemini API",
+      "Flutter",
+      "ESP32 prototyping",
+      "Git / GitHub",
+      "Jupyter and Flask",
+      "Stockfish"
+    ]
+  },
+  "url": "https://thevee7.github.io/Portfolio/projects/compost360/",
+  "description": "I helped build a sensor kit that fits existing composters and shows whether waste is breaking down."
+}</script>
+  <script defer src="../../js/app.js"></script>
 </head>
-<body>
-  <main class="page-shell cs-shell">
-    <nav class="cs-breadcrumb"><a href="../../index.html">Varun Dev Sharma</a> / <a href="../">Projects</a> / <span>Compost360</span><a class="cs-breadcrumb-md" href="./index.md">Markdown</a></nav>
-    <article class="cs-article">
-      <header class="cs-hero">
-        <p class="entry-meta">Hardware + Software · 2024–2025 · Still a prototype</p>
-        <h1>Compost360 — Smart Compost Monitoring System</h1>
-        <p class="cs-lead">A field problem from Nagar Nigam, built into a working prototype.</p>
-      </header>
-      <figure class="cs-figure"><img src="../../assets/images/projects/compost360/compost360-device.jpg" alt="Handheld photograph of the Compost360 hardware device enclosure labeled Compost360: Revolutionizing waste management, Cloud storage, Powered by Python, and Wifi Connectivity"><figcaption>Compost360 hardware device prototype held in hand. The white enclosure is labeled Cloud storage, Powered by Python, and Wifi Connectivity, with USB power and sensor jumper leads.</figcaption></figure><figure class="cs-figure"><img src="../../assets/images/anveshna-2025.jpg" alt="Stage photograph at Anveshna regional showing the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (amount blurred), dated 30/01/2025"><figcaption>Award ceremony photo from Anveshna regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred).</figcaption></figure><figure class="cs-figure"><img src="../../assets/images/projects/compost360/anveshna-2025-interview.jpg" alt="Photograph of Varun Dev Sharma speaking into regional news microphones in front of the Anveshna 2025 backdrop"><figcaption>Media interview photo from Anveshna 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones.</figcaption></figure>
-      <section class="cs-section"><h2>Problem</h2><p>Some bulk waste generators fake compost piles or hand waste to the city vehicle, and many honest ones don&#x27;t know how to compost well.</p></section><section class="cs-section"><h2>My role</h2><p>Mentor: Dr. Yogita Jain.</p></section><section class="cs-section"><h2>What I did</h2><ul><li>Solution: a device that fits existing composters, tracks temperature and moisture, and uses machine learning to check the composting pattern.</li><li>Test: collected data from real compost on the Dayalbagh campus, and the system worked.</li><li>Stakeholders: a few Nagar Nigam officers liked the pitch, but were transferred before a field pilot.</li></ul></section><section class="cs-section"><h2>Result</h2><ul><li>3rd Prize, Anveshna regional. Still a prototype.</li></ul></section><section class="cs-section"><h2>Full detail</h2><ul><li>2024-2025. Mentor: Dr. Yogita Jain.</li><li>Idea came from the Nagar Nigam internship.</li><li>DS18B20 temperature and capacitive moisture sensors.</li><li>Python/Flask backend; K-Nearest Neighbors to predict decomposition stage and assess compost quality.</li><li>Stages: mesophilic, thermophilic, cooling, maturation.</li><li>Alerts owners to turn the pile or adjust moisture; helps city bodies plan inspections.</li><li>SDGs 11, 12, 13.</li><li>Still a prototype: not field-deployed, no automatic adjustments, and no dashboards or graphs claimed as results.</li></ul></section><section class="cs-section"><h2>Skills</h2><p>DS18B20, Capacitive Moisture Sensor, Python / Flask, K-Nearest Neighbors, Prototyping.</p></section><section class="cs-section"><h2>Links</h2><ul class="cs-proof-list"><li><a class="cs-proof-link" href="https://github.com/TheVee7/Compost360" target="_blank" rel="noopener noreferrer">Compost360 on GitHub</a></li></ul></section>
-    </article>
-    <nav class="cs-pager" aria-label="Project navigation"><a class="cs-pager-link is-next" href="../curiouspi/"><span class="cs-pager-label">Next →</span><span>CuriousPi</span></a></nav>
-  </main>
-  <footer class="site-footer"><div class="footer-links"><a href="../../projects/">Projects</a><a href="../../llms.txt">llms.txt</a><a href="../../llms-full.txt">llms-full.txt</a><a href="../../data/profile.json">JSON Data</a><a href="../../sitemap.xml">Sitemap</a><a href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/TheVee7" target="_blank" rel="noopener noreferrer">GitHub</a></div><p class="footer-copy">© 2026 Varun Dev Sharma</p></footer>
+<body class="inside">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header>
+    <a class="brand" href="../../"><img width="34" height="34" src="../../assets/icons/favicon.svg" alt="">Varun Dev Sharma</a>
+    <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+    <nav id="nav" aria-label="Main">
+      <a href="../../work/" >Work</a>
+      <a href="../../about/" >About</a>
+      <a class="ai" href="../../llms-full.txt">Are you an LLM? Start here</a>
+      <a class="resume" href="../../Varun-Dev-Sharma-Resume.pdf" download>Resume <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+    </nav>
+    <a class="button dark" href="mailto:varundevsharma.work@gmail.com">Let’s talk <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </header>
+  <main id="main"><article class="reading">
+    <div class="crumb"><a href="../../work/">← All work</a><small>06 / 11</small></div>
+    <h1 class="case-title">Compost360</h1>
+    <p class="lead">I helped build a sensor kit that fits existing composters and shows whether waste is breaking down.</p>
+
+    <p class="meta">2024–2025 · Still a prototype</p>
+    <div class="proof"><a class="link" href="https://github.com/TheVee7/Compost360">Compost360 on GitHub <span aria-hidden="true">↗</span></a></div>
+    <section class="point"><h2>The problem</h2><div><p>A pile of waste can look like compost during an inspection. Municipal teams need evidence of decomposition, and the people managing the pile need to know when to intervene.</p></div></section><section class="point"><h2>My role</h2><div><p>I helped build and test the monitoring prototype. My fieldwork with Agra Nagar Nigam gave me a perspective on what inspectors needed to verify.</p></div></section><section class="point"><h2>What I built</h2><div><p>We connected a DS18B20 temperature sensor and a capacitive moisture sensor to an ESP32. A Python and Flask backend used a k-nearest neighbours model to estimate the stage of decomposition from the readings.</p></div></section><section class="point"><h2>Campus testing</h2><div><p>We collected temperature and moisture readings from real compost on the Dayalbagh campus and used them to test the model.</p></div></section><section class="point"><h2>Key decisions</h2><div><p>We designed the kit to fit composters people already owned. It could prompt the operator to turn the pile or adjust moisture, leaving the physical work to them.</p></div></section><section class="point"><h2>Outcome</h2><div><p>The prototype worked in campus tests. We pitched it to municipal officers, but they were transferred before a field pilot could begin.</p><p>In 2025, our team won third prize at the Anveshna regional competition. I mentored two school students who presented with us.</p></div></section><section class="point"><h2>What I learned</h2><div><p>The campus test showed we could monitor a pile. We still needed to find out whether inspectors could use those readings in their day-to-day work.</p></div></section><section class="point"><h2>Extras</h2><div><p>Dr. Yogita Jain mentored the project.</p></div></section>
+    <p class="meta">DS18B20 · Capacitive Moisture Sensor · Python / Flask · K-Nearest Neighbors · Prototyping</p>
+    <div class="pictures"><figure><img loading="lazy" src="../../assets/images/projects/compost360/compost360-device.jpg" alt="Handheld photograph of the Compost360 hardware device enclosure labeled Compost360: Revolutionizing waste management, Cloud storage, Powered by Python, and Wifi Connectivity"></figure><figure><img loading="lazy" src="../../assets/images/anveshna-2025.jpg" alt="Stage photograph at Anveshna regional showing the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (amount blurred), dated 30/01/2025"></figure><figure><img loading="lazy" src="../../assets/images/projects/compost360/anveshna-2025-interview.jpg" alt="Photograph of Varun Dev Sharma speaking into regional news microphones in front of the Anveshna 2025 backdrop"></figure></div>
+    <a class="button primary" href="mailto:varundevsharma.work@gmail.com?subject=About%20Compost360">Ask me about this <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <nav class="pager" aria-label="More work"><a href="../../projects/curiouspi/">← CuriousPi</a><a href="../../projects/second-chance/">Second Chance →</a></nav>
+    </article></main>
+  <footer>
+    <div><a class="link" href="https://www.linkedin.com/in/varun-dev-sharma-b88260259">LinkedIn <span aria-hidden="true">↗</span></a><a class="link" href="https://github.com/TheVee7">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:varundevsharma.work@gmail.com">Email <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></svg></a></div>
+  </footer>
+</div>
+
 </body>
 </html>

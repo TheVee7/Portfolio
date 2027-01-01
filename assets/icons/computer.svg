@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 114" shape-rendering="crispEdges">
+ <defs>
+  <pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><path fill="#817aa5" d="M0 0h1v1H0zM2 2h1v1H2z"/></pattern>
+  <radialGradient id="glass" r="65%">
+   <stop stop-color="#133522"/>
+   <stop offset="1" stop-color="#03110c"/>
+  </radialGradient>
+  <path id="spark" d="M5 0h2v3h2v2h3v2H9v2H7v3H5V9H3V7H0V5h3V3h2Z"/>
+  <path id="plus" d="M2 0h1v2h2v1H3v2H2V3H0V2h2Z"/>
+  <path id="keys" d="M0 0h4v2H0zm5 0h4v2H5zm5 0h4v2h-4zm5 0h4v2h-4zm5 0h4v2h-4zm5 0h4v2h-4zm5 0h4v2h-4zm5 0h4v2h-4zm5 0h4v2h-4zm5 0h4v2h-4zm5 0h4v2h-4z"/>
+ </defs>
+ <g fill="#171934">
+  <path fill="#d9d7f0" d="M9 88h114v2h6v3h-4v3h-8v2h-10v3H95v3H25v-2H13v-3H7v-3H3v-5h6Z"/>
+  <path fill="#b4b1d5" d="M15 88h96v6H15zm17 10h56v4H32zm69-2h16v2h-16z"/>
+  <!-- Mouse cable -->
+  <path d="M97 76h24v2h4v2h2v7h-2v2h-3v2h-9v-2h8v-2h4v-7h-5v-2H97Z"/>
+  <!-- Case and rear vents -->
+  <path d="M33 13h61v2h5v2h4v3h4v4h2v51h-2v8h-3v4h-4v4H31v-3h-3V18h2v-3h3Z"/>
+  <path fill="#a9a4c6" d="M91 16h7v3h4v3h3v3h2v48h-2v8h-3v4h-4v3H88Z"/>
+  <path fill="#cbc8df" d="M91 16h6v3h4v3h3v3h2v11H92Z"/>
+  <path fill="url(#dots)" d="M92 60h14v13h-2v8h-3v4h-5v3h-4Z"/>
+  <path d="M96 30h2v20h-2zm4 2h2v18h-2zm4 2h1v16h-1z" fill="#4c4b69"/>
+  <path fill="#f5edd5" d="M33 15h55v2h3v2h1v66h-2v3H33v-2h-3V19h2v-2h1Z"/>
+  <path fill="#fffefa" d="M33 15h55v2H34v2h-2v65h-2V19h2v-2h1Z"/>
+  <path fill="#c6bdaf" d="M90 19h2v66h-2v3H33v-2h56V19Z"/>
+  <path d="M92 20h2v66h-2v2h-2v-4h2Z"/>
+  <!-- Inset screen -->
+  <path fill="#a99e94" d="M37 21h48v2h2v2h1v39h-2v2h-2v1H37v-1h-2v-2h-1V25h1v-2h2Z"/>
+  <path fill="#fff" d="M35 62h51V25h2v39h-2v2h-2v1H37v-1h-2Z"/>
+  <path d="M40 23h41v1h3v2h1v3h1v29h-1v3h-2v2h-3v1H41v-1h-3v-2h-2V27h2v-3h2Z"/>
+  <path fill="#050f12" d="M40 26h41v1h2v3h1v27h-1v3h-3v1H41v-1h-3V28h2Z"/>
+  <path fill="url(#glass)" d="M42 28h38v1h2v2h1v26h-2v2h-2v1H42v-1h-2v-2h-1V31h1v-2h2Z"/>
+  <path fill="#214331" d="M42 30h12v1h-9v2h-2v4h-2v-5h1Zm15 0h2v1h-2Z"/>
+  <path d="M36 72h10v9H36zM61 73h25v4H61Z"/>
+  <path fill="#ff8246" d="M38 74h6v5h-6Z"/>
+  <path fill="#fdf9ec" d="M39 74h3v1h-3z"/>
+  <path fill="#aba795" d="M61 77h25v1H61zm-25 4h10v1H36z"/>
+  <path fill="#86bd60" d="M81 80h4v2h-4z"/>
+  <path d="M24 88h75v3H24Z"/>
+  <!-- Plant -->
+  <path d="M15 74v-5h-4v-4H8v-5H6v-8h7v2h3V44h3v-3h6v3h3v11h3v-3h6v2h2v8h-2v4h-3v3h-4v5Z"/>
+  <path fill="#70b440" d="M17 71v-4h-5v-4h-2v-5H8v-4h4v2h3v4h3V45h2v-2h4v2h2v16h3v-4h3v-3h4v2h1v5h-2v4h-3v2h-4v5Z"/>
+  <path fill="#c5f06b" d="M20 45h3v3h-2v12h-2V47h1ZM9 55h3v3H9zm22 4h2v-3h2v4h-2v2h-2z"/>
+  <path fill="#377b38" d="M22 64h2V49h2v19h-2v4h-3v-5h1Zm7 0h4v2h-4z"/>
+  <path d="M9 71h26v8h-2v6h-2v5h-2v3H15v-3h-2v-5h-2v-6H9Z"/>
+  <path fill="#f88b50" d="M11 73h22v4H11zm2 6h18v5h-2v5h-2v2H17v-2h-2v-5h-2Z"/>
+  <path fill="#ffbf80" d="M12 73h4v4h-4zm3 6h3v5h-3z"/>
+  <path fill="#bf5940" d="M28 73h5v4h-5zm-2 6h5v5h-2v5h-2v2h-3v-6h2z"/>
+  <!-- Keyboard -->
+  <path d="M39 84h55v3h2v3h2v4h2v7h-2v2H28v-2h-2v-6h2v-2h3v-3h3v-3h5Z"/>
+  <path fill="#ebe5d6" d="M40 86h52v2h2v4h2v3h2v1H29v-1h3v-3h3v-3h5Z"/>
+  <path fill="#b4aec2" d="M28 98h70v3H28z"/>
+  <g fill="#54506a"><use href="#keys" x="38" y="87"/><use href="#keys" x="36" y="90"/>
+  <path d="M33 93h5v2h-5zm6 0h6v2h-6zm8 0h27v2H47zm29 0h6v2h-6zm8 0h4v2h-4Z"/></g>
+  <path fill="#314bf0" d="M91 90h3v5h-5v-2h2Z"/>
+  <path d="M106 85h9v2h3v2h2v5h-2v2h-13v-2h-2v-6h3Z"/>
+  <path fill="#fff6de" d="M107 87h7v2h2v2h2v2h-13v-4h2Z"/>
+  <path fill="#aaa2b4" d="M106 92h12v2h-12Z"/><path d="M110 86h1v4h-1Z"/>
+  <!-- Sparkles and pointer -->
+  <use href="#spark" x="13" y="18" fill="#3151ef"/>
+  <use href="#spark" x="109" y="6" fill="#ff8641"/>
+  <use href="#plus" x="50" y="4"/>
+  <use href="#plus" x="126" y="34" fill="#2e48dd"/>
+  <use href="#plus" x="1" y="41" fill="#f28c45"/>
+  <path d="M86 54h5v3h4v3h4v3h4v3h4v4h-7v3h2v4h2v4h-4v2h-5v-4h-2v-4h-2v2h-2v2h-3Z"/>
+  <path fill="#c1f45e" d="M88 56h2v3h4v3h4v3h4v2h2v1h-7v4h2v4h2v3h-3v1h-1v-3h-2v-5h-4v2h-2v1h-1Z"/>
+ </g>
+</svg>

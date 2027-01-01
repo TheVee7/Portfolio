@@ -1,0 +1,12 @@
+@page{size:A4;margin:15mm 17mm}
+body{color:#161827;font:10.5pt/1.43 Arial,sans-serif;margin:auto;max-width:178mm}
+main{padding:0}
+h1{font-size:24pt;letter-spacing:-1px;margin:0}
+h2{color:#253cb6;font-size:11pt;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #c8cede;margin:13pt 0 4pt}
+h3{font-size:11pt;margin:8pt 0 2pt}
+a{color:#233694}
+p{margin:2pt 0 5pt}
+time{float:right;font-size:9pt;font-weight:400}
+section{break-inside:avoid}
+@media screen {body{padding:24px}}
+@media(max-width:600px){time{display:block;float:none}}

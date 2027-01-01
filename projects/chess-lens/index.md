@@ -1,70 +1,53 @@
----
-title: "Chess Lens — AI Chess Game Analyser"
-slug: "chess-lens"
-category: "Solo build · Flutter, Stockfish, Gemini"
-year: "v1 live"
-status: "Open source · GPL-3.0"
-canonical_url: "https://thevee7.github.io/Portfolio/projects/chess-lens/"
-markdown_url: "https://thevee7.github.io/Portfolio/projects/chess-lens/index.md"
-last_updated: "2026-12-27"
-skills: ["Flutter", "Stockfish 16", "Offline engine analysis", "Gemini API", "GPL-3.0"]
----
+## Chess Lens
 
-# Chess Lens — AI Chess Game Analyser
+AI · Android
 
-> I lost 10 games in a row, so I built an app that explains why.
+Oct 2026 · Open source · GPL-3.0
 
-[Home](https://thevee7.github.io/Portfolio/index.md) / [Projects](https://thevee7.github.io/Portfolio/projects/index.md) / Chess Lens · [HTML version](https://thevee7.github.io/Portfolio/projects/chess-lens/)
+https://thevee7.github.io/Portfolio/projects/chess-lens/
 
-**Status:** Solo build · Flutter, Stockfish, Gemini · v1 live · Open source · GPL-3.0
+I built a free Android app that explains chess mistakes for players who struggle with engine scores.
 
-## Problem
+### The problem
 
-I lost 10 games, and the useful review was paywalled. Free tools I tried had weak interfaces and mostly showed numbers like +1.8 — what happened, not why.
+A chess engine can tell a beginner that a position is worth +1.8. How does that help them spot what they missed? The free tools I tried showed scores, while the explanations I wanted were behind a paywall.
 
-## My role
+### My role
 
-Solo build (Flutter, Stockfish, Gemini · Open source · GPL-3.0).
+I designed and built the Android app independently in Flutter.
 
-## What I did
+### What I built
 
-- Built moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay.
-- Tested with 6-7 testers: without a Gemini key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching.
+Players import a saved game in PGN format and replay it move by move. Stockfish 16 analyses the game on the phone. The app labels moves from Best to Blunder and shows accuracy scores and a graph of how the position changed.
 
-## Result
+### What testing revealed
 
-- v1 live (open source, GPL-3.0). About 140 MB.
+I tested the app with six or seven players. Without a Gemini API key, players could see the engine analysis but missed the explanations that made it useful.
 
-## Full detail
+### Key decisions
 
-- Solo build · Flutter, Stockfish, Gemini · Open source · GPL-3.0 · v1 live.
-- Numbers: 6-7 testers · about 140 MB (large because Stockfish's neural network is bundled).
-- The trigger: I lost 10 games, and the useful review was paywalled.
-- Who it's for: beginners below about 1,000 rating, like me.
-- The gap: free tools I tried had weak interfaces and mostly showed numbers like +1.8. That tells you what happened, not why.
-- What I built: moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay.
-- Technical engine: Stockfish 16 offline engine analysis runs on the phone, with no server for me to run.
-- Call: Stockfish calculates; AI only explains, so advice stays grounded.
-- Call: Analysis runs on the phone, with no server for me to run.
-- Call: Time per move instead of depth — easier to understand, and faster to control.
-- Call: Users bring their own Gemini key, so the app stays free.
-- What users changed: without a key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching.
-- What I gave up: game history, puzzles and iOS, to ship v1. The app is large because Stockfish's neural network is bundled.
-- What I learned: an optional feature shouldn't break the core experience when it's missing.
-- Next: fixing rough edges over the next one or two releases.
-- Data note: engine analysis is offline on the phone, but AI coaching calls the Gemini API (game data is sent to Gemini when using AI coaching).
+I added rules that explain mistakes offline. Players who opt into deeper coaching supply their own key and send game data to Gemini.
 
-## Skills
+I let players choose how many seconds to spend analysing each move. That’s a choice a beginner can make without knowing what engine search depth means.
 
-Flutter, Stockfish 16, Offline engine analysis, Gemini API, GPL-3.0
+I left puzzles, game history and iOS out of the first release to finish the review experience.
 
-## Links
+### Outcome
 
-- [Try ChessLens](https://thevee7.github.io/Chess-lens/)
-- [Download for Android (arm64 APK)](https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk)
-- [Demo video](https://youtu.be/hi1pc6OsTMk)
-- [GitHub](https://github.com/TheVee7/Chess-lens)
+I released version one as a free, open-source Android app. A player can review a whole game and read basic explanations offline. Bundling Stockfish’s neural network brought the app to about 140 MB.
 
-## Media
+### What I learned
 
-- (illustration) Chess Lens brand icon (not an in-app screenshot). — https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-icon.jpg
+The most useful test was trying the app without a key. It showed me exactly which part of the experience had to work without AI.
+
+Try ChessLens — https://thevee7.github.io/Chess-lens/
+
+Download for Android (arm64 APK) — https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk
+
+Demo video — https://youtu.be/hi1pc6OsTMk
+
+GitHub — https://github.com/TheVee7/Chess-lens
+
+Skills · Flutter, Stockfish 16, Offline engine analysis, Gemini API, GPL-3.0
+
+Chess Lens brand icon (not an in-app screenshot). https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-icon.jpg

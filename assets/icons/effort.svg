@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" shape-rendering="crispEdges">
+ <rect width="110" height="110" fill="#ffdfc4"/>
+ <g fill="#151725">
+  <path fill="#e9b897" d="M21 91h68v4H21z"/>
+  <path d="M49 25h12v61h11v7H38v-7h11z"/>
+  <path fill="#304ffe" d="M52 27h6v59h-6zM40 88h30v3H40z"/>
+  <path d="M21 28h68v3H21zM49 22h12v14H49z"/>
+  <path fill="#c6fa64" d="M51 24h8v10h-8z"/>
+  <path d="M55 27h2v3h-2z"/>
+  <g id="tray">
+    <path d="M8 67 24 29l16 38" fill="none" stroke="#151725" stroke-width="2"/>
+    <path d="M5 65h38v5h-3v4h-4v3H12v-3H8v-4H5Z"/>
+    <path fill="#304ffe" d="M8 67h32v2h-3v3h-4v2H15v-2h-4v-3H8Z"/>
+  </g>
+  <use href="#tray" x="62"/>
+  <path d="M11 48h26v19H11z"/>
+  <path fill="#fffdf4" d="M13 50h22v3H13zm0 5h22v4H13zm0 6h22v4H13z"/>
+  <path d="m71 51 6-7h18l6 7-15 16Z"/>
+  <path fill="#c6fa64" d="m75 51 4-5h4l-3 5zm8 0 3-5 3 5zm9 0-3-5h5l3 5zM76 53h5l3 9zm7 0h6l-3 9zm8 0h5l-8 9z"/>
+  <path d="M97 33h2v3h3v2h-3v3h-2v-3h-3v-2h3ZM14 15h3v4h4v3h-4v4h-3v-4h-4v-3h4Z"/>
+ </g>
+</svg>

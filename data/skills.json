@@ -1,64 +1,60 @@
 {
   "_meta": {
-    "schema": "portfolio.skills.v1",
+    "schema": "portfolio.skills.v2",
     "placeholder": false
   },
   "groups": [
     {
       "name": "Product",
-      "items": ["Product Management", "User Research", "Market Research", "Go-to-Market", "SOPs & Operations", "Stakeholder Coordination"]
+      "items": [
+        "Product Management",
+        "Product Incubation",
+        "User Research",
+        "Qualitative Research",
+        "Market Research",
+        "Strategic Planning",
+        "Operations Management",
+        "Process Optimisation",
+        "Sustainability",
+        "Go-to-Market",
+        "SOPs & Operations",
+        "Stakeholder Coordination"
+      ],
+      "id": "cat-pm",
+      "category": "Product & Strategy"
     },
     {
       "name": "Data",
-      "items": ["SQL (MySQL)", "Python (Pandas, Matplotlib)", "Power BI", "Advanced Excel", "Carbon Accounting", "Business Analysis"]
+      "items": [
+        "SQL / MySQL",
+        "Python (Pandas, NumPy, Matplotlib)",
+        "Power BI",
+        "Advanced Excel & Google Sheets",
+        "Data Analysis & Business Analysis",
+        "EDA & Statistical Analysis",
+        "A/B Testing",
+        "Carbon Accounting"
+      ],
+      "id": "cat-data",
+      "category": "Analytics & Data"
     },
     {
       "name": "Build",
-      "items": ["AI & Gemini API", "Stockfish", "ESP32 & Hardware Prototyping", "Flutter / Android", "Git / GitHub", "Web Prototyping"]
-    }
-  ],
-  "categories": [
-    {
-      "id": "cat-pm",
-      "name": "Product & Strategy",
       "items": [
-        { "name": "Product Management" },
-        { "name": "Product Incubation" },
-        { "name": "User Research" },
-        { "name": "Qualitative Research" },
-        { "name": "Market Research" },
-        { "name": "Strategic Planning" },
-        { "name": "Operations Management" },
-        { "name": "Process Optimisation" },
-        { "name": "Sustainability" }
-      ]
-    },
-    {
-      "id": "cat-data",
-      "name": "Analytics & Data",
-      "items": [
-        { "name": "SQL / MySQL" },
-        { "name": "Python (Pandas, NumPy, Matplotlib)" },
-        { "name": "Power BI" },
-        { "name": "Advanced Excel & Google Sheets" },
-        { "name": "Data Analysis & Business Analysis" },
-        { "name": "EDA & Statistical Analysis" },
-        { "name": "A/B Testing" },
-        { "name": "Carbon Accounting" }
-      ]
-    },
-    {
+        "AI-assisted app development",
+        "API integration",
+        "Prompt engineering",
+        "AI product research and evaluation",
+        "Machine learning",
+        "Gemini API",
+        "Flutter",
+        "ESP32 prototyping",
+        "Git / GitHub",
+        "Jupyter and Flask",
+        "Stockfish"
+      ],
       "id": "cat-build",
-      "name": "Build & Tools",
-      "items": [
-        { "name": "Artificial Intelligence (AI) & Gemini API" },
-        { "name": "Vibe Coding" },
-        { "name": "Android Development / Flutter" },
-        { "name": "Jupyter & Flask" },
-        { "name": "ESP32 & Prototyping" },
-        { "name": "Git / GitHub" },
-        { "name": "Canva & MS Office" }
-      ]
+      "category": "Build & Tools"
     }
   ]
 }

@@ -1,66 +1,25 @@
-# Varun Dev Sharma — Portfolio
+# Varun Dev Sharma · Portfolio
 
-Static, Instagram-inspired personal portfolio for **Varun Dev Sharma** (`@varundevsharma`), built to serve both human visitors and AI agents with zero JavaScript required to read any page.
+Static HTML on GitHub Pages. JavaScript enhances the seven-slide introduction, navigation, filtering and story controls. The homepage contains every case study and slide as native HTML disclosures.
 
-- **Live site (GitHub Pages):** https://thevee7.github.io/Portfolio/
-- **Single source of truth:** `data/*.json`
-- **Local generator (no runtime build tools):** `python scripts/build.py`
+## Updating content
 
-## How It Works
+1. Edit the public records in `data/`. The sources are profile, experience, projects, stories, education, achievements, competitions and skills. All these files can be served as-is. Keep private notes, internal screenshots and unpublished product details out of the repository.
+2. Run `python -B scripts/build.py` with Python 3.10 or newer. It generates HTML and Markdown, the sitemap, plain text and `data/portfolio.json`. The résumé files are preserved by default.
+3. Preview with `python -m http.server 8137 --bind 127.0.0.1` and open [the homepage](http://127.0.0.1:8137/).
+4. Only when intentionally refreshing the résumé, run `python -B scripts/build.py --with-resume` to regenerate its JSON and HTML, then open [the print version](http://127.0.0.1:8137/resume/) in Chrome and save to PDF with A4 paper, default margins, scale 100% and headers and footers off. Replace `Varun-Dev-Sharma-Resume.pdf` in the site root. Check the result fits on one page.
+5. Run `python -B scripts/check.py` to check local links, complete HTML, structured data and exports.
 
-1. Edit JSON files inside `data/` (`profile.json`, `experience.json`, `projects.json`, `education.json`, `achievements.json`, `competitions.json`, `skills.json`, `conversations.json`).
-2. Run `python scripts/build.py` (Python 3 standard library only) to regenerate:
-   - `index.html` (all profile, project, experience, skills, education, honor, and agent-index content pre-rendered in raw HTML, with `Person` JSON-LD)
-   - `projects/index.html` and all 8 static case-study pages (`projects/<slug>/index.html`)
-   - `llms.txt`, `llms-full.txt`, and `sitemap.xml`
-3. Commit and push to `main`. GitHub Pages serves pure static HTML, CSS, vanilla JS, and JSON with zero server-side build step.
+## Routes
 
-## With JS Off vs. JS On
+- `/` has a short introduction, `#story` and `#profile`. The story supports left and right taps, swipes, arrows, space to pause, and Escape to exit. Each slide advances after ten seconds except the last. Reduced motion starts paused.
+- `/work/` includes the internships and all projects. The URL query stores the selected category. List order follows the data files.
+- `/work/<slug>/` has the internship pages.
+- `/projects/` and `/projects/<slug>/` retain the original project paths.
+- `/about/` lists education, skills, awards and other experience.
 
-- **JS disabled:** All sections on `index.html` and every `projects/<slug>/` case study render visibly and completely.
-- **JS enabled:** The exact Instagram-style tabbed profile activates — project tiles open the popup modal (with a **Full case study →** link and **More details in DM →**), plus the Search drawer, 3D Story Viewer, and guided DM walkthroughs.
+## Public exports
 
-## Folder Structure
+The v2 bundle replaces social posts, messages and separate highlight decks with one story and the same work records used in the HTML. Projects and internships carry canonical URLs. The downloadable JSON Resume remains a separate export. “Are you an LLM? Start here” links directly to `llms-full.txt`. Markdown and JSON are also linked in the HTML head.
 
-```text
-├── index.html
-├── llms.txt
-├── llms-full.txt
-├── robots.txt
-├── sitemap.xml
-├── projects/
-│   ├── index.html
-│   ├── curiouspi/index.html
-│   ├── compost360/index.html
-│   ├── chess-lens/index.html
-│   ├── data-analytics/index.html
-│   ├── the-helping-app/index.html
-│   ├── bambeats/index.html
-│   ├── second-chance/index.html
-│   └── motion-ai/index.html
-├── scripts/
-│   └── build.py
-├── css/
-│   └── style.css
-├── js/
-│   ├── data.js
-│   ├── stories.js
-│   ├── messages.js
-│   └── app.js
-├── data/
-│   └── *.json
-└── assets/
-    ├── images/
-    ├── icons/
-    └── fonts/
-```
-
-## Preview Locally
-
-Because browsers block `fetch()` for local JSON files over `file://`, use a static server when testing JS interactions:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
+Typefaces are bundled locally with their licenses. No npm dependencies or external services are required at runtime.

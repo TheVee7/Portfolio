@@ -1,9 +1,3 @@
-# Self-Hosted Fonts (Optional)
+# Local typefaces
 
-By default, `index.html` loads expressive Google Fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`, and `Space Mono`) with clean system font fallbacks.
-
-If you prefer 100% offline/self-hosted fonts with zero external requests:
-
-1. Place your `.woff2` files in this folder (`assets/fonts/`).
-2. Add `@font-face` rules at the top of `css/style.css`.
-3. Remove the Google Fonts `<link>` tags from `index.html`.
+Space Grotesk and Inter variable fonts, VT323 Regular and IBM Plex Mono Medium, Latin WOFF2 files from Fontsource. The corresponding license files are included in this directory.

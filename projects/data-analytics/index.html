@@ -1,78 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-commerce analysis — Varun Dev Sharma</title>
-  <meta name="description" content="Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.">
-  <meta name="robots" content="index, follow">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="E-commerce analysis — Varun Dev Sharma">
-  <meta property="og:description" content="Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.">
-  <meta property="og:url" content="https://thevee7.github.io/Portfolio/projects/data-analytics/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>E-commerce analysis · Varun Dev Sharma</title>
+  <meta name="description" content="I analysed 585K online orders to find where purchases fell through and how much they were worth.">
+  <meta name="theme-color" content="#faf9f4">
+  <meta property="og:title" content="E-commerce analysis · Varun Dev Sharma">
+  <meta property="og:description" content="I analysed 585K online orders to find where purchases fell through and how much they were worth.">
   <meta property="og:image" content="https://thevee7.github.io/Portfolio/assets/images/profile-photo.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://thevee7.github.io/Portfolio/projects/data-analytics/">
   <link rel="canonical" href="https://thevee7.github.io/Portfolio/projects/data-analytics/">
-  <link rel="alternate" type="text/markdown" href="./index.md" title="Markdown version">
-  <script type="application/ld+json">
-  {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CreativeWork",
-      "name": "E-commerce Analysis (Practice Project)",
-      "url": "https://thevee7.github.io/Portfolio/projects/data-analytics/",
-      "description": "Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.",
-      "keywords": "SQL (MySQL), Python (Pandas, Matplotlib), Power BI, Excel",
-      "author": {
-        "@id": "https://thevee7.github.io/Portfolio/#person"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Varun Dev Sharma",
-          "item": "https://thevee7.github.io/Portfolio/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Projects",
-          "item": "https://thevee7.github.io/Portfolio/projects/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "E-commerce analysis",
-          "item": "https://thevee7.github.io/Portfolio/projects/data-analytics/"
-        }
-      ]
-    }
-  ]
-}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../assets/icons/favicon.svg">
+  <link rel="alternate" type="text/markdown" href="./index.md">
+  <link rel="alternate" type="text/plain" href="../../llms-full.txt">
+  <link rel="alternate" type="application/json" href="../../data/portfolio.json">
   <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "E-commerce analysis",
+  "author": {
+    "@type": "Person",
+    "@id": "https://thevee7.github.io/Portfolio/#varun",
+    "name": "Varun Dev Sharma",
+    "url": "https://thevee7.github.io/Portfolio/",
+    "image": "https://thevee7.github.io/Portfolio/assets/images/profile-photo.jpg",
+    "email": "varundevsharma.work@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/varun-dev-sharma-b88260259",
+      "https://github.com/TheVee7"
+    ],
+    "description": "I’m Varun, an MBA student with about 20 months of internship experience. I’ve worked directly with founders on AI and physical products.",
+    "knowsAbout": [
+      "Product Management",
+      "Product Incubation",
+      "User Research",
+      "Qualitative Research",
+      "Market Research",
+      "Strategic Planning",
+      "Operations Management",
+      "Process Optimisation",
+      "Sustainability",
+      "Go-to-Market",
+      "SOPs & Operations",
+      "Stakeholder Coordination",
+      "SQL / MySQL",
+      "Python (Pandas, NumPy, Matplotlib)",
+      "Power BI",
+      "Advanced Excel & Google Sheets",
+      "Data Analysis & Business Analysis",
+      "EDA & Statistical Analysis",
+      "A/B Testing",
+      "Carbon Accounting",
+      "AI-assisted app development",
+      "API integration",
+      "Prompt engineering",
+      "AI product research and evaluation",
+      "Machine learning",
+      "Gemini API",
+      "Flutter",
+      "ESP32 prototyping",
+      "Git / GitHub",
+      "Jupyter and Flask",
+      "Stockfish"
+    ]
+  },
+  "url": "https://thevee7.github.io/Portfolio/projects/data-analytics/",
+  "description": "I analysed 585K online orders to find where purchases fell through and how much they were worth."
+}</script>
+  <script defer src="../../js/app.js"></script>
 </head>
-<body>
-  <main class="page-shell cs-shell">
-    <nav class="cs-breadcrumb"><a href="../../index.html">Varun Dev Sharma</a> / <a href="../">Projects</a> / <span>E-commerce analysis</span><a class="cs-breadcrumb-md" href="./index.md">Markdown</a></nav>
-    <article class="cs-article">
-      <header class="cs-hero">
-        <p class="entry-meta">Data / Practice · 2026 · Practice project</p>
-        <h1>E-commerce Analysis (Practice Project)</h1>
-        <p class="cs-lead">Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.</p>
-      </header>
-      
-      <section class="cs-section"><h2>Problem</h2><p>On this Kaggle dataset from Pakistan, only 53.28% of 585K orders completed, leaving ~PKR 3.39B in uncompleted order value.</p></section><section class="cs-section"><h2>My role</h2><p>Solo analyst (practice project).</p></section><section class="cs-section"><h2>What I did</h2><ul><li>Cleaned the Kaggle dataset in Excel (missing values and price, discount, and total checks).</li><li>Queried completion rates, order status totals, categories, repeat buyers, discount buckets, and payment methods in MySQL.</li><li>Used Python (Pandas, Matplotlib) and Power BI to build charts and a 12-slide presentation on GitHub.</li></ul></section><section class="cs-section"><h2>Result</h2><ul><li>585K orders, 115,327 customers, 15 categories, 18 payment methods, PKR 1.64B completed order value, 53.28% completion rate.</li><li>Uncompleted order value: ~PKR 3.39B (Canceled PKR 2.91B, Refunded PKR 453.1M, plus smaller statuses).</li><li>Status counts (deck chart): Complete 233.7K (39.98%), Canceled 201.25K (34.43%), Received 77.29K (13.22%), Refunded 67.58K (11.56%), other 2.86K (0.49%).</li><li>Discount buckets vs completion rate: 0% → 54.12% | 1–10% → 45.79% | 10–20% → 54.25% | 20%+ → 56.53%.</li><li>Mobiles &amp; Tablets: PKR 624.5M completed order value at 43% completion (~8 pts below ~51% category average; deck estimates PKR 115M–120M upside if lifted to average).</li><li>Payment methods below 50% completion (incl. Jazz Wallet 48%, Internet Banking 34%, Easypay 33%, Payaxis 32%, Bank Alfalah 25%, UBL Credit Card 22%, APG 19%, My Gateway 2%) account for PKR 3.34B in uncompleted order value. COD is 71%.</li></ul></section><section class="cs-section"><h2>Skills</h2><p>SQL (MySQL), Python (Pandas, Matplotlib), Power BI, Excel.</p></section><section class="cs-section"><h2>Links</h2><ul class="cs-proof-list"><li><a class="cs-proof-link" href="https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project" target="_blank" rel="noopener noreferrer">GitHub Repo (PPTX + SQL + README)</a></li><li><a class="cs-proof-link" href="https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK" target="_blank" rel="noopener noreferrer">Power BI Dashboard</a></li></ul></section>
-    </article>
-    <nav class="cs-pager" aria-label="Project navigation"><a class="cs-pager-link" href="../chess-lens/"><span class="cs-pager-label">← Previous</span><span>Chess Lens</span></a><a class="cs-pager-link is-next" href="../the-helping-app/"><span class="cs-pager-label">Next →</span><span>The Helping App</span></a></nav>
-  </main>
-  <footer class="site-footer"><div class="footer-links"><a href="../../projects/">Projects</a><a href="../../llms.txt">llms.txt</a><a href="../../llms-full.txt">llms-full.txt</a><a href="../../data/profile.json">JSON Data</a><a href="../../sitemap.xml">Sitemap</a><a href="https://www.linkedin.com/in/varun-dev-sharma-b88260259" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/TheVee7" target="_blank" rel="noopener noreferrer">GitHub</a></div><p class="footer-copy">© 2026 Varun Dev Sharma</p></footer>
+<body class="inside">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header>
+    <a class="brand" href="../../"><img width="34" height="34" src="../../assets/icons/favicon.svg" alt="">Varun Dev Sharma</a>
+    <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+    <nav id="nav" aria-label="Main">
+      <a href="../../work/" >Work</a>
+      <a href="../../about/" >About</a>
+      <a class="ai" href="../../llms-full.txt">Are you an LLM? Start here</a>
+      <a class="resume" href="../../Varun-Dev-Sharma-Resume.pdf" download>Resume <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+    </nav>
+    <a class="button dark" href="mailto:varundevsharma.work@gmail.com">Let’s talk <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </header>
+  <main id="main"><article class="reading">
+    <div class="crumb"><a href="../../work/">← All work</a><small>08 / 11</small></div>
+    <h1 class="case-title">E-commerce analysis</h1>
+    <p class="lead">I analysed 585K online orders to find where purchases fell through and how much they were worth.</p>
+
+    <p class="meta">2026 · Practice project</p>
+    <div class="proof"><a class="link" href="https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project">GitHub Repo (PPTX + SQL + README) <span aria-hidden="true">↗</span></a><a class="link" href="https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK">Power BI Dashboard <span aria-hidden="true">↗</span></a></div>
+    <section class="point"><h2>The problem</h2><div><p>How much of the value of orders placed on a Pakistani e-commerce platform came from completed purchases? I wanted to see where cancellations and refunds made the biggest difference.</p></div></section><section class="point"><h2>My role</h2><div><p>I analysed a public Kaggle dataset independently as a practice project.</p></div></section><section class="point"><h2>What I analysed</h2><div><p>I checked missing values, prices, discounts and order totals in Excel. In MySQL, I grouped orders by status, payment method, category and discount range, and looked at repeat buyers.</p><p>I used Python and Power BI to visualise the results and put the findings into a 12-slide report.</p></div></section><section class="point"><h2>The numbers</h2><dl class="figures"><div><dt>orders</dt><dd>585K</dd></div><div><dt>customers</dt><dd>115,327</dd></div><div><dt>product categories</dt><dd>15</dd></div><div><dt>payment methods</dt><dd>18</dd></div></dl></section><section class="point"><h2>How I compared orders</h2><div><p>I compared the proportion of orders completed with their total value. That helped me spot categories with high sales where many orders still fell through.</p></div></section><section class="point"><h2>Outcome</h2><div><p>Completed orders totalled PKR 1.64 billion. About PKR 3.39 billion in order value fell outside that group, including PKR 2.91 billion in cancellations and PKR 453.1 million in refunds.</p><p>Mobiles and tablets accounted for PKR 624.5 million in completed orders, yet only 43% of orders in that category were completed. Completion also varied by payment method, from 71% for cash on delivery to 33% for Easypay.</p></div></section><section class="point"><h2>What I learned</h2><div><p>I’d investigate the payment flow before recommending a change. These comparisons show where orders fell through, but the data alone can’t tell me why.</p></div></section>
+    <p class="meta">SQL (MySQL) · Python (Pandas, Matplotlib) · Power BI · Excel</p>
+
+    <a class="button primary" href="mailto:varundevsharma.work@gmail.com?subject=About%20E-commerce%20analysis">Ask me about this <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <nav class="pager" aria-label="More work"><a href="../../projects/second-chance/">← Second Chance</a><a href="../../projects/the-helping-app/">The Helping App →</a></nav>
+    </article></main>
+  <footer>
+    <div><a class="link" href="https://www.linkedin.com/in/varun-dev-sharma-b88260259">LinkedIn <span aria-hidden="true">↗</span></a><a class="link" href="https://github.com/TheVee7">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:varundevsharma.work@gmail.com">Email <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></svg></a></div>
+  </footer>
+</div>
+
 </body>
 </html>

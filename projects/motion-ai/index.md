@@ -1,43 +1,29 @@
----
-title: "MotionAI — Python Task Assistant"
-slug: "motion-ai"
-category: "Other project"
-year: "2024"
-status: "Hobby project"
-canonical_url: "https://thevee7.github.io/Portfolio/projects/motion-ai/"
-markdown_url: "https://thevee7.github.io/Portfolio/projects/motion-ai/index.md"
-last_updated: "2026-12-27"
-skills: ["Python", "AI Automation"]
----
+## MotionAI
 
-# MotionAI — Python Task Assistant
+Python · Automation
 
-> Hobby Python assistant automating daily search, notes, and music tasks.
+2024 · Hobby project
 
-[Home](https://thevee7.github.io/Portfolio/index.md) / [Projects](https://thevee7.github.io/Portfolio/projects/index.md) / MotionAI · [HTML version](https://thevee7.github.io/Portfolio/projects/motion-ai/)
+https://thevee7.github.io/Portfolio/projects/motion-ai/
 
-**Status:** Other project · 2024 · Hobby project
+I built a Python assistant to cut down on switching apps for everyday searches, notes and music.
 
-## Problem
+### The problem
 
-Switching between everyday tools for quick searches, notes, and music adds small daily friction.
+I kept switching tools for small tasks like looking something up, making a note or playing music.
 
-## My role
+### My role
 
-Solo builder (hobby project).
+I built MotionAI on my own as a personal Python project.
 
-## What I did
+### What I built
 
-- Built a personalized Python AI assistant to automate search, notes, and music tasks.
+I brought search, note-taking and music controls into one assistant and automated the steps I repeated in my daily routine.
 
-## Result
+### What I learned
 
-- Automated daily search, note-taking, and music workflows in Python.
+To decide what to automate, I started by asking which steps I repeated every day.
 
-## Skills
+AI-assistant-Motion-AI- on GitHub — https://github.com/TheVee7/AI-assistant-Motion-AI-
 
-Python, AI Automation
-
-## Links
-
-- [AI-assistant-Motion-AI- on GitHub](https://github.com/TheVee7/AI-assistant-Motion-AI-)
+Skills · Python, AI Automation

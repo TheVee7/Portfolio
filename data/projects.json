@@ -1,48 +1,157 @@
 {
-  "_meta": {
-    "schema": "portfolio.projects.v1",
-    "placeholder": false,
-    "ordering": "Pinned grid order: Who I am, GradRight, Compost360, CuriousPi, Chess Lens, Plantables, Nagar Nigam, The Helping App, Where it started (Second Chance). Data Analytics appears in Projects stories and agent files. MotionAI and BamBeats are agentOnly under Other projects."
-  },
   "items": [
+    {
+      "id": "proj-02",
+      "slug": "chess-lens",
+      "title": "Chess Lens — AI Chess Game Analyser",
+      "shortTitle": "Chess Lens",
+      "category": "AI · Android",
+      "year": "Oct 2026",
+      "status": "Open source · GPL-3.0",
+      "coverImage": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
+      "summary": "I built a free Android app that explains chess mistakes for players who struggle with engine scores.",
+      "problem": "A chess engine can tell a beginner that a position is worth +1.8. How does that help them spot what they missed? The free tools I tried showed scores, while the explanations I wanted were behind a paywall.",
+      "role": "I designed and built the Android app independently in Flutter.",
+      "whatIDid": [
+        "Players import a saved game in PGN format and replay it move by move. Stockfish 16 analyses the game on the phone. The app labels moves from Best to Blunder and shows accuracy scores and a graph of how the position changed."
+      ],
+      "result": [
+        "I released version one as a free, open-source Android app. A player can review a whole game and read basic explanations offline. Bundling Stockfish’s neural network brought the app to about 140 MB."
+      ],
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Android, Web",
+      "websiteUrl": "https://thevee7.github.io/Chess-lens/",
+      "downloadUrl": "https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk",
+      "codeRepository": "https://github.com/TheVee7/Chess-lens",
+      "skills": [
+        "Flutter",
+        "Stockfish 16",
+        "Offline engine analysis",
+        "Gemini API",
+        "GPL-3.0"
+      ],
+      "proofLinks": [
+        {
+          "label": "Try ChessLens",
+          "url": "https://thevee7.github.io/Chess-lens/"
+        },
+        {
+          "label": "Download for Android (arm64 APK)",
+          "url": "https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk"
+        },
+        {
+          "label": "Demo video",
+          "url": "https://youtu.be/hi1pc6OsTMk"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TheVee7/Chess-lens"
+        }
+      ],
+      "media": [
+        {
+          "src": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
+          "kind": "illustration",
+          "alt": "Chess Lens icon showing a white chess pawn wearing black glasses on a dark green background",
+          "description": "Chess Lens brand icon (not an in-app screenshot)."
+        }
+      ],
+      "lesson": "The most useful test was trying the app without a key. It showed me exactly which part of the experience had to work without AI.",
+      "resumeHighlight": "I added rule-based explanations after testing with six to seven people, so basic analysis works without a Gemini key.",
+      "evidence": [
+        "I tested the app with six or seven players. Without a Gemini API key, players could see the engine analysis but missed the explanations that made it useful."
+      ],
+      "decisions": [
+        "I added rules that explain mistakes offline. Players who opt into deeper coaching supply their own key and send game data to Gemini.",
+        "I let players choose how many seconds to spend analysing each move. That’s a choice a beginner can make without knowing what engine search depth means.",
+        "I left puzzles, game history and iOS out of the first release to finish the review experience."
+      ],
+      "evidenceHeading": "What testing revealed"
+    },
+    {
+      "id": "proj-01",
+      "slug": "curiouspi",
+      "title": "CuriousPi",
+      "shortTitle": "CuriousPi",
+      "category": "Product discovery",
+      "year": "Sep 2025",
+      "status": "Paused",
+      "coverImage": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
+      "summary": "I led a pilot to help children ask better questions. When it proved hard to sell, we tried tutor matching.",
+      "problem": "We thought we could help children ask better questions through hands-on activities. We also needed to find out whether parents would pay for a programme built around curiosity.",
+      "role": "I led an eight-person team for my MBA dissertation. We designed the sessions with an education professor.",
+      "whatIDid": [
+        "We surveyed parents and ran a pilot that included hands-on electronics. We watched how the children’s questions changed as the sessions progressed."
+      ],
+      "result": [
+        "The platform reached 20+ tutors at its peak. We paused the project during my internship."
+      ],
+      "skills": [
+        "Product Management",
+        "User Research",
+        "Program Design",
+        "Team Leadership"
+      ],
+      "proofLinks": [
+        {
+          "label": "CuriousPi on LinkedIn",
+          "url": "https://www.linkedin.com/company/curiouspi/"
+        }
+      ],
+      "media": [
+        {
+          "src": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
+          "kind": "photo",
+          "alt": "Laptop photograph of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/) showing the heading Make Your Kid a Thinker",
+          "description": "Photo of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/; site currently closed). Shows navigation (Home, Find a Tutor, Curiosity Sessions, Work With Us, Blog, Shop, About Us) and the waitlist landing section."
+        }
+      ],
+      "lesson": "The child attended the session and the parent made the purchase. I needed to test what each of them valued.",
+      "resumeHighlight": "Surveyed 75+ parents, piloted the programme with three students and pivoted to tutor matching.",
+      "metrics": {
+        "parents surveyed": "75+",
+        "students in the pilot": "3",
+        "weeks of sessions": "5"
+      },
+      "decisions": [
+        "All three students finished. We noticed better questions after week three, but a small pilot couldn’t tell us whether we had a business. When we struggled to sell the programme to parents, we changed the offer.",
+        "We built a platform where parents could find tutors and qualified students could list their services and get coaching leads."
+      ],
+      "workHeading": "What we tested",
+      "decisionHeading": "Why we pivoted"
+    },
     {
       "id": "proj-04",
       "slug": "compost360",
       "title": "Compost360 — Smart Compost Monitoring System",
       "shortTitle": "Compost360",
-      "problemShort": "Catching fake composting",
-      "category": "Hardware + Software",
+      "category": "Hardware · ML",
       "year": "2024–2025",
       "status": "Still a prototype",
-      "featured": true,
-      "agentOnly": false,
       "coverImage": "./assets/images/projects/compost360/compost360-device.jpg",
-      "color": "#00796B",
-      "headline": "A field problem from Nagar Nigam, built into a working prototype",
-      "summary": "A field problem from Nagar Nigam, built into a working prototype.",
-      "problem": "Some bulk waste generators fake compost piles or hand waste to the city vehicle, and many honest ones don't know how to compost well.",
-      "role": "Mentor: Dr. Yogita Jain.",
+      "summary": "I helped build a sensor kit that fits existing composters and shows whether waste is breaking down.",
+      "problem": "A pile of waste can look like compost during an inspection. Municipal teams need evidence of decomposition, and the people managing the pile need to know when to intervene.",
+      "role": "I helped build and test the monitoring prototype. My fieldwork with Agra Nagar Nigam gave me a perspective on what inspectors needed to verify.",
       "whatIDid": [
-        "Solution: a device that fits existing composters, tracks temperature and moisture, and uses machine learning to check the composting pattern.",
-        "Test: collected data from real compost on the Dayalbagh campus, and the system worked.",
-        "Stakeholders: a few Nagar Nigam officers liked the pitch, but were transferred before a field pilot."
+        "We connected a DS18B20 temperature sensor and a capacitive moisture sensor to an ESP32. A Python and Flask backend used a k-nearest neighbours model to estimate the stage of decomposition from the readings."
       ],
       "result": [
-        "3rd Prize, Anveshna regional. Still a prototype."
+        "The prototype worked in campus tests. We pitched it to municipal officers, but they were transferred before a field pilot could begin.",
+        "In 2025, our team won third prize at the Anveshna regional competition. I mentored two school students who presented with us."
       ],
-      "agentDetails": [
-        "2024-2025. Mentor: Dr. Yogita Jain.",
-        "Idea came from the Nagar Nigam internship.",
-        "DS18B20 temperature and capacitive moisture sensors.",
-        "Python/Flask backend; K-Nearest Neighbors to predict decomposition stage and assess compost quality.",
-        "Stages: mesophilic, thermophilic, cooling, maturation.",
-        "Alerts owners to turn the pile or adjust moisture; helps city bodies plan inspections.",
-        "SDGs 11, 12, 13.",
-        "Still a prototype: not field-deployed, no automatic adjustments, and no dashboards or graphs claimed as results."
+      "skills": [
+        "DS18B20",
+        "Capacitive Moisture Sensor",
+        "Python / Flask",
+        "K-Nearest Neighbors",
+        "Prototyping"
       ],
-      "skills": ["DS18B20", "Capacitive Moisture Sensor", "Python / Flask", "K-Nearest Neighbors", "Prototyping"],
       "proofLinks": [
-        { "label": "Compost360 on GitHub", "url": "https://github.com/TheVee7/Compost360" }
+        {
+          "label": "Compost360 on GitHub",
+          "url": "https://github.com/TheVee7/Compost360"
+        }
       ],
       "media": [
         {
@@ -64,231 +173,47 @@
           "description": "Media interview photo from Anveshna 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones."
         }
       ],
-      "conversationId": "conv-compost360"
-    },
-    {
-      "id": "proj-01",
-      "slug": "curiouspi",
-      "title": "CuriousPi · Lead, MBA dissertation project (Sep 2025 - paused)",
-      "shortTitle": "CuriousPi",
-      "problemShort": "Keeping children curious",
-      "category": "MBA dissertation project",
-      "year": "Sep 2025 - paused",
-      "status": "Paused",
-      "featured": false,
-      "agentOnly": false,
-      "coverImage": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
-      "color": "#6A3FC4",
-      "headline": "Tested a curiosity program, then changed how to sell it",
-      "summary": "Tested a curiosity program, then changed how to sell it.",
-      "problem": "Children seemed to be losing curiosity with early phone use.",
-      "role": "Lead, MBA dissertation project (team of 8).",
-      "whatIDid": [
-        "Research: surveyed 75+ parents.",
-        "Test: ran a 5-week program with 3 students; their questions improved after week three (an early signal).",
-        "Pivot: pitching parents directly was hard, so we built a tutor-finding platform, which peaked at 20+ tutors."
+      "lesson": "The campus test showed we could monitor a pile. We still needed to find out whether inspectors could use those readings in their day-to-day work.",
+      "extras": [
+        "Dr. Yogita Jain mentored the project."
       ],
-      "result": [
-        "3 students completed the 5-week program; their questions improved after week three (an early signal).",
-        "Tutor-finding platform peaked at 20+ tutors."
+      "resumeHighlight": "We tested temperature and moisture sensing on campus and won third prize at Anveshna regional.",
+      "decisions": [
+        "We designed the kit to fit composters people already owned. It could prompt the operator to turn the pile or adjust moisture, leaving the physical work to them."
       ],
-      "planned": [
-        "An AI bot to track how students' questions deepen."
+      "evidence": [
+        "We collected temperature and moisture readings from real compost on the Dayalbagh campus and used them to test the model."
       ],
-      "agentDetails": [
-        "Dissertation run module by module: idea, research, then design.",
-        "Gathered and led 8 like-minded people.",
-        "Google Form survey of 75+ parents. Parent = customer, child = consumer.",
-        "Designed the website and a 5-week Sunday-to-Sunday program, including electronics, with an education faculty professor; took inspiration from other startups.",
-        "Tutor platform model: qualified students pay to be listed, get coaching leads, and could later sell the program.",
-        "Promoted at Dayalbagh Founders' Day and through Instagram pages.",
-        "Paused during the internship; restart planned on return to college.",
-        "Planned, not built: an AI bot, likely on WhatsApp, that answers questions and tracks question depth and curiosity."
-      ],
-      "skills": ["Product Management", "User Research", "Program Design", "Team Leadership"],
-      "proofLinks": [
-        { "label": "CuriousPi on LinkedIn", "url": "https://www.linkedin.com/company/curiouspi/" }
-      ],
-      "media": [
-        {
-          "src": "./assets/images/projects/curiouspi/curiouspi-website.jpg",
-          "kind": "photo",
-          "alt": "Laptop photograph of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/) showing the heading Make Your Kid a Thinker",
-          "description": "Photo of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/; site currently closed). Shows navigation (Home, Find a Tutor, Curiosity Sessions, Work With Us, Blog, Shop, About Us) and the waitlist landing section."
-        }
-      ],
-      "conversationId": "conv-curiouspi"
-    },
-    {
-      "id": "proj-02",
-      "slug": "chess-lens",
-      "title": "Chess Lens — AI Chess Game Analyser",
-      "shortTitle": "Chess Lens",
-      "problemShort": "Why did I lose?",
-      "category": "Solo build · Flutter, Stockfish, Gemini",
-      "year": "v1 live",
-      "status": "Open source · GPL-3.0",
-      "featured": true,
-      "agentOnly": false,
-      "coverImage": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
-      "color": "#1F4FD8",
-      "headline": "I lost 10 games in a row, so I built an app that explains why",
-      "summary": "I lost 10 games in a row, so I built an app that explains why.",
-      "problem": "I lost 10 games, and the useful review was paywalled. Free tools I tried had weak interfaces and mostly showed numbers like +1.8 — what happened, not why.",
-      "role": "Solo build (Flutter, Stockfish, Gemini · Open source · GPL-3.0).",
-      "whatIDid": [
-        "Built moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay.",
-        "Tested with 6-7 testers: without a Gemini key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching."
-      ],
-      "result": [
-        "v1 live (open source, GPL-3.0). About 140 MB."
-      ],
-      "agentDetails": [
-        "Solo build · Flutter, Stockfish, Gemini · Open source · GPL-3.0 · v1 live.",
-        "Numbers: 6-7 testers · about 140 MB (large because Stockfish's neural network is bundled).",
-        "The trigger: I lost 10 games, and the useful review was paywalled.",
-        "Who it's for: beginners below about 1,000 rating, like me.",
-        "The gap: free tools I tried had weak interfaces and mostly showed numbers like +1.8. That tells you what happened, not why.",
-        "What I built: moves labelled Best to Blunder, accuracy scores, evaluation graph, plain-English explanations, PGN import and replay.",
-        "Technical engine: Stockfish 16 offline engine analysis runs on the phone, with no server for me to run.",
-        "Call: Stockfish calculates; AI only explains, so advice stays grounded.",
-        "Call: Analysis runs on the phone, with no server for me to run.",
-        "Call: Time per move instead of depth — easier to understand, and faster to control.",
-        "Call: Users bring their own Gemini key, so the app stays free.",
-        "What users changed: without a key the app showed nothing useful, so I added rule-based explanations. A key adds deeper coaching.",
-        "What I gave up: game history, puzzles and iOS, to ship v1. The app is large because Stockfish's neural network is bundled.",
-        "What I learned: an optional feature shouldn't break the core experience when it's missing.",
-        "Next: fixing rough edges over the next one or two releases.",
-        "Data note: engine analysis is offline on the phone, but AI coaching calls the Gemini API (game data is sent to Gemini when using AI coaching)."
-      ],
-      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Android, Web",
-      "websiteUrl": "https://thevee7.github.io/Chess-lens/",
-      "downloadUrl": "https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk",
-      "codeRepository": "https://github.com/TheVee7/Chess-lens",
-      "skills": ["Flutter", "Stockfish 16", "Offline engine analysis", "Gemini API", "GPL-3.0"],
-      "proofLinks": [
-        { "label": "Try ChessLens", "url": "https://thevee7.github.io/Chess-lens/" },
-        { "label": "Download for Android (arm64 APK)", "url": "https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk" },
-        { "label": "Demo video", "url": "https://youtu.be/hi1pc6OsTMk" },
-        { "label": "GitHub", "url": "https://github.com/TheVee7/Chess-lens" }
-      ],
-      "media": [
-        {
-          "src": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
-          "kind": "illustration",
-          "alt": "Chess Lens icon showing a white chess pawn wearing black glasses on a dark green background",
-          "description": "Chess Lens brand icon (not an in-app screenshot)."
-        }
-      ],
-      "conversationId": "conv-chess-lens"
-    },
-    {
-      "id": "proj-03",
-      "slug": "data-analytics",
-      "title": "E-commerce Analysis (Practice Project)",
-      "shortTitle": "E-commerce analysis",
-      "problemShort": "Only 53.28% of orders completed",
-      "category": "Data / Practice",
-      "year": "2026",
-      "status": "Practice project",
-      "featured": false,
-      "agentOnly": false,
-      "coverImage": "",
-      "color": "#1F4FD8",
-      "summary": "Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.",
-      "problem": "On this Kaggle dataset from Pakistan, only 53.28% of 585K orders completed, leaving ~PKR 3.39B in uncompleted order value.",
-      "role": "Solo analyst (practice project).",
-      "whatIDid": [
-        "Cleaned the Kaggle dataset in Excel (missing values and price, discount, and total checks).",
-        "Queried completion rates, order status totals, categories, repeat buyers, discount buckets, and payment methods in MySQL.",
-        "Used Python (Pandas, Matplotlib) and Power BI to build charts and a 12-slide presentation on GitHub."
-      ],
-      "result": [
-        "585K orders, 115,327 customers, 15 categories, 18 payment methods, PKR 1.64B completed order value, 53.28% completion rate.",
-        "Uncompleted order value: ~PKR 3.39B (Canceled PKR 2.91B, Refunded PKR 453.1M, plus smaller statuses).",
-        "Status counts (deck chart): Complete 233.7K (39.98%), Canceled 201.25K (34.43%), Received 77.29K (13.22%), Refunded 67.58K (11.56%), other 2.86K (0.49%).",
-        "Discount buckets vs completion rate: 0% → 54.12% | 1–10% → 45.79% | 10–20% → 54.25% | 20%+ → 56.53%.",
-        "Mobiles & Tablets: PKR 624.5M completed order value at 43% completion (~8 pts below ~51% category average; deck estimates PKR 115M–120M upside if lifted to average).",
-        "Payment methods below 50% completion (incl. Jazz Wallet 48%, Internet Banking 34%, Easypay 33%, Payaxis 32%, Bank Alfalah 25%, UBL Credit Card 22%, APG 19%, My Gateway 2%) account for PKR 3.34B in uncompleted order value. COD is 71%."
-      ],
-      "skills": ["SQL (MySQL)", "Python (Pandas, Matplotlib)", "Power BI", "Excel"],
-      "proofLinks": [
-        { "label": "GitHub Repo (PPTX + SQL + README)", "url": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project" },
-        { "label": "Power BI Dashboard", "url": "https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK" }
-      ],
-      "media": [],
-      "conversationId": "conv-analytics"
-    },
-    {
-      "id": "proj-07",
-      "slug": "the-helping-app",
-      "title": "The Helping App — Peer Support Platform",
-      "shortTitle": "The Helping App",
-      "problemShort": "Where students find help",
-      "category": "Product",
-      "year": "2023–2024",
-      "status": "Launched",
-      "featured": false,
-      "agentOnly": false,
-      "coverImage": "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg",
-      "color": "#1F4FD8",
-      "summary": "App and website where students find peer help with projects and college needs. 150+ supported, 20+ providers.",
-      "problem": "Students needed a trusted place to find help with projects and other college needs.",
-      "role": "Initiator — ideation, core use cases, and launch.",
-      "whatIDid": [
-        "Identified student needs and defined core use cases.",
-        "Built and launched an app and website matching students with peers who could help.",
-        "Onboarded student providers."
-      ],
-      "result": [
-        "150+ students supported.",
-        "20+ student providers onboarded."
-      ],
-      "skills": ["Product Ideation", "User Research", "App + Web Launch"],
-      "proofLinks": [
-        { "label": "web-app- on GitHub", "url": "https://github.com/TheVee7/web-app-" }
-      ],
-      "media": [
-        {
-          "src": "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg",
-          "kind": "illustration",
-          "alt": "The Helping App logo showing bold black lettering on a yellow background",
-          "description": "The Helping App brand logo: yellow background with black lettering reading THE HELPING APP (HELPING in white inside a black box)."
-        }
-      ],
-      "conversationId": "conv-helping-app"
+      "evidenceHeading": "Campus testing"
     },
     {
       "id": "proj-05",
       "slug": "second-chance",
       "title": "Second Chance — Awareness Programme",
       "shortTitle": "Second Chance",
-      "problemShort": "Littering on campus",
-      "category": "Campaign",
+      "category": "Partnerships",
       "year": "2023–2024",
       "status": "Ended",
-      "featured": false,
-      "agentOnly": false,
       "coverImage": "./assets/images/projects/second-chance/second-chance-poster.jpg",
-      "color": "#00796B",
-      "summary": "First-year B.Voc campaign against campus littering: bottle deposits for café coupons, 3 cafés, 500+ combined reach.",
-      "problem": "Littering, low waste awareness, and gaps in waste management on campus.",
-      "role": "Campaign initiator and lead, with teammates Anushka and Chandra Kant (faculty co-ordinator: Prof Soami P. Satsangee).",
+      "summary": "I led a campus campaign against litter and recruited three cafés to reward bottle returns.",
+      "problem": "We wanted students to put discarded bottles in the right bin. Our challenge was to give them a reason to do it repeatedly.",
+      "role": "I started Second Chance and led a team with two other students during my first year at college.",
       "whatIDid": [
-        "Ran online awareness campaigns and built the campaign website.",
-        "Ran Punar Nirman (पुनर्निर्माण): deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and get a discount coupon by phone.",
-        "Partnered with 3 cafés for the discounts."
+        "I built the campaign website and ran the online outreach. In our Punar Nirman campaign, students scanned QR codes on the bottle and the bin. Returning five bottles within ten days earned a café discount on their phone."
       ],
       "result": [
-        "500+ combined reach across blog views and platforms (not 500 students).",
-        "3 partner cafés.",
-        "Ended after the college fully banned mobile phones and reach dropped."
+        "The college banned mobile phones, which students needed to scan the codes and receive coupons. Reach fell and we ended the campaign."
       ],
-      "skills": ["Campaigns", "Digital Outreach", "Partnerships"],
+      "skills": [
+        "Campaigns",
+        "Digital Outreach",
+        "Partnerships"
+      ],
       "proofLinks": [
-        { "label": "Second Chance Website", "url": "https://secondchancedei.wixsite.com/secondchance" }
+        {
+          "label": "Second Chance Website",
+          "url": "https://secondchancedei.wixsite.com/secondchance"
+        }
       ],
       "media": [
         {
@@ -298,66 +223,168 @@
           "description": "Printed campus poster for Second Chance showing News and Updates, Blogs and Articles, Video and Media, Interactive Campaigns, Online Store, the Punar Nirman flow (5 bottles within 10 days for discount coupons), Instagram @secondchance.dei, email secondchance.dei@gmail.com, team (Varun, Anushka, Chandrakant), and co-ordinator Prof Soami P. Satsangee."
         }
       ],
-      "conversationId": "conv-second-chance"
+      "lesson": "I learned to pitch the partnership from the café owner’s point of view. The discount made sense when I could explain how it might bring in a customer.",
+      "decisions": [
+        "I visited local cafés, ordered coffee and pitched the idea when the bill arrived. My offer was simple. A student with ten places to choose from now had a reason to pick theirs."
+      ],
+      "metrics": {
+        "local café partners": "3",
+        "combined reach across the blog and social platforms": "500+"
+      },
+      "workHeading": "How it worked",
+      "decisionHeading": "The café pitch"
+    },
+    {
+      "id": "proj-03",
+      "slug": "data-analytics",
+      "title": "E-commerce Analysis (Practice Project)",
+      "shortTitle": "E-commerce analysis",
+      "category": "SQL · Analytics",
+      "year": "2026",
+      "status": "Practice project",
+      "coverImage": "",
+      "summary": "I analysed 585K online orders to find where purchases fell through and how much they were worth.",
+      "problem": "How much of the value of orders placed on a Pakistani e-commerce platform came from completed purchases? I wanted to see where cancellations and refunds made the biggest difference.",
+      "role": "I analysed a public Kaggle dataset independently as a practice project.",
+      "whatIDid": [
+        "I checked missing values, prices, discounts and order totals in Excel. In MySQL, I grouped orders by status, payment method, category and discount range, and looked at repeat buyers.",
+        "I used Python and Power BI to visualise the results and put the findings into a 12-slide report."
+      ],
+      "result": [
+        "Completed orders totalled PKR 1.64 billion. About PKR 3.39 billion in order value fell outside that group, including PKR 2.91 billion in cancellations and PKR 453.1 million in refunds.",
+        "Mobiles and tablets accounted for PKR 624.5 million in completed orders, yet only 43% of orders in that category were completed. Completion also varied by payment method, from 71% for cash on delivery to 33% for Easypay."
+      ],
+      "skills": [
+        "SQL (MySQL)",
+        "Python (Pandas, Matplotlib)",
+        "Power BI",
+        "Excel"
+      ],
+      "proofLinks": [
+        {
+          "label": "GitHub Repo (PPTX + SQL + README)",
+          "url": "https://github.com/TheVee7/Pakistan-E-Commerce-Analytics-Project"
+        },
+        {
+          "label": "Power BI Dashboard",
+          "url": "https://vs8273-my.sharepoint.com/:u:/g/personal/vee_vs8273_onmicrosoft_com/IQCY4ntiIDKkT4RnAsXKwAXzAUYOLvnpdbog2DCiqA9Mcp8?e=caZTmK"
+        }
+      ],
+      "media": [],
+      "lesson": "I’d investigate the payment flow before recommending a change. These comparisons show where orders fell through, but the data alone can’t tell me why.",
+      "workHeading": "What I analysed",
+      "decisions": [
+        "I compared the proportion of orders completed with their total value. That helped me spot categories with high sales where many orders still fell through."
+      ],
+      "metrics": {
+        "orders": "585K",
+        "customers": "115,327",
+        "product categories": "15",
+        "payment methods": "18"
+      },
+      "decisionHeading": "How I compared orders"
+    },
+    {
+      "id": "proj-07",
+      "slug": "the-helping-app",
+      "title": "The Helping App — Peer Support Platform",
+      "shortTitle": "The Helping App",
+      "category": "Peer marketplace",
+      "year": "2023–2024",
+      "status": "Launched",
+      "coverImage": "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg",
+      "summary": "I built an app and website to match students who needed project help with peers who could offer it.",
+      "problem": "Students needed help with college projects, but finding a peer who could handle a particular request was difficult.",
+      "role": "I started The Helping App, identified the kinds of requests students had and took the service through launch.",
+      "whatIDid": [
+        "I built the app and website around matching each request with a student who could help. I also recruited students to offer their skills on the platform."
+      ],
+      "skills": [
+        "Product Ideation",
+        "User Research",
+        "App + Web Launch"
+      ],
+      "proofLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TheVee7/web-app-"
+        }
+      ],
+      "media": [
+        {
+          "src": "./assets/images/projects/the-helping-app/the-helping-app-logo.jpg",
+          "kind": "illustration",
+          "alt": "The Helping App logo showing bold black lettering on a yellow background",
+          "description": "The Helping App brand logo: yellow background with black lettering reading THE HELPING APP (HELPING in white inside a black box)."
+        }
+      ],
+      "lesson": "I had to work on both sides of the match. Knowing what students were asking for helped me decide which peers to bring on board.",
+      "metrics": {
+        "students supported": "150+",
+        "student providers onboarded": "20+"
+      },
+      "metricsHeading": "Outcome"
     },
     {
       "id": "proj-06",
       "slug": "bambeats",
       "title": "BamBeats — Sustainable E-Waste Speakers",
       "shortTitle": "BamBeats",
-      "problemShort": "Repairable speakers end up as waste",
-      "category": "Other project",
+      "category": "Physical products",
       "year": "Aug–Dec 2024",
       "status": "Completed",
-      "featured": false,
-      "agentOnly": true,
       "coverImage": "",
-      "color": "#00796B",
-      "summary": "Eco-friendly speakers made from recycled speakers and locally sourced bamboo.",
-      "problem": "Many repairable speakers end up as waste.",
-      "role": "Product and operations: testing, procurement, and vendor communication.",
+      "summary": "I sourced local bamboo and tested speakers we built from discarded electronics to reduce e-waste.",
+      "problem": "Repairable speakers can end up as electronic waste even when their components still work. We wanted to see what we could build from those parts.",
+      "role": "I handled procurement, vendor communication and product testing for BamBeats.",
       "whatIDid": [
-        "Built eco-friendly speakers using recycled speakers and locally sourced bamboo without virgin materials.",
-        "Handled testing, procurement, and vendor communication."
+        "We paired salvaged speaker components with locally sourced bamboo. I worked with vendors to source the materials and tested the speakers we assembled."
       ],
       "result": [
-        "Built working speakers without virgin materials."
+        "We built working speakers without using virgin materials."
       ],
-      "skills": ["Circular Design", "Testing", "Procurement", "Vendor Ops"],
+      "skills": [
+        "Circular Design",
+        "Testing",
+        "Procurement",
+        "Vendor Ops"
+      ],
       "proofLinks": [
-        { "label": "BamBeat on GitHub", "url": "https://github.com/TheVee7/BamBeat" }
+        {
+          "label": "BamBeat on GitHub",
+          "url": "https://github.com/TheVee7/BamBeat"
+        }
       ],
       "media": [],
-      "conversationId": ""
+      "lesson": "When I’m designing around reused parts, I need to know what I can source and test before settling on a design."
     },
     {
       "id": "proj-08",
       "slug": "motion-ai",
       "title": "MotionAI — Python Task Assistant",
       "shortTitle": "MotionAI",
-      "problemShort": "Small daily tasks add tool friction",
-      "category": "Other project",
+      "category": "Python · Automation",
       "year": "2024",
       "status": "Hobby project",
-      "featured": false,
-      "agentOnly": true,
       "coverImage": "",
-      "color": "#1F4FD8",
-      "summary": "Hobby Python assistant automating daily search, notes, and music tasks.",
-      "problem": "Switching between everyday tools for quick searches, notes, and music adds small daily friction.",
-      "role": "Solo builder (hobby project).",
+      "summary": "I built a Python assistant to cut down on switching apps for everyday searches, notes and music.",
+      "problem": "I kept switching tools for small tasks like looking something up, making a note or playing music.",
+      "role": "I built MotionAI on my own as a personal Python project.",
       "whatIDid": [
-        "Built a personalized Python AI assistant to automate search, notes, and music tasks."
+        "I brought search, note-taking and music controls into one assistant and automated the steps I repeated in my daily routine."
       ],
-      "result": [
-        "Automated daily search, note-taking, and music workflows in Python."
+      "skills": [
+        "Python",
+        "AI Automation"
       ],
-      "skills": ["Python", "AI Automation"],
       "proofLinks": [
-        { "label": "AI-assistant-Motion-AI- on GitHub", "url": "https://github.com/TheVee7/AI-assistant-Motion-AI-" }
+        {
+          "label": "AI-assistant-Motion-AI- on GitHub",
+          "url": "https://github.com/TheVee7/AI-assistant-Motion-AI-"
+        }
       ],
       "media": [],
-      "conversationId": ""
+      "lesson": "To decide what to automate, I started by asking which steps I repeated every day."
     }
   ]
 }

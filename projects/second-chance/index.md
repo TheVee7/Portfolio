@@ -1,51 +1,45 @@
----
-title: "Second Chance — Awareness Programme"
-slug: "second-chance"
-category: "Campaign"
-year: "2023–2024"
-status: "Ended"
-canonical_url: "https://thevee7.github.io/Portfolio/projects/second-chance/"
-markdown_url: "https://thevee7.github.io/Portfolio/projects/second-chance/index.md"
-last_updated: "2026-12-27"
-skills: ["Campaigns", "Digital Outreach", "Partnerships"]
----
+## Second Chance
 
-# Second Chance — Awareness Programme
+Partnerships
 
-> First-year B.Voc campaign against campus littering: bottle deposits for café coupons, 3 cafés, 500+ combined reach.
+2023–2024 · Ended
 
-[Home](https://thevee7.github.io/Portfolio/index.md) / [Projects](https://thevee7.github.io/Portfolio/projects/index.md) / Second Chance · [HTML version](https://thevee7.github.io/Portfolio/projects/second-chance/)
+https://thevee7.github.io/Portfolio/projects/second-chance/
 
-**Status:** Campaign · 2023–2024 · Ended
+I led a campus campaign against litter and recruited three cafés to reward bottle returns.
 
-## Problem
+### The problem
 
-Littering, low waste awareness, and gaps in waste management on campus.
+We wanted students to put discarded bottles in the right bin. Our challenge was to give them a reason to do it repeatedly.
 
-## My role
+### My role
 
-Campaign initiator and lead, with teammates Anushka and Chandra Kant (faculty co-ordinator: Prof Soami P. Satsangee).
+I started Second Chance and led a team with two other students during my first year at college.
 
-## What I did
+### How it worked
 
-- Ran online awareness campaigns and built the campaign website.
-- Ran Punar Nirman (पुनर्निर्माण): deposit 5 bottles within 10 days, scan the dustbin and bottle QR codes, and get a discount coupon by phone.
-- Partnered with 3 cafés for the discounts.
+I built the campaign website and ran the online outreach. In our Punar Nirman campaign, students scanned QR codes on the bottle and the bin. Returning five bottles within ten days earned a café discount on their phone.
 
-## Result
+### The numbers
 
-- 500+ combined reach across blog views and platforms (not 500 students).
-- 3 partner cafés.
-- Ended after the college fully banned mobile phones and reach dropped.
+3 local café partners
 
-## Skills
+500+ combined reach across the blog and social platforms
 
-Campaigns, Digital Outreach, Partnerships
+### The café pitch
 
-## Links
+I visited local cafés, ordered coffee and pitched the idea when the bill arrived. My offer was simple. A student with ten places to choose from now had a reason to pick theirs.
 
-- [Second Chance Website](https://secondchancedei.wixsite.com/secondchance)
+### Outcome
 
-## Media
+The college banned mobile phones, which students needed to scan the codes and receive coupons. Reach fell and we ended the campaign.
 
-- (photo) Printed campus poster for Second Chance showing News and Updates, Blogs and Articles, Video and Media, Interactive Campaigns, Online Store, the Punar Nirman flow (5 bottles within 10 days for discount coupons), Instagram @secondchance.dei, email secondchance.dei@gmail.com, team (Varun, Anushka, Chandrakant), and co-ordinator Prof Soami P. Satsangee. — https://thevee7.github.io/Portfolio/assets/images/projects/second-chance/second-chance-poster.jpg
+### What I learned
+
+I learned to pitch the partnership from the café owner’s point of view. The discount made sense when I could explain how it might bring in a customer.
+
+Second Chance Website — https://secondchancedei.wixsite.com/secondchance
+
+Skills · Campaigns, Digital Outreach, Partnerships
+
+Printed campus poster for Second Chance showing News and Updates, Blogs and Articles, Video and Media, Interactive Campaigns, Online Store, the Punar Nirman flow (5 bottles within 10 days for discount coupons), Instagram @secondchance.dei, email secondchance.dei@gmail.com, team (Varun, Anushka, Chandrakant), and co-ordinator Prof Soami P. Satsangee. https://thevee7.github.io/Portfolio/assets/images/projects/second-chance/second-chance-poster.jpg

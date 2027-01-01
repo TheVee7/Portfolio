@@ -1,29 +1,25 @@
-# Varun Dev Sharma | Product & Analytics
+# Varun Dev Sharma
 
-> I turn messy problems into products. Story arc: campus waste -> city waste -> sustainability startup -> MBA and products -> helping students choose colleges.
+> I’m Varun, an MBA student with about 20 months of internship experience. I’ve worked directly with founders on AI and physical products.
 
-No JavaScript is required to read any page on this site.
+## Portfolio
+- [HTML](https://thevee7.github.io/Portfolio/)
+- [Markdown](https://thevee7.github.io/Portfolio/index.md)
+- [Plain text](https://thevee7.github.io/Portfolio/llms-full.txt)
+- [Structured profile](https://thevee7.github.io/Portfolio/data/portfolio.json)
+- [JSON Resume](https://thevee7.github.io/Portfolio/data/resume.json)
+- [PDF resume](https://thevee7.github.io/Portfolio/Varun-Dev-Sharma-Resume.pdf)
+- [About](https://thevee7.github.io/Portfolio/about/)
 
-## Primary Projects
-
-- [Compost360 — Smart Compost Monitoring System](projects/compost360/) ([md](projects/compost360/index.md)): A field problem from Nagar Nigam, built into a working prototype.
-- [CuriousPi · Lead, MBA dissertation project (Sep 2025 - paused)](projects/curiouspi/) ([md](projects/curiouspi/index.md)): Tested a curiosity program, then changed how to sell it.
-- [Chess Lens — AI Chess Game Analyser](projects/chess-lens/) ([md](projects/chess-lens/index.md)): I lost 10 games in a row, so I built an app that explains why.
-- [E-commerce Analysis (Practice Project)](projects/data-analytics/) ([md](projects/data-analytics/index.md)): Practice analysis on Kaggle e-commerce data from Pakistan (PKR). Only 53.28% of 585K orders completed.
-- [The Helping App — Peer Support Platform](projects/the-helping-app/) ([md](projects/the-helping-app/index.md)): App and website where students find peer help with projects and college needs. 150+ supported, 20+ providers.
-- [Second Chance — Awareness Programme](projects/second-chance/) ([md](projects/second-chance/index.md)): First-year B.Voc campaign against campus littering: bottle deposits for café coupons, 3 cafés, 500+ combined reach.
-
-## Other projects
-
-- [BamBeats — Sustainable E-Waste Speakers](projects/bambeats/) ([md](projects/bambeats/index.md)): Eco-friendly speakers made from recycled speakers and locally sourced bamboo.
-- [MotionAI — Python Task Assistant](projects/motion-ai/) ([md](projects/motion-ai/index.md)): Hobby Python assistant automating daily search, notes, and music tasks.
-
-## Files
-
-- [index.md](index.md): Markdown mirror of the home page.
-- [projects/index.md](projects/index.md): Markdown mirror of the projects index.
-- [data/portfolio.json](data/portfolio.json): Complete portfolio data in a single JSON request (recommended for agents).
-- [data/resume.json](data/resume.json): Standard JSON Resume (v1.0.0 schema).
-- [llms-full.txt](llms-full.txt): Full plain-text context.
-- [sitemap.xml](sitemap.xml): XML sitemap.
-- Individual JSON slices: [data/profile.json](data/profile.json), [experience.json](data/experience.json), [projects.json](data/projects.json), [education.json](data/education.json), [achievements.json](data/achievements.json), [competitions.json](data/competitions.json), [skills.json](data/skills.json), [conversations.json](data/conversations.json), [posts.json](data/posts.json), [stories.json](data/stories.json).
+## Work
+- [GradRight](https://thevee7.github.io/Portfolio/work/gradright/)
+- [Plantables](https://thevee7.github.io/Portfolio/work/plantables/)
+- [Agra Nagar Nigam](https://thevee7.github.io/Portfolio/work/agra-nagar-nigam/)
+- [Chess Lens](https://thevee7.github.io/Portfolio/projects/chess-lens/)
+- [CuriousPi](https://thevee7.github.io/Portfolio/projects/curiouspi/)
+- [Compost360](https://thevee7.github.io/Portfolio/projects/compost360/)
+- [Second Chance](https://thevee7.github.io/Portfolio/projects/second-chance/)
+- [E-commerce analysis](https://thevee7.github.io/Portfolio/projects/data-analytics/)
+- [The Helping App](https://thevee7.github.io/Portfolio/projects/the-helping-app/)
+- [BamBeats](https://thevee7.github.io/Portfolio/projects/bambeats/)
+- [MotionAI](https://thevee7.github.io/Portfolio/projects/motion-ai/)

@@ -11,10 +11,8 @@
       "date": "Mar 2026",
       "placement": "Winner",
       "category": "Case Study",
-      "summary": "Rank 1 in SimXStrat at IIT Delhi, solving a real business case and presenting strategy.",
-      "image": "",
-      "color": "#1F4FD8",
-      "conversationId": "conv-awards"
+      "summary": "I won SimXStrat at IIT Delhi by presenting a strategy for a real business case. The runners-up were from IIT Delhi.",
+      "image": "./assets/images/iit-delhi-2026.jpg"
     },
     {
       "id": "comp-02",
@@ -24,9 +22,7 @@
       "placement": "National Finalist",
       "category": "Crisis Management",
       "summary": "Analysed the LPG crisis and government policy decisions in a crisis management competition at SRCC.",
-      "image": "",
-      "color": "#6A3FC4",
-      "conversationId": "conv-awards"
+      "image": ""
     },
     {
       "id": "comp-03",
@@ -36,9 +32,7 @@
       "placement": "2nd",
       "category": "Poster",
       "summary": "Presented a business concept in poster format and placed 2nd.",
-      "image": "",
-      "color": "#C2412D",
-      "conversationId": "conv-awards"
+      "image": ""
     },
     {
       "id": "comp-04",
@@ -48,9 +42,7 @@
       "placement": "3rd Prize",
       "category": "Engineering & Science Fair",
       "summary": "3rd Prize for Compost360. I mentored two school students who co-presented the project with us.",
-      "image": "./assets/images/anveshna-2025.jpg",
-      "color": "#00796B",
-      "conversationId": "conv-awards"
+      "image": "./assets/images/anveshna-2025.jpg"
     },
     {
       "id": "comp-05",
@@ -60,9 +52,7 @@
       "placement": "Qualified",
       "category": "Global",
       "summary": "Qualified among 8,000+ students from 13 countries.",
-      "image": "",
-      "color": "#1F4FD8",
-      "conversationId": "conv-awards"
+      "image": ""
     },
     {
       "id": "comp-06",
@@ -72,9 +62,7 @@
       "placement": "2nd",
       "category": "Debate",
       "summary": "Placed 2nd in the intra-faculty English debate at D.E.I.",
-      "image": "",
-      "color": "#6A3FC4",
-      "conversationId": "conv-awards"
+      "image": ""
     }
   ]
 }

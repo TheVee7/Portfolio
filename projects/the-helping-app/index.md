@@ -1,50 +1,37 @@
----
-title: "The Helping App — Peer Support Platform"
-slug: "the-helping-app"
-category: "Product"
-year: "2023–2024"
-status: "Launched"
-canonical_url: "https://thevee7.github.io/Portfolio/projects/the-helping-app/"
-markdown_url: "https://thevee7.github.io/Portfolio/projects/the-helping-app/index.md"
-last_updated: "2026-12-27"
-skills: ["Product Ideation", "User Research", "App + Web Launch"]
----
+## The Helping App
 
-# The Helping App — Peer Support Platform
+Peer marketplace
 
-> App and website where students find peer help with projects and college needs. 150+ supported, 20+ providers.
+2023–2024 · Launched
 
-[Home](https://thevee7.github.io/Portfolio/index.md) / [Projects](https://thevee7.github.io/Portfolio/projects/index.md) / The Helping App · [HTML version](https://thevee7.github.io/Portfolio/projects/the-helping-app/)
+https://thevee7.github.io/Portfolio/projects/the-helping-app/
 
-**Status:** Product · 2023–2024 · Launched
+I built an app and website to match students who needed project help with peers who could offer it.
 
-## Problem
+### The problem
 
-Students needed a trusted place to find help with projects and other college needs.
+Students needed help with college projects, but finding a peer who could handle a particular request was difficult.
 
-## My role
+### My role
 
-Initiator — ideation, core use cases, and launch.
+I started The Helping App, identified the kinds of requests students had and took the service through launch.
 
-## What I did
+### What I built
 
-- Identified student needs and defined core use cases.
-- Built and launched an app and website matching students with peers who could help.
-- Onboarded student providers.
+I built the app and website around matching each request with a student who could help. I also recruited students to offer their skills on the platform.
 
-## Result
+### Outcome
 
-- 150+ students supported.
-- 20+ student providers onboarded.
+150+ students supported
 
-## Skills
+20+ student providers onboarded
 
-Product Ideation, User Research, App + Web Launch
+### What I learned
 
-## Links
+I had to work on both sides of the match. Knowing what students were asking for helped me decide which peers to bring on board.
 
-- [web-app- on GitHub](https://github.com/TheVee7/web-app-)
+GitHub — https://github.com/TheVee7/web-app-
 
-## Media
+Skills · Product Ideation, User Research, App + Web Launch
 
-- (illustration) The Helping App brand logo: yellow background with black lettering reading THE HELPING APP (HELPING in white inside a black box). — https://thevee7.github.io/Portfolio/assets/images/projects/the-helping-app/the-helping-app-logo.jpg
+The Helping App brand logo: yellow background with black lettering reading THE HELPING APP (HELPING in white inside a black box). https://thevee7.github.io/Portfolio/assets/images/projects/the-helping-app/the-helping-app-logo.jpg
