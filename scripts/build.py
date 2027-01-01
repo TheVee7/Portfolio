@@ -118,6 +118,7 @@ def page(path, title, content, schema, description=None, home=False):
     def current(slug):
         return 'aria-current="page"' if path == slug else ""
 
+    verification = '\n  <meta name="google-site-verification" content="ZlgjjXDEqUTOeEYl9gBoo7s-CA_JqIEXYgzNgac6bZI" />' if home else ""
     extra = '<script defer src="./js/stories.js"></script>' if home else ""
     viewer = f'''<dialog class="story" aria-label="My story">
       <button type="button" class="close" aria-label="Close story">{icon('close')}</button>
@@ -129,7 +130,7 @@ def page(path, title, content, schema, description=None, home=False):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{h(title)} · {h(name)}</title>
-  <meta name="description" content="{clean}">
+  <meta name="description" content="{clean}">{verification}
   <meta name="theme-color" content="#faf9f4">
   <meta property="og:title" content="{h(title)} · {h(name)}">
   <meta property="og:description" content="{clean}">
