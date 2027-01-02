@@ -1,12 +1,14 @@
 ## Agra Nagar Nigam
 
-Samvedna Development Society (with Agra Nagar Nigam)
+Samvedna Development Society (with Agra Nagar Nigam) · Agra
 
 Jun 2024 – Aug 2024 · Completed
 
 https://thevee7.github.io/Portfolio/work/agra-nagar-nigam/
 
 I collected field data to help Agra check how large waste producers followed disposal rules.
+
+On Compost360, I helped test a way to check whether waste was actually decomposing.
 
 ### The problem
 

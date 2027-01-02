@@ -26,17 +26,17 @@ Build — AI-assisted app development, API integration, Prompt engineering, AI p
 
 ### Recognition
 
+Winner · SimXStrat case competition — IIT Delhi (TRYST '26) · Mar 2026. I won SimXStrat at IIT Delhi by presenting a strategy for a real business case. The runners-up were from IIT Delhi. https://thevee7.github.io/Portfolio/assets/images/iit-delhi-2026.jpg
+
 Director's Medal — Dayalbagh Educational Institute (D.E.I.), Agra · Apr 2026. Awarded for securing the highest grade points in B.Voc - Waste Management & Water Sanitation (CGPA 8.6/10). https://thevee7.github.io/Portfolio/assets/images/directors-medal-2026.jpg
 
-Top 5 in batch — MBA — Dayalbagh Educational Institute (D.E.I.), Agra · 2025–2027. Top 5 in MBA General Management (8.9/10 GPA up to Module-1).
+3rd Prize · Anveshana regional — Agastya International Foundation & Synopsys · 30 Jan 2025. 3rd Prize for Compost360. I mentored two school students who co-presented the project with us. https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
 
-Winner · SimXStrat case competition — IIT Delhi (TRYST '26) · Mar 2026. I won SimXStrat at IIT Delhi by presenting a strategy for a real business case. The runners-up were from IIT Delhi. https://thevee7.github.io/Portfolio/assets/images/iit-delhi-2026.jpg
+Top 5 in batch — MBA — Dayalbagh Educational Institute (D.E.I.), Agra · 2025–2027. Top 5 in MBA General Management (8.9/10 GPA up to Module-1).
 
 National Finalist · Shri Ram Crisis Maina — SRCC · Mar 2026. Analysed the LPG crisis and government policy decisions in a crisis management competition at SRCC.
 
 2nd · Poster presentation on entrepreneurship — AWE & Dayalbagh Educational Institute · Nov 2025. Presented a business concept in poster format and placed 2nd.
-
-3rd Prize · Anveshna regional — Agastya International Foundation & Synopsys · 30 Jan 2025. 3rd Prize for Compost360. I mentored two school students who co-presented the project with us. https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
 
 Qualified · Cause 2025 — CMR University · Apr 2025. Qualified among 8,000+ students from 13 countries.
 

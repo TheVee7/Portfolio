@@ -8,6 +8,8 @@ https://thevee7.github.io/Portfolio/projects/second-chance/
 
 I led a campus campaign against litter and recruited three cafés to reward bottle returns.
 
+Students could earn a café discount by returning five bottles in ten days.
+
 ### The problem
 
 We wanted students to put discarded bottles in the right bin. Our challenge was to give them a reason to do it repeatedly.

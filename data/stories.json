@@ -6,7 +6,7 @@
     },
     {
       "art": "experience",
-      "text": "I’ve spent around 20 months interning, working directly with founders at two startups."
+      "text": "I’ve spent around 20 months interning, working directly with founders at GradRight and Plantables."
     },
     {
       "art": "build",
@@ -19,7 +19,8 @@
     {
       "art": "award",
       "text": "I’ve competed in a bunch of national and international events. Learned loads. Won a few, too.",
-      "aside": "(My favourite win? A case competition at IIT Delhi. Guess who came second? A team from IIT Delhi itself.)"
+      "aside": "(My favourite win? A case competition at IIT Delhi. Guess who came second? A team from IIT Delhi itself.)",
+      "seconds": 14
     },
     {
       "art": "chess",

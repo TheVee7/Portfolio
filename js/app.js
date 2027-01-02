@@ -21,21 +21,27 @@
     if (!event.target.closest('header,dialog')) toggle(false);
   });
 
-  const profile = $('#profile');
-  function revealProfile() {
-    if (!profile || location.hash !== '#profile') return;
-    profile.open = true;
-    profile.querySelector('summary').focus({preventScroll:true});
-    profile.scrollIntoView();
-  }
+  // Keep bookmarks to the previous homepage disclosure useful.
+  if (location.hash === '#profile') location.replace($('.ai').href);
 
-  if (profile) profile.addEventListener('toggle', () => {
-    if (profile.open) profile.scrollIntoView();
-    else if (location.hash === '#profile') history.replaceState(null, '', location.pathname);
+  const copy = $('.copy');
+  const address = $('.email a');
+  let resetCopy;
+  copy.addEventListener('click', async () => {
+    clearTimeout(resetCopy);
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      copy.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = 'Select & copy';
+    }
+    resetCopy = setTimeout(() => { copy.textContent = 'Copy'; }, 2500);
   });
-
-  window.addEventListener('popstate', revealProfile);
-  document.addEventListener('DOMContentLoaded', revealProfile);
 
   const terminal = $('.computer .terminal');
   if (terminal) {

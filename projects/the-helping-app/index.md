@@ -8,6 +8,8 @@ https://thevee7.github.io/Portfolio/projects/the-helping-app/
 
 I built an app and website to match students who needed project help with peers who could offer it.
 
+The platform supported 150+ students and onboarded 20+ student providers.
+
 ### The problem
 
 Students needed help with college projects, but finding a peer who could handle a particular request was difficult.

@@ -8,6 +8,8 @@ https://thevee7.github.io/Portfolio/projects/data-analytics/
 
 I analysed 585K online orders to find where purchases fell through and how much they were worth.
 
+Cancellations accounted for PKR 2.91 billion in order value.
+
 ### The problem
 
 How much of the value of orders placed on a Pakistani e-commerce platform came from completed purchases? I wanted to see where cancellations and refunds made the biggest difference.

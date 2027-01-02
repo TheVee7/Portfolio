@@ -56,5 +56,19 @@
       "id": "cat-build",
       "category": "Build & Tools"
     }
-  ]
+  ],
+  "examples": {
+    "User Research": "gradright",
+    "Product Management": "curiouspi",
+    "Process Optimisation": "plantables",
+    "Stakeholder Coordination": "agra-nagar-nigam",
+    "Prompt engineering": "gradright",
+    "API integration": "chess-lens",
+    "Flutter": "chess-lens",
+    "Machine learning": "compost360",
+    "ESP32 prototyping": "compost360",
+    "Python": "data-analytics",
+    "SQL / MySQL": "data-analytics",
+    "Power BI": "data-analytics"
+  }
 }

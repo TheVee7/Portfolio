@@ -33,8 +33,12 @@
       ],
       "proofLinks": [
         {
-          "label": "Try ChessLens",
+          "label": "Chess Lens website",
           "url": "https://thevee7.github.io/Chess-lens/"
+        },
+        {
+          "label": "Try the sample review",
+          "url": "https://thevee7.github.io/Chess-lens/#review"
         },
         {
           "label": "Download for Android (arm64 APK)",
@@ -51,10 +55,16 @@
       ],
       "media": [
         {
-          "src": "./assets/images/projects/chess-lens/chess-lens-icon.jpg",
-          "kind": "illustration",
-          "alt": "Chess Lens icon showing a white chess pawn wearing black glasses on a dark green background",
-          "description": "Chess Lens brand icon (not an in-app screenshot)."
+          "src": "./assets/images/projects/chess-lens/chess-lens-website.png",
+          "kind": "screenshot",
+          "alt": "Chess Lens website with the Android download and demo links beside a pawn wearing glasses.",
+          "description": "Screenshot of the Chess Lens website."
+        },
+        {
+          "src": "./assets/images/projects/chess-lens/chess-lens-move.png",
+          "kind": "screenshot",
+          "alt": "Chess Lens sample review showing how moving the knight to f6 leaves the f7 pawn exposed.",
+          "description": "Screenshot of the interactive review on the Chess Lens website."
         }
       ],
       "lesson": "The most useful test was trying the app without a key. It showed me exactly which part of the experience had to work without AI.",
@@ -67,7 +77,8 @@
         "I let players choose how many seconds to spend analysing each move. That’s a choice a beginner can make without knowing what engine search depth means.",
         "I left puzzles, game history and iOS out of the first release to finish the review experience."
       ],
-      "evidenceHeading": "What testing revealed"
+      "evidenceHeading": "What testing revealed",
+      "outcomeLine": "Players can now review a game and read explanations offline without a Gemini key."
     },
     {
       "id": "proj-01",
@@ -85,7 +96,7 @@
         "We surveyed parents and ran a pilot that included hands-on electronics. We watched how the children’s questions changed as the sessions progressed."
       ],
       "result": [
-        "The platform reached 20+ tutors at its peak. We paused the project during my internship."
+        "We paused the project during my internship."
       ],
       "skills": [
         "Product Management",
@@ -119,7 +130,8 @@
         "We built a platform where parents could find tutors and qualified students could list their services and get coaching leads."
       ],
       "workHeading": "What we tested",
-      "decisionHeading": "Why we pivoted"
+      "decisionHeading": "Why we pivoted",
+      "outcomeLine": "The platform reached 20+ tutors at its peak."
     },
     {
       "id": "proj-04",
@@ -138,7 +150,7 @@
       ],
       "result": [
         "The prototype worked in campus tests. We pitched it to municipal officers, but they were transferred before a field pilot could begin.",
-        "In 2025, our team won third prize at the Anveshna regional competition. I mentored two school students who presented with us."
+        "In 2025, our team won third prize at the Anveshana regional competition. I mentored two school students who presented with us."
       ],
       "skills": [
         "DS18B20",
@@ -163,14 +175,14 @@
         {
           "src": "./assets/images/anveshna-2025.jpg",
           "kind": "photo",
-          "alt": "Stage photograph at Anveshna regional showing the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (amount blurred), dated 30/01/2025",
-          "description": "Award ceremony photo from Anveshna regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred)."
+          "alt": "Stage photograph at Anveshana regional showing the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (amount blurred), dated 30/01/2025",
+          "description": "Award ceremony photo from Anveshana regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred)."
         },
         {
           "src": "./assets/images/projects/compost360/anveshna-2025-interview.jpg",
           "kind": "photo",
-          "alt": "Photograph of Varun Dev Sharma speaking into regional news microphones in front of the Anveshna 2025 backdrop",
-          "description": "Media interview photo from Anveshna 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones."
+          "alt": "Photograph of Varun Dev Sharma speaking into regional news microphones in front of the Anveshana 2025 backdrop",
+          "description": "Media interview photo from Anveshana 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones."
         }
       ],
       "lesson": "The campus test showed we could monitor a pile. We still needed to find out whether inspectors could use those readings in their day-to-day work.",
@@ -184,7 +196,8 @@
       "evidence": [
         "We collected temperature and moisture readings from real compost on the Dayalbagh campus and used them to test the model."
       ],
-      "evidenceHeading": "Campus testing"
+      "evidenceHeading": "Campus testing",
+      "outcomeLine": "The prototype worked in campus tests and won third prize at the Anveshana regional competition."
     },
     {
       "id": "proj-05",
@@ -232,7 +245,8 @@
         "combined reach across the blog and social platforms": "500+"
       },
       "workHeading": "How it worked",
-      "decisionHeading": "The café pitch"
+      "decisionHeading": "The café pitch",
+      "outcomeLine": "Students could earn a café discount by returning five bottles in ten days."
     },
     {
       "id": "proj-03",
@@ -282,7 +296,8 @@
         "product categories": "15",
         "payment methods": "18"
       },
-      "decisionHeading": "How I compared orders"
+      "decisionHeading": "How I compared orders",
+      "outcomeLine": "Cancellations accounted for PKR 2.91 billion in order value."
     },
     {
       "id": "proj-07",
@@ -323,7 +338,8 @@
         "students supported": "150+",
         "student providers onboarded": "20+"
       },
-      "metricsHeading": "Outcome"
+      "metricsHeading": "Outcome",
+      "outcomeLine": "The platform supported 150+ students and onboarded 20+ student providers."
     },
     {
       "id": "proj-06",
@@ -340,9 +356,6 @@
       "whatIDid": [
         "We paired salvaged speaker components with locally sourced bamboo. I worked with vendors to source the materials and tested the speakers we assembled."
       ],
-      "result": [
-        "We built working speakers without using virgin materials."
-      ],
       "skills": [
         "Circular Design",
         "Testing",
@@ -356,7 +369,8 @@
         }
       ],
       "media": [],
-      "lesson": "When I’m designing around reused parts, I need to know what I can source and test before settling on a design."
+      "lesson": "When I’m designing around reused parts, I need to know what I can source and test before settling on a design.",
+      "outcomeLine": "We built working speakers without using virgin materials."
     },
     {
       "id": "proj-08",
@@ -384,7 +398,8 @@
         }
       ],
       "media": [],
-      "lesson": "To decide what to automate, I started by asking which steps I repeated every day."
+      "lesson": "To decide what to automate, I started by asking which steps I repeated every day.",
+      "outcomeLine": "I could search, take notes and control music from one assistant."
     }
   ]
 }

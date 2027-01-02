@@ -1,11 +1,12 @@
 # Varun Dev Sharma
 
-> I’m Varun, an MBA student with about 20 months of internship experience. I’ve worked directly with founders on AI and physical products.
+> I’m Varun, an MBA student looking for product roles. I’ve worked directly with founders at GradRight and Plantables on AI and physical products, across about 20 months of internships.
 
 ## Portfolio
-- [HTML](https://thevee7.github.io/Portfolio/)
+- [Complete profile (plain text)](https://thevee7.github.io/Portfolio/llms-full.txt)
+- [Homepage](https://thevee7.github.io/Portfolio/)
+- [Complete profile (HTML)](https://thevee7.github.io/Portfolio/llms.html)
 - [Markdown](https://thevee7.github.io/Portfolio/index.md)
-- [Plain text](https://thevee7.github.io/Portfolio/llms-full.txt)
 - [Structured profile](https://thevee7.github.io/Portfolio/data/portfolio.json)
 - [JSON Resume](https://thevee7.github.io/Portfolio/data/resume.json)
 - [PDF resume](https://thevee7.github.io/Portfolio/Varun-Dev-Sharma-Resume.pdf)
@@ -13,10 +14,10 @@
 
 ## Work
 - [GradRight](https://thevee7.github.io/Portfolio/work/gradright/)
-- [Plantables](https://thevee7.github.io/Portfolio/work/plantables/)
-- [Agra Nagar Nigam](https://thevee7.github.io/Portfolio/work/agra-nagar-nigam/)
 - [Chess Lens](https://thevee7.github.io/Portfolio/projects/chess-lens/)
 - [CuriousPi](https://thevee7.github.io/Portfolio/projects/curiouspi/)
+- [Plantables](https://thevee7.github.io/Portfolio/work/plantables/)
+- [Agra Nagar Nigam](https://thevee7.github.io/Portfolio/work/agra-nagar-nigam/)
 - [Compost360](https://thevee7.github.io/Portfolio/projects/compost360/)
 - [Second Chance](https://thevee7.github.io/Portfolio/projects/second-chance/)
 - [E-commerce analysis](https://thevee7.github.io/Portfolio/projects/data-analytics/)

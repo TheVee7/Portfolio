@@ -26,7 +26,9 @@
       "workHeading": "What I did",
       "decisions": [
         "I took the recurring needs to the VP of Technology. Together we worked out which features were feasible for the first version and which user problems each would address."
-      ]
+      ],
+      "outcomeLine": "The VP of Technology and I narrowed the scope to features we could build.",
+      "coverImage": "./assets/images/gradright-mug.jpg"
     },
     {
       "id": "exp-01",
@@ -67,7 +69,8 @@
       "decisions": [
         "I gave each activity a score based on the effort it took. I combined that with assessments from managers and team leads so the measure could account for differences between tasks."
       ],
-      "decisionHeading": "How I scored work"
+      "decisionHeading": "How I scored work",
+      "outcomeLine": "The team could account for precision work alongside production volume."
     },
     {
       "id": "exp-02",
@@ -99,7 +102,8 @@
       "lesson": "Two piles can look the same during a site visit. Changes in temperature and moisture over time give an inspector more useful evidence.",
       "coverImage": "./assets/images/nagar-nigam-logo.jpg",
       "workHeading": "Fieldwork",
-      "resultHeading": "The link to Compost360"
+      "resultHeading": "The link to Compost360",
+      "outcomeLine": "On Compost360, I helped test a way to check whether waste was actually decomposing."
     },
     {
       "id": "exp-04",

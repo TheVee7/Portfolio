@@ -1,12 +1,14 @@
 ## Plantables
 
-Plantables®
+Plantables® · Agra, Uttar Pradesh, India
 
 Aug 2024 – Aug 2025 · Completed
 
 https://thevee7.github.io/Portfolio/work/plantables/
 
 I developed plant-based leather and designed a score to capture the effort that unit counts missed.
+
+The team could account for precision work alongside production volume.
 
 ### The problem
 

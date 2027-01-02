@@ -1,21 +1,25 @@
-Varun Dev Sharma
+﻿Varun Dev Sharma
 
 I figure out what’s worth building. Then I build it.
 
-I’m Varun, an MBA student with about 20 months of internship experience. I’ve worked directly with founders on AI and physical products.
+I’m Varun, an MBA student looking for product roles. I’ve worked directly with founders at GradRight and Plantables on AI and physical products, across about 20 months of internships.
 
 varundevsharma.work@gmail.com
+
+https://thevee7.github.io/Portfolio/
 
 https://www.linkedin.com/in/varun-dev-sharma-b88260259
 
 https://github.com/TheVee7
+
+Resume PDF — https://thevee7.github.io/Portfolio/Varun-Dev-Sharma-Resume.pdf
 
 My story
 ────────────────────────────────
 
 I’m Varun, a 21-year-old MBA student who’s curious about how things work and why people use them.
 
-I’ve spent around 20 months interning, working directly with founders at two startups.
+I’ve spent around 20 months interning, working directly with founders at GradRight and Plantables.
 
 I helped build an AI product from scratch. My research shaped what we decided to build first.
 
@@ -32,13 +36,15 @@ Technology excites me. But the question I keep coming back to is, are we solving
 GradRight
 ────────────────────────────────
 
-GradRight Inc.
+GradRight Inc. · Gurugram
 
 Jun 2026 – Jan 2027 · Completed
 
 https://thevee7.github.io/Portfolio/work/gradright/
 
 I led the research that shaped the first version of an AI product.
+
+The VP of Technology and I narrowed the scope to features we could build.
 
 The problem
 
@@ -66,16 +72,132 @@ When I recommended a feature, I had to explain both the user problem behind it a
 
 Company on LinkedIn — https://www.linkedin.com/company/gradright/
 
+Chess Lens
+────────────────────────────────
+
+AI · Android
+
+Oct 2026 · Open source · GPL-3.0
+
+https://thevee7.github.io/Portfolio/projects/chess-lens/
+
+I built a free Android app that explains chess mistakes for players who struggle with engine scores.
+
+Players can now review a game and read explanations offline without a Gemini key.
+
+The problem
+
+A chess engine can tell a beginner that a position is worth +1.8. How does that help them spot what they missed? The free tools I tried showed scores, while the explanations I wanted were behind a paywall.
+
+My role
+
+I designed and built the Android app independently in Flutter.
+
+What I built
+
+Players import a saved game in PGN format and replay it move by move. Stockfish 16 analyses the game on the phone. The app labels moves from Best to Blunder and shows accuracy scores and a graph of how the position changed.
+
+What testing revealed
+
+I tested the app with six or seven players. Without a Gemini API key, players could see the engine analysis but missed the explanations that made it useful.
+
+Key decisions
+
+I added rules that explain mistakes offline. Players who opt into deeper coaching supply their own key and send game data to Gemini.
+
+I let players choose how many seconds to spend analysing each move. That’s a choice a beginner can make without knowing what engine search depth means.
+
+I left puzzles, game history and iOS out of the first release to finish the review experience.
+
+Outcome
+
+I released version one as a free, open-source Android app. A player can review a whole game and read basic explanations offline. Bundling Stockfish’s neural network brought the app to about 140 MB.
+
+What I learned
+
+The most useful test was trying the app without a key. It showed me exactly which part of the experience had to work without AI.
+
+Chess Lens website — https://thevee7.github.io/Chess-lens/
+
+Try the sample review — https://thevee7.github.io/Chess-lens/#review
+
+Download for Android (arm64 APK) — https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk
+
+Demo video — https://youtu.be/hi1pc6OsTMk
+
+GitHub — https://github.com/TheVee7/Chess-lens
+
+Skills · Flutter, Stockfish 16, Offline engine analysis, Gemini API, GPL-3.0
+
+Screenshot of the Chess Lens website. https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-website.png
+
+Screenshot of the interactive review on the Chess Lens website. https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-move.png
+
+CuriousPi
+────────────────────────────────
+
+Product discovery
+
+Sep 2025 · Paused
+
+https://thevee7.github.io/Portfolio/projects/curiouspi/
+
+I led a pilot to help children ask better questions. When it proved hard to sell, we tried tutor matching.
+
+The platform reached 20+ tutors at its peak.
+
+The problem
+
+We thought we could help children ask better questions through hands-on activities. We also needed to find out whether parents would pay for a programme built around curiosity.
+
+My role
+
+I led an eight-person team for my MBA dissertation. We designed the sessions with an education professor.
+
+What we tested
+
+We surveyed parents and ran a pilot that included hands-on electronics. We watched how the children’s questions changed as the sessions progressed.
+
+The numbers
+
+75+ parents surveyed
+
+3 students in the pilot
+
+5 weeks of sessions
+
+Why we pivoted
+
+All three students finished. We noticed better questions after week three, but a small pilot couldn’t tell us whether we had a business. When we struggled to sell the programme to parents, we changed the offer.
+
+We built a platform where parents could find tutors and qualified students could list their services and get coaching leads.
+
+Outcome
+
+We paused the project during my internship.
+
+What I learned
+
+The child attended the session and the parent made the purchase. I needed to test what each of them valued.
+
+CuriousPi on LinkedIn — https://www.linkedin.com/company/curiouspi/
+
+Skills · Product Management, User Research, Program Design, Team Leadership
+
+Photo of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/; site currently closed). Shows navigation (Home, Find a Tutor, Curiosity Sessions, Work With Us, Blog, Shop, About Us) and the waitlist landing section. https://thevee7.github.io/Portfolio/assets/images/projects/curiouspi/curiouspi-website.jpg
+
 Plantables
 ────────────────────────────────
 
-Plantables®
+Plantables® · Agra, Uttar Pradesh, India
 
 Aug 2024 – Aug 2025 · Completed
 
 https://thevee7.github.io/Portfolio/work/plantables/
 
 I developed plant-based leather and designed a score to capture the effort that unit counts missed.
+
+The team could account for precision work alongside production volume.
 
 The problem
 
@@ -114,13 +236,15 @@ Skills · R&D, Operations, Analytics, SOPs, 3D Printing, Carbon Accounting
 Agra Nagar Nigam
 ────────────────────────────────
 
-Samvedna Development Society (with Agra Nagar Nigam)
+Samvedna Development Society (with Agra Nagar Nigam) · Agra
 
 Jun 2024 – Aug 2024 · Completed
 
 https://thevee7.github.io/Portfolio/work/agra-nagar-nigam/
 
 I collected field data to help Agra check how large waste producers followed disposal rules.
+
+On Compost360, I helped test a way to check whether waste was actually decomposing.
 
 The problem
 
@@ -144,112 +268,6 @@ Two piles can look the same during a site visit. Changes in temperature and mois
 
 Skills · Field Research, Compliance Tracking, Stakeholder Coordination, Social Media
 
-Chess Lens
-────────────────────────────────
-
-AI · Android
-
-Oct 2026 · Open source · GPL-3.0
-
-https://thevee7.github.io/Portfolio/projects/chess-lens/
-
-I built a free Android app that explains chess mistakes for players who struggle with engine scores.
-
-The problem
-
-A chess engine can tell a beginner that a position is worth +1.8. How does that help them spot what they missed? The free tools I tried showed scores, while the explanations I wanted were behind a paywall.
-
-My role
-
-I designed and built the Android app independently in Flutter.
-
-What I built
-
-Players import a saved game in PGN format and replay it move by move. Stockfish 16 analyses the game on the phone. The app labels moves from Best to Blunder and shows accuracy scores and a graph of how the position changed.
-
-What testing revealed
-
-I tested the app with six or seven players. Without a Gemini API key, players could see the engine analysis but missed the explanations that made it useful.
-
-Key decisions
-
-I added rules that explain mistakes offline. Players who opt into deeper coaching supply their own key and send game data to Gemini.
-
-I let players choose how many seconds to spend analysing each move. That’s a choice a beginner can make without knowing what engine search depth means.
-
-I left puzzles, game history and iOS out of the first release to finish the review experience.
-
-Outcome
-
-I released version one as a free, open-source Android app. A player can review a whole game and read basic explanations offline. Bundling Stockfish’s neural network brought the app to about 140 MB.
-
-What I learned
-
-The most useful test was trying the app without a key. It showed me exactly which part of the experience had to work without AI.
-
-Try ChessLens — https://thevee7.github.io/Chess-lens/
-
-Download for Android (arm64 APK) — https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk
-
-Demo video — https://youtu.be/hi1pc6OsTMk
-
-GitHub — https://github.com/TheVee7/Chess-lens
-
-Skills · Flutter, Stockfish 16, Offline engine analysis, Gemini API, GPL-3.0
-
-Chess Lens brand icon (not an in-app screenshot). https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-icon.jpg
-
-CuriousPi
-────────────────────────────────
-
-Product discovery
-
-Sep 2025 · Paused
-
-https://thevee7.github.io/Portfolio/projects/curiouspi/
-
-I led a pilot to help children ask better questions. When it proved hard to sell, we tried tutor matching.
-
-The problem
-
-We thought we could help children ask better questions through hands-on activities. We also needed to find out whether parents would pay for a programme built around curiosity.
-
-My role
-
-I led an eight-person team for my MBA dissertation. We designed the sessions with an education professor.
-
-What we tested
-
-We surveyed parents and ran a pilot that included hands-on electronics. We watched how the children’s questions changed as the sessions progressed.
-
-The numbers
-
-75+ parents surveyed
-
-3 students in the pilot
-
-5 weeks of sessions
-
-Why we pivoted
-
-All three students finished. We noticed better questions after week three, but a small pilot couldn’t tell us whether we had a business. When we struggled to sell the programme to parents, we changed the offer.
-
-We built a platform where parents could find tutors and qualified students could list their services and get coaching leads.
-
-Outcome
-
-The platform reached 20+ tutors at its peak. We paused the project during my internship.
-
-What I learned
-
-The child attended the session and the parent made the purchase. I needed to test what each of them valued.
-
-CuriousPi on LinkedIn — https://www.linkedin.com/company/curiouspi/
-
-Skills · Product Management, User Research, Program Design, Team Leadership
-
-Photo of the CuriousPi Curiosity Sessions webpage (www.curiouspi.in/curiosity-sessions/; site currently closed). Shows navigation (Home, Find a Tutor, Curiosity Sessions, Work With Us, Blog, Shop, About Us) and the waitlist landing section. https://thevee7.github.io/Portfolio/assets/images/projects/curiouspi/curiouspi-website.jpg
-
 Compost360
 ────────────────────────────────
 
@@ -260,6 +278,8 @@ Hardware · ML
 https://thevee7.github.io/Portfolio/projects/compost360/
 
 I helped build a sensor kit that fits existing composters and shows whether waste is breaking down.
+
+The prototype worked in campus tests and won third prize at the Anveshana regional competition.
 
 The problem
 
@@ -285,7 +305,7 @@ Outcome
 
 The prototype worked in campus tests. We pitched it to municipal officers, but they were transferred before a field pilot could begin.
 
-In 2025, our team won third prize at the Anveshna regional competition. I mentored two school students who presented with us.
+In 2025, our team won third prize at the Anveshana regional competition. I mentored two school students who presented with us.
 
 What I learned
 
@@ -301,9 +321,9 @@ Skills · DS18B20, Capacitive Moisture Sensor, Python / Flask, K-Nearest Neighbo
 
 Compost360 hardware device prototype held in hand. The white enclosure is labeled Cloud storage, Powered by Python, and Wifi Connectivity, with USB power and sensor jumper leads. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/compost360-device.jpg
 
-Award ceremony photo from Anveshna regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred). https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
+Award ceremony photo from Anveshana regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred). https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
 
-Media interview photo from Anveshna 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/anveshna-2025-interview.jpg
+Media interview photo from Anveshana 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/anveshna-2025-interview.jpg
 
 Second Chance
 ────────────────────────────────
@@ -315,6 +335,8 @@ Partnerships
 https://thevee7.github.io/Portfolio/projects/second-chance/
 
 I led a campus campaign against litter and recruited three cafés to reward bottle returns.
+
+Students could earn a café discount by returning five bottles in ten days.
 
 The problem
 
@@ -362,6 +384,8 @@ SQL · Analytics
 https://thevee7.github.io/Portfolio/projects/data-analytics/
 
 I analysed 585K online orders to find where purchases fell through and how much they were worth.
+
+Cancellations accounted for PKR 2.91 billion in order value.
 
 The problem
 
@@ -418,6 +442,8 @@ https://thevee7.github.io/Portfolio/projects/the-helping-app/
 
 I built an app and website to match students who needed project help with peers who could offer it.
 
+The platform supported 150+ students and onboarded 20+ student providers.
+
 The problem
 
 Students needed help with college projects, but finding a peer who could handle a particular request was difficult.
@@ -457,6 +483,8 @@ https://thevee7.github.io/Portfolio/projects/bambeats/
 
 I sourced local bamboo and tested speakers we built from discarded electronics to reduce e-waste.
 
+We built working speakers without using virgin materials.
+
 The problem
 
 Repairable speakers can end up as electronic waste even when their components still work. We wanted to see what we could build from those parts.
@@ -468,10 +496,6 @@ I handled procurement, vendor communication and product testing for BamBeats.
 What I built
 
 We paired salvaged speaker components with locally sourced bamboo. I worked with vendors to source the materials and tested the speakers we assembled.
-
-Outcome
-
-We built working speakers without using virgin materials.
 
 What I learned
 
@@ -491,6 +515,8 @@ Python · Automation
 https://thevee7.github.io/Portfolio/projects/motion-ai/
 
 I built a Python assistant to cut down on switching apps for everyday searches, notes and music.
+
+I could search, take notes and control music from one assistant.
 
 The problem
 
@@ -541,17 +567,17 @@ Build — AI-assisted app development, API integration, Prompt engineering, AI p
 
 Recognition
 
+Winner · SimXStrat case competition — IIT Delhi (TRYST '26) · Mar 2026. I won SimXStrat at IIT Delhi by presenting a strategy for a real business case. The runners-up were from IIT Delhi. https://thevee7.github.io/Portfolio/assets/images/iit-delhi-2026.jpg
+
 Director's Medal — Dayalbagh Educational Institute (D.E.I.), Agra · Apr 2026. Awarded for securing the highest grade points in B.Voc - Waste Management & Water Sanitation (CGPA 8.6/10). https://thevee7.github.io/Portfolio/assets/images/directors-medal-2026.jpg
 
-Top 5 in batch — MBA — Dayalbagh Educational Institute (D.E.I.), Agra · 2025–2027. Top 5 in MBA General Management (8.9/10 GPA up to Module-1).
+3rd Prize · Anveshana regional — Agastya International Foundation & Synopsys · 30 Jan 2025. 3rd Prize for Compost360. I mentored two school students who co-presented the project with us. https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
 
-Winner · SimXStrat case competition — IIT Delhi (TRYST '26) · Mar 2026. I won SimXStrat at IIT Delhi by presenting a strategy for a real business case. The runners-up were from IIT Delhi. https://thevee7.github.io/Portfolio/assets/images/iit-delhi-2026.jpg
+Top 5 in batch — MBA — Dayalbagh Educational Institute (D.E.I.), Agra · 2025–2027. Top 5 in MBA General Management (8.9/10 GPA up to Module-1).
 
 National Finalist · Shri Ram Crisis Maina — SRCC · Mar 2026. Analysed the LPG crisis and government policy decisions in a crisis management competition at SRCC.
 
 2nd · Poster presentation on entrepreneurship — AWE & Dayalbagh Educational Institute · Nov 2025. Presented a business concept in poster format and placed 2nd.
-
-3rd Prize · Anveshna regional — Agastya International Foundation & Synopsys · 30 Jan 2025. 3rd Prize for Compost360. I mentored two school students who co-presented the project with us. https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
 
 Qualified · Cause 2025 — CMR University · Apr 2025. Qualified among 8,000+ students from 13 countries.
 

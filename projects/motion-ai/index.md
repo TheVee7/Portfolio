@@ -8,6 +8,8 @@ https://thevee7.github.io/Portfolio/projects/motion-ai/
 
 I built a Python assistant to cut down on switching apps for everyday searches, notes and music.
 
+I could search, take notes and control music from one assistant.
+
 ### The problem
 
 I kept switching tools for small tasks like looking something up, making a note or playing music.

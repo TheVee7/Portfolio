@@ -8,6 +8,8 @@ https://thevee7.github.io/Portfolio/projects/chess-lens/
 
 I built a free Android app that explains chess mistakes for players who struggle with engine scores.
 
+Players can now review a game and read explanations offline without a Gemini key.
+
 ### The problem
 
 A chess engine can tell a beginner that a position is worth +1.8. How does that help them spot what they missed? The free tools I tried showed scores, while the explanations I wanted were behind a paywall.
@@ -40,7 +42,9 @@ I released version one as a free, open-source Android app. A player can review a
 
 The most useful test was trying the app without a key. It showed me exactly which part of the experience had to work without AI.
 
-Try ChessLens — https://thevee7.github.io/Chess-lens/
+Chess Lens website — https://thevee7.github.io/Chess-lens/
+
+Try the sample review — https://thevee7.github.io/Chess-lens/#review
 
 Download for Android (arm64 APK) — https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk
 
@@ -50,7 +54,9 @@ GitHub — https://github.com/TheVee7/Chess-lens
 
 Skills · Flutter, Stockfish 16, Offline engine analysis, Gemini API, GPL-3.0
 
-Chess Lens brand icon (not an in-app screenshot). https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-icon.jpg
+Screenshot of the Chess Lens website. https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-website.png
+
+Screenshot of the interactive review on the Chess Lens website. https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-move.png
 
 ## CuriousPi
 
@@ -61,6 +67,8 @@ Sep 2025 · Paused
 https://thevee7.github.io/Portfolio/projects/curiouspi/
 
 I led a pilot to help children ask better questions. When it proved hard to sell, we tried tutor matching.
+
+The platform reached 20+ tutors at its peak.
 
 ### The problem
 
@@ -90,7 +98,7 @@ We built a platform where parents could find tutors and qualified students could
 
 ### Outcome
 
-The platform reached 20+ tutors at its peak. We paused the project during my internship.
+We paused the project during my internship.
 
 ### What I learned
 
@@ -111,6 +119,8 @@ Hardware · ML
 https://thevee7.github.io/Portfolio/projects/compost360/
 
 I helped build a sensor kit that fits existing composters and shows whether waste is breaking down.
+
+The prototype worked in campus tests and won third prize at the Anveshana regional competition.
 
 ### The problem
 
@@ -136,7 +146,7 @@ We designed the kit to fit composters people already owned. It could prompt the 
 
 The prototype worked in campus tests. We pitched it to municipal officers, but they were transferred before a field pilot could begin.
 
-In 2025, our team won third prize at the Anveshna regional competition. I mentored two school students who presented with us.
+In 2025, our team won third prize at the Anveshana regional competition. I mentored two school students who presented with us.
 
 ### What I learned
 
@@ -152,9 +162,9 @@ Skills · DS18B20, Capacitive Moisture Sensor, Python / Flask, K-Nearest Neighbo
 
 Compost360 hardware device prototype held in hand. The white enclosure is labeled Cloud storage, Powered by Python, and Wifi Connectivity, with USB power and sensor jumper leads. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/compost360-device.jpg
 
-Award ceremony photo from Anveshna regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred). https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
+Award ceremony photo from Anveshana regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred). https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
 
-Media interview photo from Anveshna 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/anveshna-2025-interview.jpg
+Media interview photo from Anveshana 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/anveshna-2025-interview.jpg
 
 ## Second Chance
 
@@ -165,6 +175,8 @@ Partnerships
 https://thevee7.github.io/Portfolio/projects/second-chance/
 
 I led a campus campaign against litter and recruited three cafés to reward bottle returns.
+
+Students could earn a café discount by returning five bottles in ten days.
 
 ### The problem
 
@@ -211,6 +223,8 @@ SQL · Analytics
 https://thevee7.github.io/Portfolio/projects/data-analytics/
 
 I analysed 585K online orders to find where purchases fell through and how much they were worth.
+
+Cancellations accounted for PKR 2.91 billion in order value.
 
 ### The problem
 
@@ -266,6 +280,8 @@ https://thevee7.github.io/Portfolio/projects/the-helping-app/
 
 I built an app and website to match students who needed project help with peers who could offer it.
 
+The platform supported 150+ students and onboarded 20+ student providers.
+
 ### The problem
 
 Students needed help with college projects, but finding a peer who could handle a particular request was difficult.
@@ -304,6 +320,8 @@ https://thevee7.github.io/Portfolio/projects/bambeats/
 
 I sourced local bamboo and tested speakers we built from discarded electronics to reduce e-waste.
 
+We built working speakers without using virgin materials.
+
 ### The problem
 
 Repairable speakers can end up as electronic waste even when their components still work. We wanted to see what we could build from those parts.
@@ -315,10 +333,6 @@ I handled procurement, vendor communication and product testing for BamBeats.
 ### What I built
 
 We paired salvaged speaker components with locally sourced bamboo. I worked with vendors to source the materials and tested the speakers we assembled.
-
-### Outcome
-
-We built working speakers without using virgin materials.
 
 ### What I learned
 
@@ -337,6 +351,8 @@ Python · Automation
 https://thevee7.github.io/Portfolio/projects/motion-ai/
 
 I built a Python assistant to cut down on switching apps for everyday searches, notes and music.
+
+I could search, take notes and control music from one assistant.
 
 ### The problem
 

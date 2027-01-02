@@ -8,6 +8,8 @@ https://thevee7.github.io/Portfolio/projects/compost360/
 
 I helped build a sensor kit that fits existing composters and shows whether waste is breaking down.
 
+The prototype worked in campus tests and won third prize at the Anveshana regional competition.
+
 ### The problem
 
 A pile of waste can look like compost during an inspection. Municipal teams need evidence of decomposition, and the people managing the pile need to know when to intervene.
@@ -32,7 +34,7 @@ We designed the kit to fit composters people already owned. It could prompt the 
 
 The prototype worked in campus tests. We pitched it to municipal officers, but they were transferred before a field pilot could begin.
 
-In 2025, our team won third prize at the Anveshna regional competition. I mentored two school students who presented with us.
+In 2025, our team won third prize at the Anveshana regional competition. I mentored two school students who presented with us.
 
 ### What I learned
 
@@ -48,6 +50,6 @@ Skills · DS18B20, Capacitive Moisture Sensor, Python / Flask, K-Nearest Neighbo
 
 Compost360 hardware device prototype held in hand. The white enclosure is labeled Cloud storage, Powered by Python, and Wifi Connectivity, with USB power and sensor jumper leads. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/compost360-device.jpg
 
-Award ceremony photo from Anveshna regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred). https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
+Award ceremony photo from Anveshana regional (30 Jan 2025), organized by Agastya International Foundation and Synopsys. Shows the team and two mentored school students holding the 3rd Prize cheque for Compost 360 (prize amount blurred). https://thevee7.github.io/Portfolio/assets/images/anveshna-2025.jpg
 
-Media interview photo from Anveshna 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/anveshna-2025-interview.jpg
+Media interview photo from Anveshana 2025 with GNS News, Vidhan Kesari, UP Super Fast News 24, and AIN microphones. https://thevee7.github.io/Portfolio/assets/images/projects/compost360/anveshna-2025-interview.jpg

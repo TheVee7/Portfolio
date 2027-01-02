@@ -1,12 +1,14 @@
 ## GradRight
 
-GradRight Inc.
+GradRight Inc. · Gurugram
 
 Jun 2026 – Jan 2027 · Completed
 
 https://thevee7.github.io/Portfolio/work/gradright/
 
 I led the research that shaped the first version of an AI product.
+
+The VP of Technology and I narrowed the scope to features we could build.
 
 ### The problem
 

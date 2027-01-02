@@ -1,6 +1,6 @@
 # Varun Dev Sharma · Portfolio
 
-Static HTML on GitHub Pages. JavaScript enhances the seven-slide introduction, navigation, filtering and story controls. The homepage contains every case study and slide as native HTML disclosures.
+Static HTML on GitHub Pages. JavaScript enhances the seven-slide introduction, navigation, filtering and story controls. The initial homepage HTML contains the complete public profile in a hidden section. Everyone receives the same markup.
 
 ## Updating content
 
@@ -12,7 +12,7 @@ Static HTML on GitHub Pages. JavaScript enhances the seven-slide introduction, n
 
 ## Routes
 
-- `/` has a short introduction, `#story` and `#profile`. The story supports left and right taps, swipes, arrows, space to pause, and Escape to exit. Each slide advances after ten seconds except the last. Reduced motion starts paused.
+- `/` has a short introduction, `#story` and a link to `llms-full.txt`. The story supports left and right taps, swipes, arrows, space to pause, and Escape to exit. Each slide advances after ten seconds except the last. Reduced motion starts paused.
 - `/work/` includes the internships and all projects. The URL query stores the selected category. List order follows the data files.
 - `/work/<slug>/` has the internship pages.
 - `/projects/` and `/projects/<slug>/` retain the original project paths.
@@ -20,6 +20,6 @@ Static HTML on GitHub Pages. JavaScript enhances the seven-slide introduction, n
 
 ## Public exports
 
-The v2 bundle replaces social posts, messages and separate highlight decks with one story and the same work records used in the HTML. Projects and internships carry canonical URLs. The downloadable JSON Resume remains a separate export. “Are you an LLM? Start here” links directly to `llms-full.txt`. Markdown and JSON are also linked in the HTML head.
+The v2 bundle replaces social posts, messages and separate highlight decks with one story and the same work records used in the HTML. Projects and internships carry canonical URLs. The downloadable JSON Resume remains a separate export. “Are you an LLM? Start here” opens the complete plain-text profile at `llms-full.txt`. The same public records are embedded in the homepage HTML and available as expanded HTML at `llms.html`. Both are linked from the HTML head and `llms.txt` for readers that skip hidden sections. Markdown and JSON remain available.
 
 Typefaces are bundled locally with their licenses. No npm dependencies or external services are required at runtime.

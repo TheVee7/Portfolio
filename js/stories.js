@@ -17,7 +17,9 @@
   const hint = deck.querySelector('.hint');
   const counter = deck.querySelector('.counter');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const duration = 10000;
+  const computer = document.querySelector('.computer');
+  const durations = slides.map(slide => Number(slide.dataset.seconds) * 1000);
+  let opener = trigger;
   let index = 0, paused = true, elapsed = 0, start, frame, touch, hintTimer;
   let audio, suppressClickUntil = 0;
 
@@ -64,7 +66,7 @@
   };
 
   function tick() {
-    const progress = Math.min(1, (elapsed + performance.now() - start) / duration);
+    const progress = Math.min(1, (elapsed + performance.now() - start) / durations[index]);
     if (!motion.matches) bars[index].style.setProperty('--progress', progress);
     if (progress < 1) frame = requestAnimationFrame(tick);
     else show(index + 1);
@@ -168,18 +170,27 @@
     touch = null;
     dialog.close();
     parent.append(deck);
-    trigger.focus({preventScroll:true});
+    opener.focus({preventScroll:true});
   }
   function exit() {
     dismiss();
     if (history.state?.viewer === 'story') history.back();
     else history.replaceState(null, '', location.pathname + location.search);
   }
-  trigger.onclick = event => {
+  function launch(event) {
+    opener = event.currentTarget;
     event.preventDefault();
     history.pushState({viewer:'story'}, '', '#story');
     open();
-  };
+  }
+  trigger.onclick = computer.onclick = launch;
+  computer.setAttribute('role', 'button');
+  computer.setAttribute('aria-haspopup', 'dialog');
+  computer.addEventListener('keydown', event => {
+    if (event.key !== ' ' || event.repeat) return;
+    event.preventDefault();
+    computer.click();
+  });
   dialog.querySelector('.close').onclick = exit;
   dialog.addEventListener('cancel', event => { event.preventDefault(); exit(); });
   function route() {

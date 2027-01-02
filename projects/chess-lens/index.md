@@ -8,6 +8,8 @@ https://thevee7.github.io/Portfolio/projects/chess-lens/
 
 I built a free Android app that explains chess mistakes for players who struggle with engine scores.
 
+Players can now review a game and read explanations offline without a Gemini key.
+
 ### The problem
 
 A chess engine can tell a beginner that a position is worth +1.8. How does that help them spot what they missed? The free tools I tried showed scores, while the explanations I wanted were behind a paywall.
@@ -40,7 +42,9 @@ I released version one as a free, open-source Android app. A player can review a
 
 The most useful test was trying the app without a key. It showed me exactly which part of the experience had to work without AI.
 
-Try ChessLens — https://thevee7.github.io/Chess-lens/
+Chess Lens website — https://thevee7.github.io/Chess-lens/
+
+Try the sample review — https://thevee7.github.io/Chess-lens/#review
 
 Download for Android (arm64 APK) — https://github.com/TheVee7/Chess-lens/releases/download/0.1.0/ChessLens-arm64-v8a-release.apk
 
@@ -50,4 +54,6 @@ GitHub — https://github.com/TheVee7/Chess-lens
 
 Skills · Flutter, Stockfish 16, Offline engine analysis, Gemini API, GPL-3.0
 
-Chess Lens brand icon (not an in-app screenshot). https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-icon.jpg
+Screenshot of the Chess Lens website. https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-website.png
+
+Screenshot of the interactive review on the Chess Lens website. https://thevee7.github.io/Portfolio/assets/images/projects/chess-lens/chess-lens-move.png

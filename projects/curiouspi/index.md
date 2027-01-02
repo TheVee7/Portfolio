@@ -8,6 +8,8 @@ https://thevee7.github.io/Portfolio/projects/curiouspi/
 
 I led a pilot to help children ask better questions. When it proved hard to sell, we tried tutor matching.
 
+The platform reached 20+ tutors at its peak.
+
 ### The problem
 
 We thought we could help children ask better questions through hands-on activities. We also needed to find out whether parents would pay for a programme built around curiosity.
@@ -36,7 +38,7 @@ We built a platform where parents could find tutors and qualified students could
 
 ### Outcome
 
-The platform reached 20+ tutors at its peak. We paused the project during my internship.
+We paused the project during my internship.
 
 ### What I learned
 
